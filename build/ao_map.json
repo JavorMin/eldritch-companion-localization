@@ -1,0 +1,82 @@
+{
+ "Azathoth": {
+  "display_ru": "Азатот",
+  "transformed_ru": "Азатот",
+  "tag_ru": "АЗАТОТ"
+ },
+ "Yog-Sothoth": {
+  "display_ru": "Йог-Сотот",
+  "transformed_ru": "Йог-Сотот",
+  "tag_ru": "ЙОГ-СОТОТ"
+ },
+ "Shub-Niggurath": {
+  "display_ru": "Шуб-Ниггурат",
+  "transformed_ru": "Шуб-Ниггурат",
+  "tag_ru": "ШУБ-НИГГУРАТ"
+ },
+ "Cthulhu": {
+  "display_ru": "Ктулху",
+  "transformed_ru": "Ктулху",
+  "tag_ru": "КТУЛХУ"
+ },
+ "Yig": {
+  "display_ru": "Йиг",
+  "transformed_ru": "Йиг",
+  "tag_ru": "ЙИГ"
+ },
+ "Rise of the Elder Things": {
+  "display_ru": "Восстание Древних",
+  "transformed_ru": "Восстание_Древних",
+  "tag_ru": "ВОССТАНИЕ_ДРЕВНИХ"
+ },
+ "Ithaqua": {
+  "display_ru": "Итаква",
+  "transformed_ru": "Итаква",
+  "tag_ru": "ИТАКВА"
+ },
+ "Syzygy": {
+  "display_ru": "Сизигия",
+  "transformed_ru": "Сизигия",
+  "tag_ru": "СИЗИГИЯ"
+ },
+ "Abhoth": {
+  "display_ru": "Абхот",
+  "transformed_ru": "Абхот",
+  "tag_ru": "АБХОТ"
+ },
+ "Nephren-Ka": {
+  "display_ru": "Нефрен-Ка",
+  "transformed_ru": "Нефрен-Ка",
+  "tag_ru": "НЕФРЕН-КА"
+ },
+ "Hastur": {
+  "display_ru": "Хастур",
+  "transformed_ru": "Хастур",
+  "tag_ru": "ХАСТУР"
+ },
+ "Hypnos": {
+  "display_ru": "Гипнос",
+  "transformed_ru": "Гипнос",
+  "tag_ru": "ГИПНОС"
+ },
+ "Atlach-Nacha": {
+  "display_ru": "Атлах-Нача",
+  "transformed_ru": "Атлах-Нача",
+  "tag_ru": "АТЛАХ-НАЧА"
+ },
+ "Shudde M'ell": {
+  "display_ru": "Шудде-Мелл",
+  "transformed_ru": "Шудде-Мелл",
+  "tag_ru": "ШУДДЕ-МЕЛЛ"
+ },
+ "Nyarlathotep": {
+  "display_ru": "Ньярлатотеп",
+  "transformed_ru": "Ньярлатотеп",
+  "tag_ru": "НЬЯРЛАТОТЕП"
+ },
+ "Antediluvium": {
+  "display_ru": "Антедилувиум",
+  "transformed_ru": "Антедилувиум",
+  "tag_ru": "АНТЕДИЛУВИУМ"
+ }
+}

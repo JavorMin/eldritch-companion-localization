@@ -1,0 +1,25 @@
+# Downloaded tool (23 MB, re-fetch from github.com/iBotPeaches/Apktool)
+apktool.jar
+
+# Regenerable decompile/build trees (apktool d output)
+work/
+work_orig/
+work_rogue/
+
+# Signing key — do not commit secrets
+build/debug.keystore
+
+# Intermediate build outputs
+build/*.unsigned.apk
+build/*.aligned.apk
+build/se-caslon-ant.orig.ttf
+
+# APK v4 signature side-files (not needed to install)
+*.idsig
+
+# Screenshots / render proofs (debug artifacts)
+build/*.png
+
+# Python cache
+**/__pycache__/
+*.pyc
