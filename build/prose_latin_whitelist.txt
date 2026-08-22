@@ -1,0 +1,21 @@
+# Proper names / in-universe titles that are intentionally kept in Latin script in
+# card prose (opera, book, newspaper, place, company, sect names). The leftover-Latin
+# validator (cards_pipeline.validate) removes these before scanning, so they don't
+# false-fail the build. One entry per line; blank lines and #-comments ignored.
+# Add BG-specific proper names here as ticket 06 translation surfaces them.
+Massa di Requiem per Shuggay
+Playland at the Beach
+Kit Cat Club
+Livre d'Ivon
+La Verita Scoperta
+Custus Notitiae
+New World Incorporated
+Odd Fellows
+Tikkoun Elixir
+Lightning Gun
+Sydney Morning Herald
+The Standard
+Rw nw prt m hrw
+G'harne
+Caracol
+Stella

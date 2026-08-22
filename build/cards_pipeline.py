@@ -6,7 +6,7 @@ Boundaries (verified against smali):
 - Structural/section/expansion/region tags are hardcoded keys in CardLoader -> leave untouched.
 - Rename ONLY the 15 Ancient-One deck tags (reached solely via ANCIENT_ONE.toUpperCase()).
 """
-import sys, json, re
+import sys, json, re, os
 import lxml.etree as ET
 
 LEAF_TAGS = ["TOP", "MIDDLE", "BOTTOM", "NAME",
@@ -73,6 +73,28 @@ EN_SKILL = re.compile(r"\b(OBSERVATION|LORE|WILL|INFLUENCE|STRENGTH|RECKONING)\b
 # build keeps in English, like the skill words) are excluded to avoid ~220 false positives.
 LATIN_RUN = re.compile(r"[A-Za-z]*[a-z][A-Za-z]*")
 
+def _load_prose_whitelist():
+    """In-universe proper names intentionally kept in Latin (see the .txt for why)."""
+    path = os.path.join(os.path.dirname(__file__), "prose_latin_whitelist.txt")
+    if not os.path.exists(path):
+        return []
+    names = []
+    for line in open(path, encoding="utf-8"):
+        line = line.split("#", 1)[0].strip()
+        if line:
+            names.append(line)
+    return names
+
+PROSE_WHITELIST = _load_prose_whitelist()
+
+def prose_latin_hits(text):
+    """Latin runs left in prose after removing [...] tokens and whitelisted proper
+    names — i.e. genuine untranslated leaks. Empty list == clean."""
+    s = TOKEN_RE.sub("", text or "")
+    for name in PROSE_WHITELIST:
+        s = s.replace(name, " ")
+    return LATIN_RUN.findall(s)
+
 def validate(src, out):
     """Structure identical (modulo AO rename); token counts per unit preserved."""
     st_a, id_a = structural_signature(src)
@@ -89,7 +111,7 @@ def validate(src, out):
             bad_tokens += 1
         if EN_SKILL.search(b.text or ""):
             leftover += 1
-        if LATIN_RUN.search(TOKEN_RE.sub("", b.text or "")):
+        if prose_latin_hits(b.text):
             latin_units.append(i)
     print(f"OK structure+ids identical; units={len(ub)}; "
           f"token-count-mismatches={bad_tokens}; leftover-EN-skill-units={leftover}; "
