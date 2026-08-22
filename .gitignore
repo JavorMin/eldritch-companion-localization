@@ -22,6 +22,14 @@ build/se-caslon-ant.orig.ttf
 # Screenshots / render proofs (debug artifacts)
 build/*.png
 
+# Smoke-test debug artifacts (device screenshots, adb UI dumps)
+.scratch/*.png
+.scratch/*.xml
+.scratch/icon_before/
+
+# Local backup archive
+RUS ELDRITCH.rar
+
 # Python cache
 **/__pycache__/
 *.pyc
