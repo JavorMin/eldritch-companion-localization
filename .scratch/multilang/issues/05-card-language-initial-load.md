@@ -5,9 +5,9 @@ toggle variant.
 
 **Blocked by:** 01, 02, 03.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Five card files bundled into the app; glossary-toggle state persisted + mirrored to process-global state
-- [ ] Shared parse-to-map helper extracted (prefactor) and reused by the loader
-- [ ] Loader selects the correct card file from language + toggle
-- [ ] A new game shows cards in the selected language/variant
+- [x] Five card files bundled into the app; glossary-toggle state persisted + mirrored to process-global state
+- [x] Shared parse-to-map helper extracted (prefactor) and reused by the loader
+- [x] Loader selects the correct card file from language + toggle
+- [x] A new game shows cards in the selected language/variant
