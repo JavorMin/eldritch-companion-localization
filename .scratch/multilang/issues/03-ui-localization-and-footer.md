@@ -6,11 +6,11 @@ on-demand. Card text stays English at this stage.
 
 **Blocked by:** 01.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Language setting persisted and mirrored to process-global state; defaults to English
-- [ ] Layout/menu strings externalized to per-language resources (translations harvested from the RU/BG builds)
-- [ ] Global locale override applied on language change and on the current screen
-- [ ] Footer present on all five screens (pinned below the card pager on the gallery)
-- [ ] Toggle shown greyed/disabled while English is selected
-- [ ] Tapping a flag switches all resource UI (menus, buttons, Setup labels, region buttons, deck display labels) in place
+- [x] Language setting persisted and mirrored to process-global state; defaults to English
+- [x] Layout/menu strings externalized to per-language resources (translations harvested from the RU/BG builds)
+- [x] Global locale override applied on language change and on the current screen
+- [x] Footer present on all five screens (pinned below the card pager on the gallery)
+- [x] Toggle shown greyed/disabled while English is selected
+- [x] Tapping a flag switches all resource UI (menus, buttons, Setup labels, region buttons, deck display labels) in place
