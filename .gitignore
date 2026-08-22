@@ -6,10 +6,12 @@ work/
 work_orig/
 work_rogue/
 work_bg/
+work_merged/
 
 # Signing key — do not commit secrets
 build/debug.keystore
 build/eldritch_bg.keystore
+build/eldritch_merged.keystore
 
 # Intermediate build outputs
 build/*.unsigned.apk

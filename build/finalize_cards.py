@@ -9,23 +9,21 @@ SRC_CARDS = sys.argv[1]   # pristine cards.xml
 OUT_CARDS = sys.argv[2]   # translated output
 LANG = sys.argv[3] if len(sys.argv) > 3 else "ru"   # batch translation suffix
 
-TOKEN = re.compile(r"\[[^\]]*\]")
-EN_SKILL = re.compile(r"\b(OBSERVATION|LORE|WILL|INFLUENCE|STRENGTH|RECKONING)\b")
-
 def main():
+    check_en_skill = not LANG.endswith(".off")  # terms-off intentionally keeps English skill tokens
     units = json.load(open("units.json", encoding="utf-8"))
     src_by_i = {str(u["i"]): u["en"] for u in units}
     # group source keys per batch file
     ru_map = {}
     bad = []
     for src_f in sorted(glob.glob("batches/batch_*.json")):
-        if re.search(r"\.[a-z]{2}\.json$", src_f):   # skip lang siblings (.ru.json/.bg.json)
-            continue
         b = os.path.basename(src_f)
+        if not re.fullmatch(r'batch_\d+\.json', b):   # skip .ru.json, .bg.off.json, etc.
+            continue
         ru_f = src_f[:-5] + f".{LANG}.json"
         src = json.load(open(src_f, encoding="utf-8"))
         if not os.path.exists(ru_f):
-            bad.append((b, "MISSING .ru.json")); continue
+            bad.append((b, f"MISSING .{LANG}.json")); continue
         try:
             ru = json.load(open(ru_f, encoding="utf-8"))
         except Exception as e:
@@ -33,8 +31,8 @@ def main():
         if set(ru) != set(src):
             extra = set(ru) - set(src); miss = set(src) - set(ru)
             bad.append((b, f"key mismatch +{len(extra)} -{len(miss)}")); continue
-        tok_bad = [k for k in src if len(TOKEN.findall(src[k])) != len(TOKEN.findall(ru[k]))]
-        eng = [k for k in ru if EN_SKILL.search(ru[k])]
+        tok_bad = [k for k in src if len(P.TOKEN_RE.findall(src[k])) != len(P.TOKEN_RE.findall(ru[k]))]
+        eng = [k for k in ru if check_en_skill and P.EN_SKILL.search(ru[k])]
         empty = [k for k in ru if not ru[k].strip()]
         if tok_bad or eng or empty:
             bad.append((b, f"token-mismatch={len(tok_bad)} eng-skill={len(eng)} empty={len(empty)} "
@@ -51,7 +49,7 @@ def main():
     if len(ru_map) != len(src_by_i):
         print("count mismatch, aborting"); return 1
     P.reinject(SRC_CARDS, ru_map, OUT_CARDS)
-    tok, leftover, latin = P.validate(SRC_CARDS, OUT_CARDS)
+    tok, leftover, latin = P.validate(SRC_CARDS, OUT_CARDS, check_en_skill=check_en_skill)
     if leftover or latin:
         print(f"FAIL: leftover-EN-skill units={leftover}; "
               f"leftover-Latin units={len(latin)} {latin[:20]}")

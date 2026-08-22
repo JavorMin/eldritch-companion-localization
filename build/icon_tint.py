@@ -18,10 +18,10 @@ import colorsys
 import numpy as np
 from PIL import Image
 
-TARGET_HEX = "#8BC34A"  # light green; tune here if on-device shade needs it
+TARGET_HEX = "#8BC34A"  # light green for BG; tune here or pass --color
+WORK_DIR = "work_bg"    # pass --work-dir to target a different tree
 
 DENSITIES = ["mdpi", "hdpi", "xhdpi", "xxhdpi"]
-PATH = "work_bg/res/drawable-{d}/ic_launcher.png"
 
 # A pixel is "star" (colored) if it's opaque enough and saturated enough to have
 # a real hue. White/gray fill (sat~0) and transparent px are left untouched.
@@ -29,8 +29,8 @@ ALPHA_MIN = 10
 SAT_MIN = 0.20
 
 
-def target_hue():
-    h = TARGET_HEX.lstrip("#")
+def target_hue(hex_color=TARGET_HEX):
+    h = hex_color.lstrip("#")
     r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
     return colorsys.rgb_to_hsv(r, g, b)[0]  # 0..1
 
@@ -64,10 +64,17 @@ def recolor(path, tgt_h):
 
 
 def main():
-    tgt_h = target_hue()
-    print(f"target {TARGET_HEX} hue={tgt_h*360:.0f} deg\n")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--color", default=TARGET_HEX, help="target hex color e.g. #BF00FF")
+    ap.add_argument("--work-dir", default=WORK_DIR, help="decompile tree root e.g. work_merged")
+    args = ap.parse_args()
+    color = args.color
+    path_tmpl = f"{args.work_dir}/res/drawable-{{d}}/ic_launcher.png"
+    tgt_h = target_hue(color)
+    print(f"target {color} hue={tgt_h*360:.0f} deg  work-dir={args.work_dir}\n")
     for d in DENSITIES:
-        p = PATH.format(d=d)
+        p = path_tmpl.format(d=d)
         n, before, after = recolor(p, tgt_h)
         b = "-" if before is None else f"[{before[0]:.0f} {before[1]:.0f} {before[2]:.0f}]"
         a = "-" if after is None else f"[{after[0]:.0f} {after[1]:.0f} {after[2]:.0f}]"

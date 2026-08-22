@@ -95,7 +95,7 @@ def prose_latin_hits(text):
         s = s.replace(name, " ")
     return LATIN_RUN.findall(s)
 
-def validate(src, out):
+def validate(src, out, check_en_skill=True):
     """Structure identical (modulo AO rename); token counts per unit preserved."""
     st_a, id_a = structural_signature(src)
     st_b, id_b = structural_signature(out)
@@ -109,7 +109,7 @@ def validate(src, out):
     for i, (a, b) in enumerate(zip(ua, ub)):
         if len(TOKEN_RE.findall(a.text)) != len(TOKEN_RE.findall(b.text)):
             bad_tokens += 1
-        if EN_SKILL.search(b.text or ""):
+        if check_en_skill and EN_SKILL.search(b.text or ""):
             leftover += 1
         if prose_latin_hits(b.text):
             latin_units.append(i)
@@ -117,6 +117,63 @@ def validate(src, out):
           f"token-count-mismatches={bad_tokens}; leftover-EN-skill-units={leftover}; "
           f"leftover-Latin-units={len(latin_units)} {latin_units}")
     return bad_tokens, leftover, latin_units
+
+def map_brackets(text, mapping):
+    """Apply token→token mapping to every [...] bracket in text, preserving +/-N modifiers."""
+    def sub(m):
+        inner = m.group(1)
+        parts = re.split(r'(\s*[+\-]\s*\d+)', inner, maxsplit=1)
+        tok = parts[0].strip()
+        suf = parts[1] if len(parts) > 1 else ""
+        return f"[{mapping.get(tok, tok)}{suf}]"
+    return re.sub(r'\[([^\]]+)\]', sub, text)
+
+
+def validate_parity(files):
+    """All files must share identical sets of element IDs."""
+    id_sets = []
+    for f in files:
+        _, ids = structural_signature(f)
+        id_sets.append((f, set(ids)))
+    ref_f, ref_ids = id_sets[0]
+    bad = []
+    for f, ids in id_sets[1:]:
+        if ids != ref_ids:
+            extra = ids - ref_ids
+            miss = ref_ids - ids
+            bad.append(f"  {os.path.basename(f)}: +{len(extra)} extra -{len(miss)} missing vs {os.path.basename(ref_f)}")
+    if bad:
+        print(f"PARITY FAIL:"); [print(b) for b in bad]
+    else:
+        print(f"parity OK: {len(ref_ids)} IDs across {len(files)} files")
+    return bad
+
+
+def validate_glossary_diff(on_xml, off_xml, skill_words):
+    """terms-off must differ from terms-on only by reversed skill-word bracket substitutions.
+
+    Applies the forward glossary (EN->native) to each off unit and checks it reproduces on.
+    """
+    on_units = list(iter_units(parse(on_xml).getroot()))
+    off_units = list(iter_units(parse(off_xml).getroot()))
+    assert len(on_units) == len(off_units), f"unit count mismatch {on_xml} vs {off_xml}"
+    fwd = {k: v for k, v in skill_words.items() if k != "Random"}
+
+    bad = []
+    for i, (on_el, off_el) in enumerate(zip(on_units, off_units)):
+        on_t = (on_el.text or "").strip()
+        off_t = (off_el.text or "").strip()
+        if on_t == off_t:
+            continue
+        if map_brackets(off_t, fwd) != on_t:
+            bad.append(i)
+    if bad:
+        print(f"GLOSSARY-DIFF FAIL ({os.path.basename(off_xml)} vs {os.path.basename(on_xml)}): "
+              f"{len(bad)} units have non-skill-word diffs: {bad[:10]}")
+    else:
+        print(f"glossary-diff OK: {os.path.basename(off_xml)} differs from on only in skill words")
+    return bad
+
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
@@ -127,3 +184,9 @@ if __name__ == "__main__":
         reinject(sys.argv[2], ru, sys.argv[4])
     elif cmd == "validate":
         validate(sys.argv[2], sys.argv[3])
+    elif cmd == "parity":
+        sys.exit(0 if not validate_parity(sys.argv[2:]) else 1)
+    elif cmd == "glossary-diff":
+        import json as _json
+        skill = _json.load(open(sys.argv[4], encoding="utf-8")).get("skill_words", {})
+        sys.exit(0 if not validate_glossary_diff(sys.argv[2], sys.argv[3], skill) else 1)
