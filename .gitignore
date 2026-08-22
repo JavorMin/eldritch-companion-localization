@@ -5,9 +5,11 @@ apktool.jar
 work/
 work_orig/
 work_rogue/
+work_bg/
 
 # Signing key — do not commit secrets
 build/debug.keystore
+build/eldritch_bg.keystore
 
 # Intermediate build outputs
 build/*.unsigned.apk

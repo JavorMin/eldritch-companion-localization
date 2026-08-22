@@ -1,0 +1,30 @@
+{
+  "_note": "LOCKED Bulgarian glossary (ticket 04), user-approved 2026-08-22. Prose-only transliterations; the Ancient One dropdown and cards.xml deck tags stay ASCII English (org.w3c.dom rejects non-ASCII element names). Used by ticket 06 bulk card translation.",
+  "skill_words": {
+    "OBSERVATION": "НАБЛЮДАТЕЛНОСТ",
+    "LORE": "ЗНАНИЕ",
+    "WILL": "ВОЛЯ",
+    "INFLUENCE": "ВЛИЯНИЕ",
+    "STRENGTH": "СИЛА",
+    "RECKONING": "РАЗПЛАТА",
+    "Random": "ПРОИЗВОЛНО"
+  },
+  "ancient_ones_prose": {
+    "Azathoth": "Азатот",
+    "Yog-Sothoth": "Йог-Сотот",
+    "Shub-Niggurath": "Шуб-Нигурат",
+    "Cthulhu": "Ктулу",
+    "Yig": "Йиг",
+    "Rise of the Elder Things": "Възходът на Древните",
+    "Ithaqua": "Итаква",
+    "Syzygy": "Сизигия",
+    "Abhoth": "Абхот",
+    "Nephren-Ka": "Нефрен-Ка",
+    "Hastur": "Хастур",
+    "Hypnos": "Хипнос",
+    "Atlach-Nacha": "Атлах-Нача",
+    "Shudde M'ell": "Шуде-Мел",
+    "Nyarlathotep": "Нярлатотеп",
+    "Antediluvium": "Антедилувиум"
+  }
+}

@@ -68,6 +68,10 @@ def structural_signature(path):
 
 TOKEN_RE = re.compile(r"\[[^\]]*\]")
 EN_SKILL = re.compile(r"\b(OBSERVATION|LORE|WILL|INFLUENCE|STRENGTH|RECKONING)\b")
+# prose leak = a Latin run containing a lowercase letter, once [...] tokens are stripped.
+# ALL-CAPS runs (RELIC, ALLY, INJURY, ITEM, TOME, ... — mechanical card-category keywords the
+# build keeps in English, like the skill words) are excluded to avoid ~220 false positives.
+LATIN_RUN = re.compile(r"[A-Za-z]*[a-z][A-Za-z]*")
 
 def validate(src, out):
     """Structure identical (modulo AO rename); token counts per unit preserved."""
@@ -79,14 +83,18 @@ def validate(src, out):
     ua = list(iter_units(ra)); ub = list(iter_units(rb))
     assert len(ua) == len(ub), f"unit count {len(ua)} != {len(ub)}"
     bad_tokens = leftover = 0
-    for a, b in zip(ua, ub):
+    latin_units = []
+    for i, (a, b) in enumerate(zip(ua, ub)):
         if len(TOKEN_RE.findall(a.text)) != len(TOKEN_RE.findall(b.text)):
             bad_tokens += 1
         if EN_SKILL.search(b.text or ""):
             leftover += 1
+        if LATIN_RUN.search(TOKEN_RE.sub("", b.text or "")):
+            latin_units.append(i)
     print(f"OK structure+ids identical; units={len(ub)}; "
-          f"token-count-mismatches={bad_tokens}; leftover-EN-skill-units={leftover}")
-    return bad_tokens, leftover
+          f"token-count-mismatches={bad_tokens}; leftover-EN-skill-units={leftover}; "
+          f"leftover-Latin-units={len(latin_units)} {latin_units}")
+    return bad_tokens, leftover, latin_units
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
