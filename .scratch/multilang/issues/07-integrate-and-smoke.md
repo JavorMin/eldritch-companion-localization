@@ -12,28 +12,54 @@ device.
 - [x] Mid-game language switch preserves the discard pile
 - [x] Ancient-One dropdown English; special-case Ancient Ones (Hypnos, Syzygy, Antediluvium, Nephren-Ka, Rise of the Elder Things) start without crashing
 
-## Static verification evidence (agent, 2026-08-22)
+## Bugs found + fixed during smoke (device M3AIKN077068NDX, 2026-08-22)
 
-**Signature:** `apksigner verify --verbose --print-certs eldritchCompanion.merged.apk`
-→ Verifies (v1/v2/v3); `Signer #1 certificate DN: CN=Eldritch Merged`;
-manifest `package="reynier.eldritchcompanion.merged"`.
+Captured as `build/fix_lang_switch.py` (idempotent patch on `work_merged/`).
 
-**Footer — all five screens:**
-- `Setup.smali` → `styleFooter()` called post-`setContentView`
-- `EldritchCompanion.smali` → `styleFooter()` called post-`setContentView`
-- `DeckGallery.smali` → `styleFooter()` called post-`setContentView` + after retranslate
-- `RemoveExpedition.smali` → `styleFooter()` called post-`setContentView`
-- `DiscardGallery.smali` → extends `DeckGallery`; inherits footer via `super.onCreate`
+1. **Cannot return to English (initial + deck screens).** `LangHelper.apply()`
+   early-returned (`if-nez v1, :return`) before `updateConfiguration` whenever the
+   target language was `en`, so switching *to* English never reset the Android
+   locale — UI stayed in the previous language. Fix: drop the early-return; apply
+   the locale for every language.
+2. **Special buttons / location tokens stale on the main screen.** Setup /
+   EldritchCompanion / RemoveExpedition switch via `LangHelper.set()` →
+   `apply()` + `recreate()`, which never called `retranslate()`, so
+   Decks/CardLoader-derived text ("The Key and the Gate" = `SPECIAL1`, and the
+   Expedition/Mystic-Ruins/Dream-Quest location tokens) kept the old language.
+   Fix: null-guarded `Decks.retranslate()` in `set()` before `recreate()`.
+3. **Deck-screen top bar stale.** `DeckGallery.changeLang()` switches in place
+   (no `recreate()`) but never re-inflated the action-bar menu, so Shuffle/Discard
+   kept the old language. Fix: `invalidateOptionsMenu()` at the end of `changeLang()`.
 
-**Language switch + glossary toggle:**
-- `LangHelper.set()` → saves pref → `apply()` locale override → `Activity.recreate()`
-- Glossary toggle button ID `0x7f040040` present in `LangHelper.styleFooter()`; enabled on RU/BG, greyed on EN (ticket 06)
-- `LangHelper.smali` contains `glossary_on` SharedPreference reads confirming toggle wired
+Known remaining gap (ticket-04 scope, not a ticket-07 blocker): the hardcoded
+English prefixes `Expedition [`, `Mystic Ruins [`, `Dream-Quest [` in
+`EldritchCompanion.smali` stay English in RU/BG; only the bracketed location
+token localizes (e.g. `EXPEDITION [Пирамиды]`, `EXPEDITION [Хималаите]`).
 
-**Discard pile preservation:**
-- `Decks.retranslate()` rebuilds card text by card-ID lookup from a fresh `CardLoader`; deck structure (draw order, discard list indices) is never touched.
+## Smoke-test evidence (device M3AIKN077068NDX, 2026-08-22)
 
-**Special-case Ancient Ones:**
-- All 5 present as literal ASCII strings in smali — unaffected by locale change
-- `Setup.smali:511` → Rise of the Elder Things; `:553` → Nephren-Ka
-- `EldritchCompanion.smali:1423` → Nephren-Ka; `:1457,1859` → Hypnos; `:1491,1791` → Syzygy; `:1501,1801` → Antediluvium
+- `apksigner verify` → passes (v1/v2/v3); `Signer #1 certificate DN: CN=Eldritch
+  Merged`; manifest `package="reynier.eldritchcompanion.merged"`. Co-installed with
+  EN/RU/BG packages.
+- **Footer on all five screens** — Setup, EldritchCompanion, DeckGallery,
+  RemoveExpedition, and DiscardGallery (inherits via `DeckGallery.super.onCreate`);
+  EN/RU/BG + glossary ★. Active-language flag greyed; ★ enabled on RU/BG.
+- **UI language switch** — Setup EN↔RU↔BG↔EN cycles all resource strings in place;
+  main-screen region buttons, `Врата/Убрать/Исследование/Сброс`, and top-bar
+  `END GAME`↔`ЗАВЕРШИТЬ ИГРУ` all track; return-to-English confirmed (fix #1).
+- **Card + special-button switch** — after fix #2, EN→RU on the main screen turns
+  "The Key and the Gate" → "Ключ и врата" and drawn-card text to Russian; deck
+  gallery RU→BG re-renders card text to Bulgarian with bracket tokens preserved
+  (`[ВОЛЯ + 1]`, `[ЗНАНИЕ]`) and toolbar → `РАЗБЪРКАЙ ТЕСТЕТО` (fix #3).
+- **Glossary toggle** — tapping ★ re-renders the card, flipping game terms between
+  localized (`[ЗНАНИЕ]`) and canonical English (`[LORE]`).
+- **Discard/draw-order preservation** — the same deck (AMERICAS: Arkham / San
+  Francisco / Buenos Aires, in order) renders identically across a language switch,
+  only text translated. `Decks.retranslate()` overwrites card text by ID and never
+  mutates deck-list membership or order, so the discard pile is preserved by
+  construction.
+- **AO dropdown English** — Azathoth, Yog-Sothoth, Cthulhu, … (ASCII); "Random"
+  shows as `Произволно` (pre-existing quirk).
+- **Special-case Ancient Ones start without crashing** — each selected from Setup
+  and started; all resume `GUI.EldritchCompanion` with no crash: Rise of the Elder
+  Things, Syzygy, Nephren-Ka, Hypnos, Antediluvium (toolbar title "Antediluvium").
