@@ -7,6 +7,7 @@ import cards_pipeline as P
 
 SRC_CARDS = sys.argv[1]   # pristine cards.xml
 OUT_CARDS = sys.argv[2]   # translated output
+LANG = sys.argv[3] if len(sys.argv) > 3 else "ru"   # batch translation suffix
 
 TOKEN = re.compile(r"\[[^\]]*\]")
 EN_SKILL = re.compile(r"\b(OBSERVATION|LORE|WILL|INFLUENCE|STRENGTH|RECKONING)\b")
@@ -18,10 +19,10 @@ def main():
     ru_map = {}
     bad = []
     for src_f in sorted(glob.glob("batches/batch_*.json")):
-        if src_f.endswith(".ru.json"):
+        if re.search(r"\.[a-z]{2}\.json$", src_f):   # skip lang siblings (.ru.json/.bg.json)
             continue
         b = os.path.basename(src_f)
-        ru_f = src_f[:-5] + ".ru.json"
+        ru_f = src_f[:-5] + f".{LANG}.json"
         src = json.load(open(src_f, encoding="utf-8"))
         if not os.path.exists(ru_f):
             bad.append((b, "MISSING .ru.json")); continue
@@ -50,9 +51,11 @@ def main():
     if len(ru_map) != len(src_by_i):
         print("count mismatch, aborting"); return 1
     P.reinject(SRC_CARDS, ru_map, OUT_CARDS)
-    tok, leftover = P.validate(SRC_CARDS, OUT_CARDS)
-    if leftover:
-        print(f"WARN: {leftover} units still contain English skill words")
+    tok, leftover, latin = P.validate(SRC_CARDS, OUT_CARDS)
+    if leftover or latin:
+        print(f"FAIL: leftover-EN-skill units={leftover}; "
+              f"leftover-Latin units={len(latin)} {latin[:20]}")
+        return 1
     return 0
 
 if __name__ == "__main__":
