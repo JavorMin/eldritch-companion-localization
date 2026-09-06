@@ -34,9 +34,17 @@ This repository holds the pipeline that turns that one English APK into **four a
 The merged build adds a **flag footer** to every screen. Tapping a flag re-translates the current card and every deck in place, preserving discard piles and draw order. A second toggle chooses between *localized* and *original English* game terms (skill words such as LORE / WILL, card types, conditions) so you can match whichever physical edition is on the table.
 
 <p align="center">
-  <img src="docs/ru-game.png" alt="Russian game screen" width="240">&nbsp;&nbsp;
-  <img src="docs/bg-game.png" alt="Bulgarian game screen" width="240">&nbsp;&nbsp;
-  <img src="docs/bg-setup.png" alt="Bulgarian setup screen" width="240">
+  <img src="docs/setup-en.png" alt="Merged app setup screen in English" width="230">&nbsp;
+  <img src="docs/setup-ru.png" alt="Same screen after tapping RU" width="230">&nbsp;
+  <img src="docs/setup-bg.png" alt="Same screen after tapping BG" width="230">
+  <br><sub>The same Setup screen, switched with the footer: EN → RU → BG.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/card-en.png" alt="Encounter card in English" width="230">&nbsp;
+  <img src="docs/card-bg.png" alt="Same card in Bulgarian with localized skill words" width="230">&nbsp;
+  <img src="docs/card-bg-off.png" alt="Same card in Bulgarian with English skill words" width="230">
+  <br><sub>One encounter card re-translated in place. Right: Bulgarian prose with the ★ toggle off, keeping the English <code>[LORE + 1]</code> tokens.</sub>
 </p>
 
 ## How it works
