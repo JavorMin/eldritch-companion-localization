@@ -280,10 +280,60 @@ uses the plural «знания». СИЛА and ВОЛЯ match.
 Not changed: `skill_words` is marked LOCKED and user-approved, changing it
 rewrites every bracket token in the RU card text and both RU variants, and the
 decision is the maintainer's to make.
+### Expansion, prelude and deity names (found while verifying the above)
+
+Checking the card terms surfaced seven more Russian UI strings that do not match
+Hobby World's published titles. All corrected:
+
+| English | Official RU | Was |
+|---|---|---|
+| Forsaken Lore | Забытые тайны | Забытые знания |
+| Signs of Carcosa | Знамения Каркозы | Знаки Каркозы |
+| The Dreamlands | Мир грёз | Мир снов |
+| Dreamlands Board | Поле Мира грёз | Поле Мира снов |
+| Masks of Nyarlathotep | Маски Ньярлатхотепа | Маски Ньярлатотепа |
+| Cosmic Alignment prelude | Парад светил | Космическое выравнивание |
+| "Prelude Card" | карта прелюдии | карта пролога |
+
+«Забытые тайны» is the Hobby World title (hobbygames.ru/drevnij-uzhas-zabitie-tajni);
+«Забытые знания» is the Ukrainian-market name. «Маски Ньярлатхотепа» is confirmed
+by the publisher's own store page and six retailers. «Парад светил» is the
+prelude that gates Mystic Ruins encounters in «Таинственные руины». Every
+expansion rulebook says "карта прелюдии", never "пролога".
+
+The deity's name was also respelled in card prose: 9 occurrences of
+«Ньярлатотеп» -> «Ньярлатхотеп». The RU glossary's prose entry for Rise of the
+Elder Things became «Возрождение Старцев» («Хребты безумия»: "если Древним
+выбрано возрождение Старцев"), replacing «Возвышение Древних».
+
+The Russian name of the Litany of Secrets prelude appears in no Hobby World PDF,
+so only its "карта пролога" wording was corrected; the name itself is unverified.
+
+### Round-5 device evidence
+
+- Signature verifies v1/v2/v3; `validate_variants.py` passes (five variants,
+  parity 1086 IDs, glossary-diff clean both languages).
+- Full 12-check regression passes.
+- Setup in Russian shows all eight corrected names; none of the superseded ones
+  appear anywhere on the screen.
+- Mystic Ruins button: «Таинственные руины [Великая Китайская стена - Шанхай]».
+- Dream-Quest button: «Сновидческие искания [Неведомый Кадат]».
+- Expedition button: «ЭКСПЕДИЦИЯ [Аркхэм]».
+- Corrected card terms visible in play (ЗАДАЧА); none of ПРЕДМЕТ / ГЛАМУР /
+  МАГИЧЕСКИЙ / ЗАДАНИЕ / БЛАГО remain on screen.
+- 9 expansion boxes and 13 spinner rows survive EN->RU->EN; all five
+  special-case Ancient Ones start in Russian with no crash-log entry.
 
 ### Still open
 
-- The Bulgarian terms remain unverifiable in principle - no published edition.
-- Eight Russian subtypes above are unverified.
-- The Russian skill-name question.
-- Round-5 changes have not yet been re-smoked on the device.
+- **Bulgarian is unverifiable in principle** - no published Bulgarian edition
+  exists, so the whole BG glossary rests on the maintainer's judgement.
+- **Eight Russian subtypes unverified**: Relic, Tome, Incantation, Elixir,
+  Illness, Injury, Pursuit, Deal are not named in any Hobby World PDF.
+- **The Litany of Secrets prelude name** is unverified.
+- **The five skill names.** The Справочник says "пять навыков: знания ([),
+  общение (]), внимание (|), сила (}) и воля ({)". `skill_words` uses ВЛИЯНИЕ
+  for Influence and НАБЛЮДАТЕЛЬНОСТЬ for Observation, and the singular ЗНАНИЕ
+  where the edition uses the plural. Left alone: the section is marked LOCKED
+  and user-approved, and changing it rewrites every bracket token in the RU card
+  text and both RU variants.

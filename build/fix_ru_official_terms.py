@@ -24,6 +24,9 @@ the ones that were already Cyrillic before it.
 
 Idempotent: a batch already carrying the official terms is left alone.
 
+Run it after the ticket-03 UI-localisation step, which writes the original
+values-ru/strings.xml this corrects.
+
 Usage (from build/):
   python fix_ru_official_terms.py           # rewrite batches/batch_*.ru.json
   python fix_ru_official_terms.py --check   # report only
@@ -49,9 +52,57 @@ GLOSSARY_FIX = {
 }
 
 
+# Expansion, prelude and deity names shown in the Setup UI. None of these
+# appear in card text except Nyarlathotep, whose 9 prose mentions are covered by
+# PROSE_REMAP below.
+#   «Забытые тайны»        hobbygames.ru/drevnij-uzhas-zabitie-tajni
+#                          («Забытые знания» is the Ukrainian-market title)
+#   «Знамения Каркозы»     rulebook title; quoted in «Мир грёз»
+#   «Мир грёз»             rulebook title, used throughout that book
+#   «Поле Мира грёз»       "Поле Мира грёз используется, только если..."
+#   «Маски Ньярлатхотепа»  hobbygames.ru/drevnij-uzhas-maski-njarlathotepa
+#   «Парад светил»         «Таинственные руины»: the prelude gating Mystic Ruins
+#   карта прелюдии         every expansion book says "карта прелюдии", not пролога
+STRINGS_RU = {
+    "setup_forsaken_lore":        ("Забытые знания", "Забытые тайны"),
+    "setup_signs_of_carcosa":     ("Знаки Каркозы", "Знамения Каркозы"),
+    "setup_the_dreamlands":       ("Мир снов", "Мир грёз"),
+    "setup_dreamlands_board":     ("Поле Мира снов", "Поле Мира грёз"),
+    "setup_masks_of_nyarlathotep":("Маски Ньярлатотепа", "Маски Ньярлатхотепа"),
+    "setup_cosmic_alignment":     ("Космическое выравнивание — карта пролога",
+                                   "Парад светил — карта прелюдии"),
+    # The Russian name of the Litany of Secrets prelude is not in any rulebook
+    # Hobby World publishes as a PDF; only the "карта пролога" wording is fixed.
+    "setup_litany_of_secrets":    ("Литания тайн — карта пролога",
+                                   "Литания тайн — карта прелюдии"),
+}
+
+# Prose spelling inside card text.
+PROSE_REMAP = {"Ньярлатотеп": "Ньярлатхотеп"}
+
+
+def fix_strings(work):
+    p = os.path.join(work, "res/values-ru/strings.xml")
+    t = open(p, encoding="utf-8").read()
+    changed = 0
+    for name, (old, new) in STRINGS_RU.items():
+        old_line = f'<string name="{name}">{old}</string>'
+        new_line = f'<string name="{name}">{new}</string>'
+        if new_line in t:
+            continue
+        if old_line not in t:
+            print(f"  !! {name}: neither old nor new value present, skipped")
+            continue
+        t = t.replace(old_line, new_line)
+        changed += 1
+    open(p, "w", encoding="utf-8", newline="").write(t)
+    print(f"  OK res/values-ru/strings.xml: {changed} name(s)")
+
+
 def main():
     check_only = "--check" in sys.argv
     rx = re.compile(r"\b(" + "|".join(sorted(REMAP, key=len, reverse=True)) + r")\b")
+    prose_rx = re.compile("|".join(sorted(PROSE_REMAP, key=len, reverse=True)))
 
     total = changed = 0
     for path in sorted(glob.glob(os.path.join(HERE, "batches", "batch_*.ru.json"))):
@@ -60,9 +111,11 @@ def main():
         data = json.load(open(path, encoding="utf-8"))
         hits = 0
         for k, v in data.items():
-            new, n = rx.subn(lambda m: REMAP[m.group(1)], v)
+            v, n = rx.subn(lambda m: REMAP[m.group(1)], v)
             hits += n
-            data[k] = new
+            v, n = prose_rx.subn(lambda m: PROSE_REMAP[m.group(0)], v)
+            hits += n
+            data[k] = v
         if not hits:
             continue
         total += hits
@@ -84,10 +137,14 @@ def main():
         g = json.load(open(gp, encoding="utf-8"))
         for section, fixes in GLOSSARY_FIX.items():
             g[section].update(fixes)
+        g["ancient_ones_prose"]["Nyarlathotep"] = "Ньярлатхотеп"
+        # «Хребты безумия»: "если Древним выбрано возрождение Старцев"
+        g["ancient_ones_prose"]["Rise of the Elder Things"] = "Возрождение Старцев"
         json.dump(g, open(gp, "w", encoding="utf-8", newline="\n"),
                   ensure_ascii=False, indent=2)
         open(gp, "a", encoding="utf-8", newline="\n").write("\n")
         print("  OK glossary_ru.json")
+        fix_strings(os.path.join(HERE, "..", "work_merged"))
 
     verb = "would correct" if check_only else "corrected"
     print(f"{verb} {total} term(s) across {changed} batch file(s)")
