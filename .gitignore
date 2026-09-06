@@ -16,18 +16,9 @@ build/eldritch_merged.keystore
 # Intermediate build outputs
 build/*.unsigned.apk
 build/*.aligned.apk
-build/se-caslon-ant.orig.ttf
 
 # APK v4 signature side-files (not needed to install)
 *.idsig
-
-# Screenshots / render proofs (debug artifacts)
-build/*.png
-
-# Smoke-test debug artifacts (device screenshots, adb UI dumps)
-.scratch/*.png
-.scratch/*.xml
-.scratch/icon_before/
 
 # Local backup archives (contents are already tracked as individual files)
 RUS ELDRITCH.rar
