@@ -29,8 +29,9 @@ build/*.png
 .scratch/*.xml
 .scratch/icon_before/
 
-# Local backup archive
+# Local backup archives (contents are already tracked as individual files)
 RUS ELDRITCH.rar
+My_ELDRITCH.rar
 
 # Python cache
 **/__pycache__/
