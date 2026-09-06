@@ -63,3 +63,80 @@ token localizes (e.g. `EXPEDITION [Пирамиды]`, `EXPEDITION [Химала
 - **Special-case Ancient Ones start without crashing** — each selected from Setup
   and started; all resume `GUI.EldritchCompanion` with no crash: Rise of the Elder
   Things, Syzygy, Nephren-Ka, Hypnos, Antediluvium (toolbar title "Antediluvium").
+
+## Re-smoke round 2 (device M3AIKN077068NDX, 2026-09-06)
+
+Second on-device pass over the signed merged APK. The three ticket-07 fixes all
+still hold; the pass surfaced two more language-switch defects of the same
+lifecycle family, plus one packaging issue. All three are fixed in `work_merged/`
+smali and captured as `build/fix_stale_screens.py` (idempotent, runs after
+`build/fix_lang_switch.py`).
+
+4. **Parent screen keeps the old language.** `DeckGallery.changeLang()` switches
+   in place (no `recreate()`), so the paused parent - `EldritchCompanion`, and
+   `Setup` under it - still rendered its resource strings in the previous
+   language when you backed out; only the Decks-derived text (`EXPEDITION [...]`)
+   had followed. The Resources config is not a usable staleness signal, because
+   `apply()` calls `updateConfiguration()`, which changes the locale
+   process-wide: a paused activity reports the *new* locale while its inflated
+   views still hold the old strings. Fix: `styleFooter()` stamps the window's
+   decor view with the language its views were inflated in, and a new
+   `LangHelper.syncLocale()` - called from `EldritchCompanion.onResume()` and
+   `Setup.onResume()` - `recreate()`s a window whose stamp has gone stale. The
+   stamp is rewritten by `styleFooter()` during the recreate, so it cannot loop.
+
+5. **Setup's Ancient One spinner silently drops the expansion AOs.**
+   `LangHelper.set()` -> `recreate()` -> `onCreate()` runs `populateSpinner()`
+   while the expansion CheckBoxes are still at their default (base only); Android
+   restores their checked state afterwards, in `onRestoreInstanceState`, and
+   nothing rebuilt the adapter. Result after any language switch on Setup: every
+   expansion still ticked, but only the 5 base Ancient Ones selectable - a
+   gameplay-affecting failure, not a cosmetic one. Fix: override
+   `Setup.onRestoreInstanceState()` to repopulate the spinner after the restore.
+   (`populateSpinner()` already re-selects the previous item when it survives.)
+
+6. **Letterboxed on tall screens after a clean install.** `targetSdkVersion` is
+   16, so Android caps legacy apps at a 1.86 aspect ratio unless
+   `android.max_aspect` is declared; on the 20.4:9 device that pushed Setup's
+   Start button below the fold. It only showed up on a fresh install - an
+   `adb install -r` upgrade inherits whatever per-app full-screen setting the
+   device already had. Fix: `<meta-data android:name="android.max_aspect"
+   android:value="2.4"/>` in the manifest.
+
+### Round-2 evidence
+
+- `apksigner verify` passes (v1/v2/v3) on the rebuilt APK.
+- Setup EN->RU->BG->EN cycles every resource string, return-to-English included.
+- Yog-Sothoth's special button tracks the language: "The Key and the Gate" ->
+  "Ключ и врата"; `EXPEDITION [Гималаи]` / `[Тунгуска]` token localised.
+- Deck screen RU->BG re-inflates the toolbar (`ПЕРЕМЕШАТЬ КОЛОДУ` ->
+  `РАЗБЪРКАЙ ТЕСТЕТО` + `СЛОЖИ КАРТА`); same deck, same order, card id unchanged.
+- Glossary ★ flips terms on the rendered card (`[ВОЛЯ]` <-> `[WILL]`,
+  `[НАБЛЮДАТЕЛНОСТ]` <-> `[OBSERVATION]`).
+- Switching language on the deck screen and backing out: main screen and Setup
+  both come back in the new language (fix 4).
+- Expansion AOs survive EN->RU->EN on Setup: 9 boxes ticked, 13 spinner rows,
+  Yig present at every step (fix 5).
+- All five special-case Ancient Ones start with no crash-log entry: Rise of the
+  Elder Things, Syzygy, Nephren-Ka, Hypnos, Antediluvium.
+- Footer present on Setup, EldritchCompanion, DeckGallery, DiscardGallery and
+  RemoveExpedition; active-language flag greyed, ★ greyed on EN.
+
+### Still open (not fixed here)
+
+- **BG glossary has 22 identity mappings.** `build/glossary_bg.json` maps
+  INCANTATION, RITUAL, MADNESS, ALLY, ITEM, RELIC, TOME, WEAPON, TRINKET,
+  MAGICAL, GLAMOUR, ELIXIR, SERVICE, TASK, PURSUIT, DEAL, CHARACTER, BANE, BOON,
+  ILLNESS, INJURY and TALENT to themselves, so those game terms stay English
+  inside otherwise-Bulgarian card text (e.g. "получете 1 INCANTATION
+  Заклинание"). The RU glossary translates all but five. Needs Bulgarian terms
+  from the translation pipeline, not a code change.
+- **Two hardcoded English toasts.** `"Discard Pile is Empty."` and
+  `"Expedition Deck is Empty."` are still `const-string` literals in
+  `EldritchCompanion.smali` - the same class of ticket-04 leftover as the
+  `EXPEDITION [` / `Mystic Ruins [` / `Dream-Quest [` prefixes already noted
+  above. Converting them needs two new string resources plus RU/BG translations.
+- **The selected Ancient One resets to Random** when you switch language on
+  Setup: the spinner's saved position is restored into the base-only adapter
+  before the repopulate, so an expansion AO cannot survive the round trip. The
+  expansions themselves survive.
