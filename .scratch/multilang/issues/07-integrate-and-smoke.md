@@ -177,12 +177,42 @@ Closed everything round 2 left open.
   `[LORE]` while leaving the card types Bulgarian.
 - All five special-case Ancient Ones start in Bulgarian against the regenerated
   card XML with no crash-log entry.
+## Re-smoke round 4 (device M3AIKN077068NDX, 2026-09-06)
+
+10. **Russian brought to the same level as Bulgarian.** The RU batches turned
+    out to be *mixed*, not merely five terms short: ЗАКЛЯТИЕ and РИТУАЛ were
+    translated, while ALLY (27), RELIC (44), ITEM (21), TOME (15), GLAMOUR (15),
+    WEAPON (8), TASK (8), TRINKET (7), MAGICAL (7), CHARACTER (3) and the
+    guillemet-wrapped condition decks «MADNESS» (21), «INJURY» (27),
+    «ILLNESS» (24), «BANE» (15), «TALENT» (10), «BOON» (2) were left English.
+    `glossary_ru.json` now covers all of them (SERVICE and TASK added to
+    card_types; BANE/BOON/ILLNESS/INJURY/TALENT/PURSUIT/DEAL/MADNESS to
+    conditions) and 254 substitutions were applied across five batch files.
+
+    `build/localize_bg_terms.py` is now `build/localize_card_terms.py <lang>` -
+    one script for both languages instead of a BG-only copy.
+
+    Note for anyone re-running the leftover sweep by hand: `grep "BANE"`
+    silently misses `«BANE»` in this locale, because the boundary sits against a
+    multi-byte guillemet. Grep without ``, or use the script's `--check`,
+    which uses Python's Unicode-aware ``.
+
+### Round-4 evidence
+
+- `validate_variants.py`: five variants, parity 1086 IDs, glossary-diff clean
+  for both languages; `apksigner verify` passes v1/v2/v3.
+- Keyword sweep over `batch_*.ru.json` + `batch_*.ru.off.json` for all 22
+  keywords: zero hits. Same for BG.
+- Russian card text reads "Получите 1 заклинание ЗАКЛЯТИЕ", "Состояние
+  «Галлюцинации»", "Состояние «Благословение»"; nothing English on screen.
+- Full 12-check regression passes again; 9 expansion boxes and 13 spinner rows
+  survive EN->RU->EN; all five special-case Ancient Ones start in Russian
+  against the regenerated card XML with no crash-log entry.
 
 ### Still open
 
-- **Translation review.** The Bulgarian keywords, the RU/BG wording for
-  `btn_mystic_ruins` / `btn_dream_quest`, and the two toast strings were
-  authored during this pass and have not been reviewed against the published
-  editions.
-- **RU/BG parity.** RU keeps BANE / BOON / ILLNESS / INJURY / TALENT in English
-  while BG no longer does.
+- **Translation review.** Every term authored during rounds 3-4 is unreviewed
+  against the published editions: the Bulgarian card-type and condition-deck
+  keywords, the Russian NAPAST'/BLAGO/BOLEZN'/TRAVMA/TALANT set plus SERVICE and
+  TASK, the RU/BG wording for `btn_mystic_ruins` and `btn_dream_quest`, and the
+  two toast strings.

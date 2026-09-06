@@ -1,5 +1,5 @@
 {
-  "_note": "LOCKED Russian glossary (ticket 02-multilang), approved 2026-08-22. Derived from existing batch_*.ru.json translations. skill_words and conditions are toggled by the terms-on/off switch; card_types are documented as-is (mixed EN/RU in existing translations). Prose-only AO transliterations.",
+  "_note": "Russian glossary (ticket 02-multilang; card-type and condition-deck keywords completed 2026-09-06 to match BG). skill_words are toggled by the terms-on/off star; card_types and the ALL-CAPS condition-deck names are baked into both variants by build/localize_card_terms.py. Prose-only AO transliterations; the Ancient One dropdown and cards.xml deck tags stay ASCII English.",
   "skill_words": {
     "OBSERVATION": "НАБЛЮДАТЕЛЬНОСТЬ",
     "LORE": "ЗНАНИЕ",
@@ -58,14 +58,16 @@
     "Pact": "Пакт",
     "Focus": "Концентрация",
     "MADNESS": "БЕЗУМИЕ",
-    "BANE": "BANE",
-    "BOON": "BOON",
-    "ILLNESS": "ILLNESS",
-    "INJURY": "INJURY",
-    "TALENT": "TALENT"
+    "BANE": "НАПАСТЬ",
+    "BOON": "БЛАГО",
+    "ILLNESS": "БОЛЕЗНЬ",
+    "INJURY": "ТРАВМА",
+    "TALENT": "ТАЛАНТ",
+    "PURSUIT": "ПРЕСЛЕДОВАНИЕ",
+    "DEAL": "СДЕЛКА"
   },
   "card_types": {
-    "_note": "Russian translation uses Cyrillic equivalents for most card types. Mixed EN/RU in existing batches — documented as-is.",
+    "_note": "Russian card-type keywords. The existing batches applied these unevenly (ЗАКЛЯТИЕ/РИТУАЛ were translated, ALLY/ITEM/RELIC/TOME/... were not); build/localize_card_terms.py ru now applies the whole map, matching BG.",
     "INCANTATION": "ЗАКЛЯТИЕ",
     "RITUAL": "РИТУАЛ",
     "ALLY": "СОЮЗНИК",
@@ -77,6 +79,8 @@
     "MAGICAL": "МАГИЧЕСКИЙ",
     "ELIXIR": "ЭЛИКСИР",
     "TRINKET": "БЕЗДЕЛУШКА",
-    "CHARACTER": "ПЕРСОНАЖ"
+    "CHARACTER": "ПЕРСОНАЖ",
+    "SERVICE": "УСЛУГА",
+    "TASK": "ЗАДАНИЕ"
   }
 }
