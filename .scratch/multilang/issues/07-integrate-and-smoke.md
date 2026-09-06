@@ -121,22 +121,68 @@ smali and captured as `build/fix_stale_screens.py` (idempotent, runs after
   Elder Things, Syzygy, Nephren-Ka, Hypnos, Antediluvium.
 - Footer present on Setup, EldritchCompanion, DeckGallery, DiscardGallery and
   RemoveExpedition; active-language flag greyed, ★ greyed on EN.
+## Re-smoke round 3 (device M3AIKN077068NDX, 2026-09-06)
 
-### Still open (not fixed here)
+Closed everything round 2 left open.
 
-- **BG glossary has 22 identity mappings.** `build/glossary_bg.json` maps
-  INCANTATION, RITUAL, MADNESS, ALLY, ITEM, RELIC, TOME, WEAPON, TRINKET,
-  MAGICAL, GLAMOUR, ELIXIR, SERVICE, TASK, PURSUIT, DEAL, CHARACTER, BANE, BOON,
-  ILLNESS, INJURY and TALENT to themselves, so those game terms stay English
-  inside otherwise-Bulgarian card text (e.g. "получете 1 INCANTATION
-  Заклинание"). The RU glossary translates all but five. Needs Bulgarian terms
-  from the translation pipeline, not a code change.
-- **Two hardcoded English toasts.** `"Discard Pile is Empty."` and
-  `"Expedition Deck is Empty."` are still `const-string` literals in
-  `EldritchCompanion.smali` - the same class of ticket-04 leftover as the
-  `EXPEDITION [` / `Mystic Ruins [` / `Dream-Quest [` prefixes already noted
-  above. Converting them needs two new string resources plus RU/BG translations.
-- **The selected Ancient One resets to Random** when you switch language on
-  Setup: the spinner's saved position is restored into the base-only adapter
-  before the repopulate, so an expansion AO cannot survive the round trip. The
-  expansions themselves survive.
+7. **Bulgarian card keywords localised.** `build/glossary_bg.json` had 22 identity
+   mappings, so card-type keywords (INCANTATION, ITEM, RELIC, TOME, ...) and
+   condition-deck names (MADNESS, BANE, INJURY, ...) stayed English inside
+   Bulgarian card text - "получете 1 INCANTATION Заклинание". The glossary now
+   carries Bulgarian for all 22, and `build/localize_bg_terms.py` applies them
+   across the 21 terms-on BG batches (1265 substitutions); `gen_terms_off.py
+   --all-bg` regenerates the terms-off batches from those, so both variants
+   carry the localised keywords and the glossary star keeps toggling skill
+   words only. `validate_variants.py` passes: five variants, parity 1086 IDs,
+   glossary-diff clean for both languages.
+
+   INCANTATION is "ЗАКЛИНАТЕЛСТВО" rather than "ЗАКЛИНАНИЕ" because the prose
+   already uses "Заклинание" for Spell; "1 ЗАКЛИНАНИЕ Заклинание" would read as
+   a stutter. The RU glossary still leaves BANE / BOON / ILLNESS / INJURY /
+   TALENT in English - BG is now more fully localised than RU. Worth deciding
+   whether RU should follow.
+
+8. **Last five bytecode literals localised** (closes the ticket-04 gap noted
+   above). `build/localize_ui_strings.py` converts `"EXPEDITION ["`,
+   `"Mystic Ruins ["`, `"Dream-Quest ["`, `"Discard Pile is Empty."` and
+   `"Expedition Deck is Empty."` to resource lookups. The three prefixes reuse
+   the existing `btn_expedition` / `btn_mystic_ruins` / `btn_dream_quest`
+   strings, whose `[LOCATION]` placeholder the button text now substitutes into
+   (only the bare word `LOCATION` is replaced, so the brackets survive:
+   `ЭКСПЕДИЦИЯ [Рим]`). Two new resources cover the toasts. Five string ids are
+   pinned in `public.xml` at 0x7f07000e-0x7f070012 and mirrored in `R$string`.
+   `assert_bytecode_localized.py` now guards all nine literals.
+
+9. **The chosen Ancient One survives a language switch.** Android saves the
+   spinner's position, which is meaningless once the adapter is rebuilt.
+   `Setup.onSaveInstanceState()` now stores the selected name and
+   `onRestoreInstanceState()` re-selects it after the repopulate from fix 5.
+
+### Round-3 evidence
+
+- `apksigner verify` passes (v1/v2/v3); aapt confirms the five pinned ids.
+- Full round-2 regression re-run, 12/12 checks pass: Setup EN->RU->BG->EN,
+  "The Key and the Gate" -> "Ключ и врата", deck toolbar re-inflate RU->BG,
+  glossary star flips skill tokens both ways, parent screens follow a
+  deck-screen switch, footer on every screen.
+- Location button: `EXPEDITION [Tunguska]` / `ЭКСПЕДИЦИЯ [Рим]` /
+  `ЕКСПЕДИЦИЯ [...]` - prefix localised, brackets preserved.
+- Empty-discard toast in RU reads "Сброс пуст." (screenshot; toasts do not
+  appear in a uiautomator dump).
+- Nephren-Ka stays selected across EN->RU->BG on Setup; 9 expansion boxes and
+  13 spinner rows survive EN->RU->EN.
+- Bulgarian card text reads "получете 1 ЗАКЛИНАТЕЛСТВО Заклинание",
+  "получете 1 РИТУАЛ Заклинание", "Състояние Параноя" - no English keywords
+  left; the star still flips `[ВОЛЯ + 1]` <-> `[WILL + 1]` and `[ЗНАНИЕ]` <->
+  `[LORE]` while leaving the card types Bulgarian.
+- All five special-case Ancient Ones start in Bulgarian against the regenerated
+  card XML with no crash-log entry.
+
+### Still open
+
+- **Translation review.** The Bulgarian keywords, the RU/BG wording for
+  `btn_mystic_ruins` / `btn_dream_quest`, and the two toast strings were
+  authored during this pass and have not been reviewed against the published
+  editions.
+- **RU/BG parity.** RU keeps BANE / BOON / ILLNESS / INJURY / TALENT in English
+  while BG no longer does.
