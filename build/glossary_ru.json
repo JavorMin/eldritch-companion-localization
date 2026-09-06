@@ -1,10 +1,10 @@
 {
   "_note": "Russian glossary (ticket 02-multilang; card-type and condition-deck keywords completed 2026-09-06 to match BG). skill_words are toggled by the terms-on/off star; card_types and the ALL-CAPS condition-deck names are baked into both variants by build/localize_card_terms.py. Prose-only AO transliterations; the Ancient One dropdown and cards.xml deck tags stay ASCII English.",
   "skill_words": {
-    "OBSERVATION": "НАБЛЮДАТЕЛЬНОСТЬ",
-    "LORE": "ЗНАНИЕ",
+    "OBSERVATION": "ВНИМАНИЕ",
+    "LORE": "ЗНАНИЯ",
     "WILL": "ВОЛЯ",
-    "INFLUENCE": "ВЛИЯНИЕ",
+    "INFLUENCE": "ОБЩЕНИЕ",
     "STRENGTH": "СИЛА",
     "RECKONING": "РАСПЛАТА",
     "Random": "ПРОИЗВОЛЬНО"

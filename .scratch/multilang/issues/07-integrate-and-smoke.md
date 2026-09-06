@@ -323,17 +323,46 @@ so only its "карта пролога" wording was corrected; the name itself i
   МАГИЧЕСКИЙ / ЗАДАНИЕ / БЛАГО remain on screen.
 - 9 expansion boxes and 13 spinner rows survive EN->RU->EN; all five
   special-case Ancient Ones start in Russian with no crash-log entry.
+## Round 6 — the five Russian skill names (2026-09-06)
+
+The Справочник states: "На листе каждого сыщика указаны пять навыков: знания
+([), общение (]), внимание (|), сила (}) и воля ({)". `skill_words` disagreed on
+three of the five, so the locked section was reopened and corrected:
+
+| English | Official RU | Was | Tokens rewritten |
+|---|---|---|---|
+| Observation | ВНИМАНИЕ | НАБЛЮДАТЕЛЬНОСТЬ | 889 |
+| Influence | ОБЩЕНИЕ | ВЛИЯНИЕ | 538 |
+| Lore | ЗНАНИЯ | ЗНАНИЕ | 553 |
+| Strength | СИЛА | СИЛА | — |
+| Will | ВОЛЯ | ВОЛЯ | — |
+
+Reckoning stays РАСПЛАТА ("Расплата", Справочник index). 1980 bracket tokens
+rewritten across all 21 terms-on batches; the terms-off batches were regenerated
+from them, so the glossary star still swaps exactly these tokens and nothing
+else. Every occurrence in the card text was already inside brackets, so the
+substitution could not touch prose.
+
+Bulgarian skill words are untouched - there is no Bulgarian edition to check
+them against.
+
+### Round-6 evidence
+
+- `validate_variants.py` passes: five variants, parity 1086 IDs, glossary-diff
+  clean for both languages; signature verifies v1/v2/v3.
+- All five official tokens seen in play: `[ЗНАНИЯ]`, `[ОБЩЕНИЕ]`,
+  `[ОБЩЕНИЕ - 1]`, `[ВНИМАНИЕ]`, `[ВОЛЯ]`, `[ВОЛЯ + 1]`, `[ВОЛЯ - 1]`. No
+  `НАБЛЮДАТЕЛЬНОСТЬ` or `ВЛИЯНИЕ` anywhere in the RU tree.
+- Glossary star still reverts them: `[ЗНАНИЯ]` -> `[LORE]`, `[ВОЛЯ + 1]` ->
+  `[WILL + 1]`.
+- Full 12-check regression passes; 9 expansion boxes and 13 spinner rows survive
+  EN->RU->EN; all five special-case Ancient Ones start in Russian with no
+  crash-log entry.
 
 ### Still open
 
 - **Bulgarian is unverifiable in principle** - no published Bulgarian edition
   exists, so the whole BG glossary rests on the maintainer's judgement.
 - **Eight Russian subtypes unverified**: Relic, Tome, Incantation, Elixir,
-  Illness, Injury, Pursuit, Deal are not named in any Hobby World PDF.
-- **The Litany of Secrets prelude name** is unverified.
-- **The five skill names.** The Справочник says "пять навыков: знания ([),
-  общение (]), внимание (|), сила (}) и воля ({)". `skill_words` uses ВЛИЯНИЕ
-  for Influence and НАБЛЮДАТЕЛЬНОСТЬ for Observation, and the singular ЗНАНИЕ
-  where the edition uses the plural. Left alone: the section is marked LOCKED
-  and user-approved, and changing it rewrites every bracket token in the RU card
-  text and both RU variants.
+  Illness, Injury, Pursuit, Deal are not named in any Hobby World PDF, and
+  neither is the Litany of Secrets prelude.

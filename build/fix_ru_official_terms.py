@@ -80,6 +80,24 @@ STRINGS_RU = {
 # Prose spelling inside card text.
 PROSE_REMAP = {"Ньярлатотеп": "Ньярлатхотеп"}
 
+# The five skill names. Справочник: "На листе каждого сыщика указаны пять
+# навыков: знания ([), общение (]), внимание (|), сила (}) и воля ({)". These
+# are the bracket tokens the glossary star toggles, so the glossary entry and
+# the tokens baked into the terms-on batches have to move together; the
+# terms-off batches are regenerated from them afterwards.
+# Reckoning stays РАСПЛАТА ("Расплата", Справочник index). Strength and Will
+# already matched.
+SKILL_REMAP = {
+    "НАБЛЮДАТЕЛЬНОСТЬ": "ВНИМАНИЕ",   # Observation
+    "ВЛИЯНИЕ":          "ОБЩЕНИЕ",    # Influence
+    "ЗНАНИЕ":           "ЗНАНИЯ",     # Lore - the edition uses the plural
+}
+GLOSSARY_FIX["skill_words"] = {
+    "OBSERVATION": "ВНИМАНИЕ",
+    "INFLUENCE":   "ОБЩЕНИЕ",
+    "LORE":        "ЗНАНИЯ",
+}
+
 
 def fix_strings(work):
     p = os.path.join(work, "res/values-ru/strings.xml")
@@ -103,6 +121,7 @@ def main():
     check_only = "--check" in sys.argv
     rx = re.compile(r"\b(" + "|".join(sorted(REMAP, key=len, reverse=True)) + r")\b")
     prose_rx = re.compile("|".join(sorted(PROSE_REMAP, key=len, reverse=True)))
+    skill_rx = re.compile(r"\b(" + "|".join(sorted(SKILL_REMAP, key=len, reverse=True)) + r")\b")
 
     total = changed = 0
     for path in sorted(glob.glob(os.path.join(HERE, "batches", "batch_*.ru.json"))):
@@ -114,6 +133,8 @@ def main():
             v, n = rx.subn(lambda m: REMAP[m.group(1)], v)
             hits += n
             v, n = prose_rx.subn(lambda m: PROSE_REMAP[m.group(0)], v)
+            hits += n
+            v, n = skill_rx.subn(lambda m: SKILL_REMAP[m.group(1)], v)
             hits += n
             data[k] = v
         if not hits:
