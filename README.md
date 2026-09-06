@@ -31,7 +31,7 @@ This repository holds the pipeline that turns that one English APK into **four a
 | Eldritch BG | `reynier.eldritchcompanion.bg` | 🟢 green | fully Bulgarian cards and UI |
 | Eldritch Merged | `reynier.eldritchcompanion.merged` | 🟣 purple | one app, three languages, switchable mid-game |
 
-The merged build adds a **flag footer** to every screen. Tapping a flag re-translates the current card and every deck in place, preserving discard piles and draw order. A second toggle chooses between *localized* and *original English* game terms (skill words such as LORE / WILL, card types, conditions) so you can match whichever physical edition is on the table.
+All three builds replace the Remove Expedition screen with an **Expedition Deck** screen (main-screen button *Customize*): pick a location and set it as the next expedition, remove its cards, or return removed cards to the deck. The merged build adds a **flag footer** to every screen. Tapping a flag re-translates the current card and every deck in place, preserving discard piles and draw order. A second toggle chooses between *localized* and *original English* game terms (skill words such as LORE / WILL, card types, conditions) so you can match whichever physical edition is on the table.
 
 <p align="center">
   <img src="docs/setup-en.png" alt="Merged app setup screen in English" width="230">&nbsp;
@@ -91,6 +91,7 @@ build/
   merged.patch             everything the merged app changes vs. the English decompile
   build_merged.ps1         reproducible merged build
   snapshot_merged.py       regenerate merged.patch from work_merged/
+  customize_expedition.py  Expedition Deck screen (set next / remove / return) applied to any decompiled tree
   icon_tint.py             recolours the Elder Sign launcher icon (HSV, alpha-safe)
 SPEC-bulgarian.md          spec for the Bulgarian build
 .scratch/*/issues/         the tickets each build was delivered against

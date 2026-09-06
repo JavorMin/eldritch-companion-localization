@@ -1280,7 +1280,7 @@ z-P8pt4G;nq6LxKy!?$m5(L@9#3Y63qmbx94EigJl0*)@f{|p+RS(!+t=h+FyQ2hUv
 eME9gG7$S6cBd3@k=kKpB02v8I@hVZHp#KBdz*JlS
 
 diff --git a/work_orig/res/layout/activity_eldritch_companion.xml b/work_merged/res/layout/activity_eldritch_companion.xml
-index b7801e5..e3ab6d4 100644
+index b7801e5..f9d9294 100644
 --- a/work_orig/res/layout/activity_eldritch_companion.xml
 +++ b/work_merged/res/layout/activity_eldritch_companion.xml
 @@ -1,30 +1,37 @@
@@ -1332,7 +1332,7 @@ index b7801e5..e3ab6d4 100644
 +            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/gateButton" n1:background="#fe00cd5b" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginTop="10.0dip" n1:text="@string/btn_gate" n1:height="75.0dip" n1:onClick="drawCard" />
 +            <LinearLayout n1:orientation="horizontal" n1:id="@id/expLayout" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="10.0dip" n1:weightSum="6.0">
 +                <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/expeditionButton" n1:background="#ff1a0077" n1:layout_width="0.0dip" n1:layout_height="50.0dip" n1:text="@string/btn_expedition" n1:height="75.0dip" n1:layout_weight="4.0" n1:onClick="drawCard" />
-+                <Button n1:textSize="15.0dip" n1:layout_gravity="fill_horizontal|center" n1:id="@id/removeButton" n1:layout_width="0.0dip" n1:layout_height="50.0dip" n1:text="@string/btn_remove" n1:height="75.0dip" n1:singleLine="true" n1:layout_weight="2.0" n1:onClick="removeExpedition" />
++                <Button n1:textSize="15.0dip" n1:layout_gravity="fill_horizontal|center" n1:id="@id/removeButton" n1:layout_width="0.0dip" n1:layout_height="50.0dip" n1:text="@string/btn_customize" n1:height="75.0dip" n1:singleLine="true" n1:layout_weight="2.0" n1:onClick="removeExpedition" />
 +            </LinearLayout>
 +            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/mysticRuinsButton" n1:background="#a21d00f2" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_mystic_ruins" n1:height="75.0dip" n1:onClick="drawCard" />
 +            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/dreamQuestButton" n1:background="#ff5e30ad" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="@string/btn_dream_quest" n1:height="50.0dip" n1:onClick="drawCard" />
@@ -1375,10 +1375,10 @@ index fa85dda..0ae736b 100644
 +    </LinearLayout>
 +</LinearLayout>
 diff --git a/work_orig/res/layout/activity_remove_expedition.xml b/work_merged/res/layout/activity_remove_expedition.xml
-index 166de56..ede9deb 100644
+index 166de56..a29cb9a 100644
 --- a/work_orig/res/layout/activity_remove_expedition.xml
 +++ b/work_merged/res/layout/activity_remove_expedition.xml
-@@ -1,11 +1,16 @@
+@@ -1,11 +1,18 @@
 -<?xml version="1.0" encoding="utf-8"?>
 -<RelativeLayout n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
 -  xmlns:n1="http://schemas.android.com/apk/res/android">
@@ -1398,7 +1398,9 @@ index 166de56..ede9deb 100644
 +        <LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent" n1:baselineAligned="false">
 +            <TextView n1:textAppearance="?android:textAppearanceLarge" n1:textSize="20.0dip" n1:gravity="center_horizontal" n1:layout_gravity="center" n1:id="@id/currentLabel" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:text="@string/label_current" />
 +            <RadioGroup n1:layout_gravity="center_horizontal" n1:id="@id/expeditionGroup" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:layout_marginTop="40.0dip" n1:baselineAligned="false" />
-+            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/removeButton" n1:background="@drawable/round_button" n1:layout_width="120.0dip" n1:layout_height="wrap_content" n1:layout_marginTop="40.0dip" n1:layout_marginBottom="40.0dip" n1:text="@string/btn_remove" n1:onClick="removeExpeditions" />
++            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:background="@drawable/round_button" n1:paddingLeft="24.0dip" n1:paddingRight="24.0dip" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:minWidth="120.0dip" n1:layout_marginTop="40.0dip" n1:text="@string/btn_set_next" n1:onClick="setNextExpedition" />
++            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/removeButton" n1:background="@drawable/round_button" n1:layout_width="120.0dip" n1:layout_height="wrap_content" n1:layout_marginTop="20.0dip" n1:text="@string/btn_remove" n1:onClick="removeExpeditions" />
++            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:background="@drawable/round_button" n1:paddingLeft="24.0dip" n1:paddingRight="24.0dip" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:minWidth="120.0dip" n1:layout_marginBottom="40.0dip" n1:layout_marginTop="20.0dip" n1:text="@string/btn_return" n1:onClick="returnExpeditions" />
 +        </LinearLayout>
 +    </ScrollView>
 +    <LinearLayout n1:orientation="horizontal" n1:layout_width="fill_parent" n1:layout_height="50.0dip">
@@ -1471,7 +1473,7 @@ index 267d5bb..164a26d 100644
 +    </LinearLayout>
 +</LinearLayout>
 diff --git a/work_orig/res/layout-large/activity_eldritch_companion.xml b/work_merged/res/layout-large/activity_eldritch_companion.xml
-index 1d98602..e3ab6d4 100644
+index 1d98602..f9d9294 100644
 --- a/work_orig/res/layout-large/activity_eldritch_companion.xml
 +++ b/work_merged/res/layout-large/activity_eldritch_companion.xml
 @@ -1,30 +1,37 @@
@@ -1523,7 +1525,7 @@ index 1d98602..e3ab6d4 100644
 +            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/gateButton" n1:background="#fe00cd5b" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginTop="10.0dip" n1:text="@string/btn_gate" n1:height="75.0dip" n1:onClick="drawCard" />
 +            <LinearLayout n1:orientation="horizontal" n1:id="@id/expLayout" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="10.0dip" n1:weightSum="6.0">
 +                <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/expeditionButton" n1:background="#ff1a0077" n1:layout_width="0.0dip" n1:layout_height="50.0dip" n1:text="@string/btn_expedition" n1:height="75.0dip" n1:layout_weight="4.0" n1:onClick="drawCard" />
-+                <Button n1:textSize="15.0dip" n1:layout_gravity="fill_horizontal|center" n1:id="@id/removeButton" n1:layout_width="0.0dip" n1:layout_height="50.0dip" n1:text="@string/btn_remove" n1:height="75.0dip" n1:singleLine="true" n1:layout_weight="2.0" n1:onClick="removeExpedition" />
++                <Button n1:textSize="15.0dip" n1:layout_gravity="fill_horizontal|center" n1:id="@id/removeButton" n1:layout_width="0.0dip" n1:layout_height="50.0dip" n1:text="@string/btn_customize" n1:height="75.0dip" n1:singleLine="true" n1:layout_weight="2.0" n1:onClick="removeExpedition" />
 +            </LinearLayout>
 +            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/mysticRuinsButton" n1:background="#a21d00f2" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_mystic_ruins" n1:height="75.0dip" n1:onClick="drawCard" />
 +            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/dreamQuestButton" n1:background="#ff5e30ad" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="@string/btn_dream_quest" n1:height="50.0dip" n1:onClick="drawCard" />
@@ -1565,10 +1567,10 @@ index fa85dda..6293d86 100644
 +    </LinearLayout>
 +</LinearLayout>
 diff --git a/work_orig/res/layout-large/activity_remove_expedition.xml b/work_merged/res/layout-large/activity_remove_expedition.xml
-index 520d74b..ede9deb 100644
+index 520d74b..a29cb9a 100644
 --- a/work_orig/res/layout-large/activity_remove_expedition.xml
 +++ b/work_merged/res/layout-large/activity_remove_expedition.xml
-@@ -1,11 +1,16 @@
+@@ -1,11 +1,18 @@
 -<?xml version="1.0" encoding="utf-8"?>
 -<RelativeLayout n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
 -  xmlns:n1="http://schemas.android.com/apk/res/android">
@@ -1588,7 +1590,9 @@ index 520d74b..ede9deb 100644
 +        <LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent" n1:baselineAligned="false">
 +            <TextView n1:textAppearance="?android:textAppearanceLarge" n1:textSize="20.0dip" n1:gravity="center_horizontal" n1:layout_gravity="center" n1:id="@id/currentLabel" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:text="@string/label_current" />
 +            <RadioGroup n1:layout_gravity="center_horizontal" n1:id="@id/expeditionGroup" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:layout_marginTop="40.0dip" n1:baselineAligned="false" />
-+            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/removeButton" n1:background="@drawable/round_button" n1:layout_width="120.0dip" n1:layout_height="wrap_content" n1:layout_marginTop="40.0dip" n1:layout_marginBottom="40.0dip" n1:text="@string/btn_remove" n1:onClick="removeExpeditions" />
++            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:background="@drawable/round_button" n1:paddingLeft="24.0dip" n1:paddingRight="24.0dip" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:minWidth="120.0dip" n1:layout_marginTop="40.0dip" n1:text="@string/btn_set_next" n1:onClick="setNextExpedition" />
++            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/removeButton" n1:background="@drawable/round_button" n1:layout_width="120.0dip" n1:layout_height="wrap_content" n1:layout_marginTop="20.0dip" n1:text="@string/btn_remove" n1:onClick="removeExpeditions" />
++            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:background="@drawable/round_button" n1:paddingLeft="24.0dip" n1:paddingRight="24.0dip" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:minWidth="120.0dip" n1:layout_marginBottom="40.0dip" n1:layout_marginTop="20.0dip" n1:text="@string/btn_return" n1:onClick="returnExpeditions" />
 +        </LinearLayout>
 +    </ScrollView>
 +    <LinearLayout n1:orientation="horizontal" n1:layout_width="fill_parent" n1:layout_height="50.0dip">
@@ -1673,10 +1677,10 @@ index d2d2699..0266046 100644
 +    <item type="id" name="zLangRu" />
  </resources>
 diff --git a/work_orig/res/values/public.xml b/work_merged/res/values/public.xml
-index 2fb6dcd..a741785 100644
+index 2fb6dcd..5c490c9 100644
 --- a/work_orig/res/values/public.xml
 +++ b/work_merged/res/values/public.xml
-@@ -1,89 +1,102 @@
+@@ -1,89 +1,105 @@
 -<?xml version="1.0" encoding="utf-8"?>
 -<resources>
 -    <public type="color" name="shaded" id="0x7f010000" />
@@ -1865,14 +1869,17 @@ index 2fb6dcd..a741785 100644
 +    <public type="string" name="btn_dream_quest" id="0x7f070010" />
 +    <public type="string" name="toast_discard_empty" id="0x7f070011" />
 +    <public type="string" name="toast_expedition_empty" id="0x7f070012" />
++    <public type="string" name="btn_set_next" id="0x7f070013" />
++    <public type="string" name="btn_return" id="0x7f070014" />
++    <public type="string" name="btn_customize" id="0x7f070015" />
 +    <public type="style" name="AppTheme" id="0x7f080000" />
  </resources>
 \ No newline at end of file
 diff --git a/work_orig/res/values/strings.xml b/work_merged/res/values/strings.xml
-index 0b06d8d..d7cb2f6 100644
+index 0b06d8d..12ccc24 100644
 --- a/work_orig/res/values/strings.xml
 +++ b/work_merged/res/values/strings.xml
-@@ -1,13 +1,63 @@
+@@ -1,13 +1,66 @@
 -<?xml version="1.0" encoding="utf-8"?>
 -<resources>
 -    <string name="app_name">Eldritch Companion</string>
@@ -1896,7 +1903,7 @@ index 0b06d8d..d7cb2f6 100644
 +    <string name="title_activity_eldritch_companion">Eldritch Companion</string>
 +    <string name="title_activity_gallery">gallery</string>
 +    <string name="title_activity_pager">pager</string>
-+    <string name="title_activity_remove_expedition">Remove Expedition</string>
++    <string name="title_activity_remove_expedition">Expedition Deck</string>
 +    <string name="title_activity_three_part_card">Region</string>
 +
 +    <string name="setup_select_expansions">Select Expansions</string>
@@ -1930,6 +1937,9 @@ index 0b06d8d..d7cb2f6 100644
 +    <string name="btn_gate">Gate</string>
 +    <string name="btn_expedition">EXPEDITION [LOCATION]</string>
 +    <string name="btn_remove">Remove</string>
++    <string name="btn_set_next">Set as next</string>
++    <string name="btn_return">Return</string>
++    <string name="btn_customize">Customize</string>
 +    <string name="btn_mystic_ruins">Mystic Ruins [LOCATION]</string>
 +    <string name="btn_dream_quest">Dream-Quest [LOCATION]</string>
 +    <string name="btn_research">Research</string>
@@ -1951,17 +1961,17 @@ index 0b06d8d..d7cb2f6 100644
 +</resources>
 diff --git a/work_merged/res/values-bg/strings.xml b/work_merged/res/values-bg/strings.xml
 new file mode 100644
-index 0000000..6508001
+index 0000000..5dadcef
 --- /dev/null
 +++ b/work_merged/res/values-bg/strings.xml
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,61 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<resources>
 +    <string name="deck_menu_discard_card">Сложи карта</string>
 +    <string name="deck_menu_shuffle_deck">Разбъркай тестето</string>
 +    <string name="discard_menu_remove_card">Махни карта</string>
 +    <string name="main_menu_end_game">Край на играта</string>
-+    <string name="title_activity_remove_expedition">Махни експедиция</string>
++    <string name="title_activity_remove_expedition">Тесте за експедиции</string>
 +    <string name="title_activity_three_part_card">Регион</string>
 +
 +    <string name="setup_select_expansions">Избери допълнения</string>
@@ -1995,6 +2005,9 @@ index 0000000..6508001
 +    <string name="btn_gate">Портал</string>
 +    <string name="btn_expedition">ЕКСПЕДИЦИЯ [LOCATION]</string>
 +    <string name="btn_remove">Махни</string>
++    <string name="btn_set_next">Направи следваща</string>
++    <string name="btn_return">Върни</string>
++    <string name="btn_customize">Настрой</string>
 +    <string name="btn_mystic_ruins">Мистични руини [LOCATION]</string>
 +    <string name="btn_dream_quest">Сънно търсене [LOCATION]</string>
 +    <string name="btn_research">Изследване</string>
@@ -2015,17 +2028,17 @@ index 0000000..6508001
 +</resources>
 diff --git a/work_merged/res/values-ru/strings.xml b/work_merged/res/values-ru/strings.xml
 new file mode 100644
-index 0000000..462bfbd
+index 0000000..403d260
 --- /dev/null
 +++ b/work_merged/res/values-ru/strings.xml
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,61 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<resources>
 +    <string name="deck_menu_discard_card">Сбросить карту</string>
 +    <string name="deck_menu_shuffle_deck">Перемешать колоду</string>
 +    <string name="discard_menu_remove_card">Убрать карту</string>
 +    <string name="main_menu_end_game">Завершить игру</string>
-+    <string name="title_activity_remove_expedition">Убрать экспедицию</string>
++    <string name="title_activity_remove_expedition">Колода экспедиций</string>
 +    <string name="title_activity_three_part_card">Регион</string>
 +
 +    <string name="setup_select_expansions">Выберите дополнения</string>
@@ -2059,6 +2072,9 @@ index 0000000..462bfbd
 +    <string name="btn_gate">Врата</string>
 +    <string name="btn_expedition">ЭКСПЕДИЦИЯ [LOCATION]</string>
 +    <string name="btn_remove">Убрать</string>
++    <string name="btn_set_next">Сделать следующей</string>
++    <string name="btn_return">Вернуть</string>
++    <string name="btn_customize">Настроить</string>
 +    <string name="btn_mystic_ruins">Таинственные руины [LOCATION]</string>
 +    <string name="btn_dream_quest">Сновидческие искания [LOCATION]</string>
 +    <string name="btn_research">Исследование</string>
@@ -2138,7 +2154,7 @@ index ee7ec40..7fa67ef 100644
  
  .field public static BASE:Z
 diff --git a/work_orig/smali/reynier/eldritchcompanion/Decks.smali b/work_merged/smali/reynier/eldritchcompanion/Decks.smali
-index ee5ea95..96e645a 100644
+index ee5ea95..c3e7b1d 100644
 --- a/work_orig/smali/reynier/eldritchcompanion/Decks.smali
 +++ b/work_merged/smali/reynier/eldritchcompanion/Decks.smali
 @@ -373,7 +373,7 @@
@@ -2177,7 +2193,200 @@ index ee5ea95..96e645a 100644
  
      invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
-@@ -934,6 +934,93 @@
+@@ -893,6 +893,192 @@
+     return-void
+ .end method
+ 
++.method public setExpeditionLocation(Ljava/lang/String;)V
++    .locals 4
++    .param p1, "region"    # Ljava/lang/String;
++
++    iget-object v2, p0, Lreynier/eldritchcompanion/Decks;->decks:Ljava/util/Map;
++
++    const-string v3, "EXPEDITION"
++
++    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/util/List;
++
++    const/4 v0, 0x0
++
++    :goto_0
++    invoke-interface {v1}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    if-ge v0, v2, :cond_1
++
++    invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Lreynier/eldritchcompanion/Card;
++
++    iget-object v3, v2, Lreynier/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
++
++    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_0
++
++    invoke-interface {v1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
++
++    const/4 v3, 0x0
++
++    invoke-interface {v1, v3, v2}, Ljava/util/List;->add(ILjava/lang/Object;)V
++
++    return-void
++
++    :cond_0
++    add-int/lit8 v0, v0, 0x1
++
++    goto :goto_0
++
++    :cond_1
++    return-void
++.end method
++
++.method public returnExpeditions(Ljava/lang/String;)V
++    .locals 6
++    .param p1, "region"    # Ljava/lang/String;
++
++    iget-object v3, p0, Lreynier/eldritchcompanion/Decks;->decks:Ljava/util/Map;
++
++    const-string v4, "DISCARD"
++
++    invoke-interface {v3, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/util/List;
++
++    iget-object v3, p0, Lreynier/eldritchcompanion/Decks;->decks:Ljava/util/Map;
++
++    const-string v4, "EXPEDITION"
++
++    invoke-interface {v3, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Ljava/util/List;
++
++    const/4 v0, 0x0
++
++    :goto_0
++    invoke-interface {v1}, Ljava/util/List;->size()I
++
++    move-result v3
++
++    if-ge v0, v3, :cond_1
++
++    invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, Lreynier/eldritchcompanion/Card;
++
++    iget-object v3, v4, Lreynier/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
++
++    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_0
++
++    iget-object v3, v4, Lreynier/eldritchcompanion/Card;->encountered:Ljava/lang/String;
++
++    const-string v5, "removed"
++
++    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_0
++
++    const-string v3, "NONE"
++
++    iput-object v3, v4, Lreynier/eldritchcompanion/Card;->encountered:Ljava/lang/String;
++
++    invoke-interface {v1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
++
++    invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    goto :goto_0
++
++    :cond_0
++    add-int/lit8 v0, v0, 0x1
++
++    goto :goto_0
++
++    :cond_1
++    invoke-static {v2}, Ljava/util/Collections;->shuffle(Ljava/util/List;)V
++
++    return-void
++.end method
++
++.method public getRemovedExpeditionLocations()Ljava/util/Set;
++    .locals 5
++
++    new-instance v1, Ljava/util/TreeSet;
++
++    invoke-direct {v1}, Ljava/util/TreeSet;-><init>()V
++
++    iget-object v2, p0, Lreynier/eldritchcompanion/Decks;->decks:Ljava/util/Map;
++
++    const-string v3, "DISCARD"
++
++    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Ljava/util/List;
++
++    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v2
++
++    :goto_0
++    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v3
++
++    if-eqz v3, :cond_0
++
++    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lreynier/eldritchcompanion/Card;
++
++    iget-object v3, v0, Lreynier/eldritchcompanion/Card;->encountered:Ljava/lang/String;
++
++    const-string v4, "removed"
++
++    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :goto_0
++
++    iget-object v3, v0, Lreynier/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
++
++    invoke-interface {v1, v3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
++
++    goto :goto_0
++
++    :cond_0
++    return-object v1
++.end method
++
+ .method public shuffleDeck(Ljava/lang/String;)V
+     .locals 2
+     .param p1, "deckName"    # Ljava/lang/String;
+@@ -934,6 +1120,93 @@
      return-void
  .end method
  
@@ -6465,10 +6674,25 @@ index 6b1a4f7..8edb040 100644
 +    return-void
 +.end method
 diff --git a/work_orig/smali/reynier/eldritchcompanion/GUI/RemoveExpedition.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/RemoveExpedition.smali
-index 2769aa1..beab868 100644
+index 2769aa1..2bd9b13 100644
 --- a/work_orig/smali/reynier/eldritchcompanion/GUI/RemoveExpedition.smali
 +++ b/work_merged/smali/reynier/eldritchcompanion/GUI/RemoveExpedition.smali
-@@ -80,6 +80,9 @@
+@@ -67,6 +67,14 @@
+     .line 69
+     .end local v0    # "card":Lreynier/eldritchcompanion/Card;
+     :cond_0
++    sget-object v2, Lreynier/eldritchcompanion/Decks;->CARDS:Lreynier/eldritchcompanion/Decks;
++
++    invoke-virtual {v2}, Lreynier/eldritchcompanion/Decks;->getRemovedExpeditionLocations()Ljava/util/Set;
++
++    move-result-object v2
++
++    invoke-interface {v1, v2}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
++
+     return-object v1
+ .end method
+ 
+@@ -80,6 +88,9 @@
      .line 28
      invoke-super/range {p0 .. p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
  
@@ -6478,7 +6702,7 @@ index 2769aa1..beab868 100644
      .line 29
      const v20, 0x7f050003
  
-@@ -89,6 +92,8 @@
+@@ -89,6 +100,8 @@
  
      invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->setContentView(I)V
  
@@ -6487,10 +6711,84 @@ index 2769aa1..beab868 100644
      .line 31
      new-instance v4, Landroid/util/DisplayMetrics;
  
-@@ -374,3 +379,27 @@
+@@ -374,3 +387,101 @@
      .line 78
      return-void
  .end method
++
++.method public setNextExpedition(Landroid/view/View;)V
++    .locals 4
++    .param p1, "view"    # Landroid/view/View;
++
++    const v2, 0x7f040020
++
++    invoke-virtual {p0, v2}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->findViewById(I)Landroid/view/View;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/widget/RadioGroup;
++
++    invoke-virtual {v1}, Landroid/widget/RadioGroup;->getCheckedRadioButtonId()I
++
++    move-result v2
++
++    invoke-virtual {p0, v2}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->findViewById(I)Landroid/view/View;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/widget/RadioButton;
++
++    sget-object v3, Lreynier/eldritchcompanion/Decks;->CARDS:Lreynier/eldritchcompanion/Decks;
++
++    invoke-virtual {v0}, Landroid/widget/RadioButton;->getText()Ljava/lang/CharSequence;
++
++    move-result-object v2
++
++    check-cast v2, Ljava/lang/String;
++
++    invoke-virtual {v3, v2}, Lreynier/eldritchcompanion/Decks;->setExpeditionLocation(Ljava/lang/String;)V
++
++    invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->finish()V
++
++    return-void
++.end method
++
++.method public returnExpeditions(Landroid/view/View;)V
++    .locals 4
++    .param p1, "view"    # Landroid/view/View;
++
++    const v2, 0x7f040020
++
++    invoke-virtual {p0, v2}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->findViewById(I)Landroid/view/View;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/widget/RadioGroup;
++
++    invoke-virtual {v1}, Landroid/widget/RadioGroup;->getCheckedRadioButtonId()I
++
++    move-result v2
++
++    invoke-virtual {p0, v2}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->findViewById(I)Landroid/view/View;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/widget/RadioButton;
++
++    sget-object v3, Lreynier/eldritchcompanion/Decks;->CARDS:Lreynier/eldritchcompanion/Decks;
++
++    invoke-virtual {v0}, Landroid/widget/RadioButton;->getText()Ljava/lang/CharSequence;
++
++    move-result-object v2
++
++    check-cast v2, Ljava/lang/String;
++
++    invoke-virtual {v3, v2}, Lreynier/eldritchcompanion/Decks;->returnExpeditions(Ljava/lang/String;)V
++
++    invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->finish()V
++
++    return-void
++.end method
 +
 +.method public setLangEn(Landroid/view/View;)V
 +    .locals 1
