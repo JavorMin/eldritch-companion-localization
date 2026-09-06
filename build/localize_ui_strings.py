@@ -30,8 +30,11 @@ STRINGS = [
      "EXPEDITION [LOCATION]",  "ЭКСПЕДИЦИЯ [LOCATION]",  "ЕКСПЕДИЦИЯ [LOCATION]"),
     ("btn_mystic_ruins",       0x7f07000f,
      "Mystic Ruins [LOCATION]", "Таинственные руины [LOCATION]", "Мистични руини [LOCATION]"),
+    # RU wording checked against Hobby World's «Древний ужас»: the Strange
+    # Remnants rulebook uses «Таинственные руины» throughout, and «Мир грёз»
+    # names the Dream-Quest locations «локации сновидческих исканий».
     ("btn_dream_quest",        0x7f070010,
-     "Dream-Quest [LOCATION]", "Сновидческий поиск [LOCATION]", "Сънно търсене [LOCATION]"),
+     "Dream-Quest [LOCATION]", "Сновидческие искания [LOCATION]", "Сънно търсене [LOCATION]"),
     ("toast_discard_empty",    0x7f070011,
      "Discard Pile is Empty.", "Сброс пуст.",             "Няма сложени карти."),
     ("toast_expedition_empty", 0x7f070012,

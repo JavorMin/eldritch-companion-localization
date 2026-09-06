@@ -208,11 +208,82 @@ Closed everything round 2 left open.
 - Full 12-check regression passes again; 9 expansion boxes and 13 spinner rows
   survive EN->RU->EN; all five special-case Ancient Ones start in Russian
   against the regenerated card XML with no crash-log entry.
+## Round 5 — terminology checked against the published editions (2026-09-06)
+
+### Bulgarian: no edition to check against
+
+Eldritch Horror has never been published in Bulgarian. Bulgarian retailers
+(time2play.bg, Ozone.bg, boardgames-bg.com, bgknijarnica.com) list only the
+English edition, several explicitly noting there are no Bulgarian rules. The
+whole BG glossary is therefore an original translation with no external
+authority; it stands or falls on the maintainer's judgement.
+
+### Russian: checked against Hobby World's «Древний ужас»
+
+Sources, all official Hobby World PDFs:
+
+- Справочник (rules reference) — alphabetical index, "см. Подтипы" entries
+- Правила игры «Древний ужас» (base rulebook)
+- «Под пирамидами», «Хребты безумия», «Мир грёз», «Таинственные руины»
+
+| English | Official RU | Was | Verdict |
+|---|---|---|---|
+| Ally | союзник | СОЮЗНИК | correct |
+| Weapon | оружие | ОРУЖИЕ | correct |
+| Trinket | безделушка | БЕЗДЕЛУШКА | correct |
+| Service | услуга | УСЛУГА | correct |
+| Ritual | ритуал | РИТУАЛ | correct |
+| Character | персонаж | ПЕРСОНАЖ | correct |
+| Madness | безумие | БЕЗУМИЕ | correct |
+| Bane | напасть | НАПАСТЬ | correct |
+| Talent | талант | ТАЛАНТ | correct |
+| Item | **вещь** | ПРЕДМЕТ | **corrected** |
+| Glamour | **чары** | ГЛАМУР | **corrected** |
+| Magical | **волшебная** | МАГИЧЕСКИЙ | **corrected** |
+| Task | **задача** | ЗАДАНИЕ | **corrected** |
+| Boon | **дар** | БЛАГО | **corrected** |
+| Mystic Ruins | таинственные руины | Таинственные руины | correct |
+| Strange Remnants | **Таинственные руины** | Загадочные руины | **corrected** |
+| Dream-Quest | **сновидческие искания** | Сновидческий поиск | **corrected** |
+| Expedition | экспедиция | ЭКСПЕДИЦИЯ | correct |
+
+Quotes behind the corrections: the Справочник index lists the subtypes as
+"Безделушка · Вещь · Волшебная · Оружие · Ритуал · Союзник · Услуга · Чары";
+«Под пирамидами» and «Хребты безумия» write "активы-задачи" and
+"активами-задачами"; «Под пирамидами» has "на карте состояния с подтипом
+напасть или дар"; «Мир грёз» has "Локации сновидческих исканий" and "жетон
+сновидческих исканий"; both printings of the Strange Remnants rulebook use
+«Таинственные руины» throughout, for the expansion and the encounters alike
+(«Загадочные руины» survives only in an old filename slug).
+
+Applied by `build/fix_ru_official_terms.py` (157 substitutions across 17 batch
+files, plus the glossary), with `values-ru/strings.xml` updated for the
+expansion name and the Dream-Quest button.
+
+### Not found in any official source
+
+Relic, Tome, Incantation, Elixir, Illness, Injury, Pursuit and Deal do not
+appear as named subtypes in the rulebooks that Hobby World publishes as PDFs;
+they are presumably printed only on the cards themselves. The current values
+(РЕЛИКВИЯ, ТОМИК, ЗАКЛЯТИЕ, ЭЛИКСИР, БОЛЕЗНЬ, ТРАВМА, ПРЕСЛЕДОВАНИЕ, СДЕЛКА)
+are plausible and internally consistent but unverified.
+
+### Open question: the five skill names
+
+The Справочник states outright: "пять навыков: знания ([), общение (]),
+внимание (|), сила (}) и воля ({)". The app's `skill_words` - the locked,
+user-approved section, and by far the most visible tokens in play - use
+ВЛИЯНИЕ for Influence and НАБЛЮДАТЕЛЬНОСТЬ for Observation, where the published
+edition says **общение** and **внимание**. ЗНАНИЕ is singular where the edition
+uses the plural «знания». СИЛА and ВОЛЯ match.
+
+Not changed: `skill_words` is marked LOCKED and user-approved, changing it
+rewrites every bracket token in the RU card text and both RU variants, and the
+decision is the maintainer's to make.
 
 ### Still open
 
-- **Translation review.** Every term authored during rounds 3-4 is unreviewed
-  against the published editions: the Bulgarian card-type and condition-deck
-  keywords, the Russian NAPAST'/BLAGO/BOLEZN'/TRAVMA/TALANT set plus SERVICE and
-  TASK, the RU/BG wording for `btn_mystic_ruins` and `btn_dream_quest`, and the
-  two toast strings.
+- The Bulgarian terms remain unverifiable in principle - no published edition.
+- Eight Russian subtypes above are unverified.
+- The Russian skill-name question.
+- Round-5 changes have not yet been re-smoked on the device.
