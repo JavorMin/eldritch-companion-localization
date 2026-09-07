@@ -50,7 +50,7 @@
     .line 419
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$200(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/widget/Spinner;
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$100(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/widget/Spinner;
 
     move-result-object p1
 

@@ -38,28 +38,37 @@
 .method public static main([Ljava/lang/String;)V
     .registers 4
 
-    .line 60
-    nop
-
-    .line 61
-    nop
-
-    .line 62
-    nop
-
-    .line 63
-    nop
-
-    .line 64
-    nop
-
-    .line 65
-    nop
-
-    .line 68
-    nop
-
     .line 69
+    nop
+
+    .line 70
+    nop
+
+    .line 71
+    nop
+
+    .line 72
+    nop
+
+    .line 73
+    nop
+
+    .line 74
+    nop
+
+    .line 76
+    nop
+
+    .line 78
+    nop
+
+    .line 81
+    nop
+
+    .line 84
+    nop
+
+    .line 85
     new-instance p0, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     const-wide/16 v0, 0x539
@@ -70,34 +79,34 @@
 
     invoke-direct {v2, v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;-><init>(J)V
 
-    .line 70
+    .line 86
     const/4 v0, 0x0
 
-    :goto_14
+    :goto_17
     const/16 v1, 0x3e8
 
-    if-ge v0, v1, :cond_1f
+    if-ge v0, v1, :cond_22
 
-    .line 71
+    .line 87
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->next()D
 
-    .line 72
+    .line 88
     nop
 
-    .line 70
+    .line 86
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_14
+    goto :goto_17
 
-    .line 74
-    :cond_1f
+    .line 90
+    :cond_22
     sget-object p0, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
     const-string v0, "Fx: ok"
 
     invoke-virtual {p0, v0}, Ljava/io/PrintStream;->println(Ljava/lang/String;)V
 
-    .line 75
+    .line 91
     return-void
 .end method
 
@@ -216,6 +225,27 @@
     .line 35
     :cond_58
     invoke-virtual {v0, v1, p0}, Ljava/lang/StringBuilder;->substring(II)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static stations(Ljava/lang/String;)Ljava/lang/String;
+    .registers 3
+
+    .line 44
+    const-string v0, " \u2014 "
+
+    const-string v1, " \u00b7 "
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string v0, " - "
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 

@@ -72,14 +72,12 @@
     .line 217
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$footer:Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_17
+    if-eqz v0, :cond_15
 
     .line 218
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
-
-    invoke-static {v1, v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$100(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/ViewGroup;)V
+    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->segmented(Landroid/view/ViewGroup;)V
 
     .line 220
-    :cond_17
+    :cond_15
     return-void
 .end method

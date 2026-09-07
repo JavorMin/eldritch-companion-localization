@@ -22,13 +22,13 @@
 .method public constructor <init>(J)V
     .registers 3
 
-    .line 45
+    .line 54
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 46
+    .line 55
     iput-wide p1, p0, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->s:J
 
-    .line 47
+    .line 56
     return-void
 .end method
 
@@ -37,7 +37,7 @@
 .method public next()D
     .registers 5
 
-    .line 50
+    .line 59
     iget-wide v0, p0, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->s:J
 
     const-wide/16 v2, 0x41a7
@@ -50,7 +50,7 @@
 
     iput-wide v0, p0, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->s:J
 
-    .line 51
+    .line 60
     long-to-double v0, v0
 
     const-wide v2, 0x41dfffffffc00000L    # 2.147483647E9
@@ -63,7 +63,7 @@
 .method public range(DD)D
     .registers 7
 
-    .line 55
+    .line 64
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->next()D
 
     move-result-wide v0

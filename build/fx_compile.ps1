@@ -37,14 +37,14 @@ foreach ($d in $classes, $stubOut, $dexDir, $smali) {
 #     leaving them as .java beside the sources would compile them into $classes and dex them.
 $stubs = @(Get-ChildItem -Recurse build\fx\stubs -Filter *.java | ForEach-Object { $_.FullName })
 if ($stubs) {
-    & javac -nowarn -source 8 -target 8 -bootclasspath $AndroidJar -d $stubOut @stubs
+    & javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath $AndroidJar -d $stubOut @stubs
     if ($LASTEXITCODE -ne 0) { throw "javac failed on stubs" }
 }
 
 # 1b. javac against the SDK android.jar; stubs resolve app members but are not dexed.
 $sources = Get-ChildItem -Recurse build\fx\src -Filter *.java | ForEach-Object { $_.FullName }
 if (-not $sources) { throw "no sources under build/fx/src" }
-& javac -nowarn -source 8 -target 8 -bootclasspath $AndroidJar -classpath $stubOut `
+& javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath $AndroidJar -classpath $stubOut `
         -d $classes @sources
 if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 

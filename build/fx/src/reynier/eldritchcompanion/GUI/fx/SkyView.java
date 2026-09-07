@@ -32,13 +32,24 @@ public final class SkyView extends View {
     private float[][] stars;          // per layer: x0,y0,x1,y1,...
     private Shader sky;
 
-    /** The design's meteor band on Setup: x in [20,320] dp, y in [10,270] dp. */
+    /** The design's meteor band on Setup: x in [20,320] dp, y in [10,270] dp; Main: y <= 80 dp. */
     private static final float METEOR_MAX_Y = 270f;
+    private static final float METEOR_MAX_Y_BAND = 80f;
+
+    /** Main's header band: the design puts a streak over the Ancient One art, and no stars. */
+    private boolean band;
 
     private long meteorAt;
     private float mx, my, mAngle, mTravel, mDur;
 
     private final Fx.Rnd meteorRnd = new Fx.Rnd(SystemClock.uptimeMillis() & 0x7fffffff | 1);
+
+    /** The Main header band: shooting stars only, over whatever is already drawn there. */
+    public static SkyView band(Context c) {
+        SkyView v = new SkyView(c);
+        v.band = true;
+        return v;
+    }
 
     public SkyView(Context c) {
         super(c);
@@ -54,6 +65,9 @@ public final class SkyView extends View {
 
     @Override
     protected void onSizeChanged(int w, int h, int ow, int oh) {
+        if (band) {
+            return;
+        }
         Fx.Rnd r = new Fx.Rnd(1337);
         stars = new float[COUNT.length][];
         for (int l = 0; l < COUNT.length; l++) {
@@ -86,6 +100,14 @@ public final class SkyView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         int w = getWidth(), h = getHeight();
+        if (band) {
+            if (!reduced && drawMeteor(canvas, SystemClock.uptimeMillis())) {
+                postInvalidateDelayed(16);
+            } else if (!reduced) {
+                postInvalidateDelayed(60);
+            }
+            return;
+        }
         if (stars == null || w == 0) {
             return;
         }
@@ -127,7 +149,7 @@ public final class SkyView extends View {
                 return false;
             }
             mx = (float) meteorRnd.range(20, 320) * density;
-            my = (float) meteorRnd.range(10, METEOR_MAX_Y) * density;
+            my = (float) meteorRnd.range(10, band ? METEOR_MAX_Y_BAND : METEOR_MAX_Y) * density;
             mAngle = (float) meteorRnd.range(20, 45);
             mTravel = (float) meteorRnd.range(180, 320) * density;
             mDur = (float) meteorRnd.range(900, 1400);

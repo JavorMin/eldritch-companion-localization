@@ -21,6 +21,7 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -112,14 +113,33 @@ public final class Ui {
      * evenly before API 29, and the design's overlays are not evenly spaced.
      */
     public static Drawable vGradient(final int[] colors, final float[] stops) {
+        return vGradient(colors, stops, 0);
+    }
+
+    /** As above, rounded: the deck tile's overlays have to follow the card's corners. */
+    public static Drawable vGradient(final int[] colors, final float[] stops, float radiusPx) {
         PaintDrawable d = new PaintDrawable();
-        d.setShape(new android.graphics.drawable.shapes.RectShape());
+        // A PaintDrawable with no shape drops the shader and paints flat black, so radius 0 keeps
+        // the plain RectShape rather than going through setCornerRadius(0).
+        if (radiusPx > 0) {
+            d.setCornerRadius(radiusPx);
+        } else {
+            d.setShape(new android.graphics.drawable.shapes.RectShape());
+        }
         d.setShaderFactory(new ShapeDrawable.ShaderFactory() {
             @Override
             public Shader resize(int w, int h) {
                 return new LinearGradient(0, 0, 0, h, colors, stops, Shader.TileMode.CLAMP);
             }
         });
+        return d;
+    }
+
+    /** The deck tile's 4 dp colour edge: rounded on the left, square where the card continues. */
+    public static Drawable leftEdge(int color, float radiusPx) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadii(new float[]{radiusPx, radiusPx, 0, 0, 0, 0, radiusPx, radiusPx});
         return d;
     }
 
@@ -156,6 +176,28 @@ public final class Ui {
         return new LinearLayout.LayoutParams(w, h, weight);
     }
 
+    /**
+     * The EN / RU / BG segmented control, on every screen of the merged app.
+     * LangHelper.styleFooter disables the active language, which is how the active option is read.
+     */
+    public static void segmented(ViewGroup footer) {
+        Context c = footer.getContext();
+        footer.setBackground(rect(0, BORDER, dp(c, 1), dp(c, 8)));
+        footer.setPadding(dp(c, 2), dp(c, 2), dp(c, 2), dp(c, 2));
+        for (int i = 0; i < footer.getChildCount(); i++) {
+            android.widget.Button b = (android.widget.Button) footer.getChildAt(i);
+            boolean active = !b.isEnabled();
+            b.setBackground(active ? rect(SEG_ACTIVE, 0, 0, dp(c, 6)) : null);
+            b.setTextColor(active ? SEG_TEXT : TEXT);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            b.setAllCaps(false);
+            b.setPadding(0, 0, 0, 0);
+            b.setMinWidth(0);
+            b.setMinHeight(0);
+        }
+        footer.requestLayout();
+    }
+
     /** Round the view to a circle (portraits, map thumbnails). */
     public static void circle(View v) {
         v.setOutlineProvider(new ViewOutlineProvider() {
@@ -165,6 +207,93 @@ public final class Ui {
             }
         });
         v.setClipToOutline(true);
+    }
+
+    /** Round the view to a rounded rectangle (the deck tile's art). */
+    public static void round(View v, final float radiusPx) {
+        v.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), radiusPx);
+            }
+        });
+        v.setClipToOutline(true);
+    }
+
+    /**
+     * The design's tap: press squashes to .96 and brightens, release sends an accent pulse ring
+     * outwards, and the action runs {@code delayMs} after the click so the ring is seen first.
+     *
+     * <p>The ring is added to the window's content view rather than to {@code v}, so it can grow
+     * past the view's bounds whatever the view is nested in.
+     */
+    public static void tap(final View v, final float radiusPx, final int delayMs,
+                           final Runnable action) {
+        final boolean reduced = reducedMotion(v.getContext());
+        v.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View view, android.view.MotionEvent e) {
+                int what = e.getActionMasked();
+                if (!reduced && what == android.view.MotionEvent.ACTION_DOWN) {
+                    press(v, true);
+                } else if (what == android.view.MotionEvent.ACTION_UP
+                        || what == android.view.MotionEvent.ACTION_CANCEL) {
+                    press(v, false);
+                }
+                return false;               // the click listener below still fires
+            }
+        });
+        v.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (reduced) {
+                    action.run();
+                    return;
+                }
+                ring(v, radiusPx);
+                v.postDelayed(action, delayMs);
+            }
+        });
+    }
+
+    private static void press(View v, boolean down) {
+        v.animate().scaleX(down ? 0.96f : 1f).scaleY(down ? 0.96f : 1f).setDuration(120).start();
+        if (!down) {
+            v.setLayerType(View.LAYER_TYPE_NONE, null);
+            return;
+        }
+        Paint p = new Paint();
+        p.setColorFilter(new android.graphics.ColorMatrixColorFilter(new float[]{
+                1.12f, 0, 0, 0, 0, 0, 1.12f, 0, 0, 0, 0, 0, 1.12f, 0, 0, 0, 0, 0, 1, 0}));
+        v.setLayerType(View.LAYER_TYPE_HARDWARE, p);
+    }
+
+    /** {@code box-shadow 0 0 0 0 accent55 -> 0 0 0 14dp transparent}, 450 ms. */
+    static void ring(View v, float radiusPx) {
+        Context c = v.getContext();
+        View root = v.getRootView().findViewById(android.R.id.content);
+        if (!(root instanceof FrameLayout) || v.getWidth() == 0) {
+            return;
+        }
+        final FrameLayout host = (FrameLayout) root;
+        int[] at = new int[2], origin = new int[2];
+        v.getLocationInWindow(at);
+        host.getLocationInWindow(origin);
+
+        final View r = new View(c);
+        r.setBackground(rect(0, 0x8c9184d9, dp(c, 2), Math.round(radiusPx)));
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(v.getWidth(), v.getHeight());
+        lp.leftMargin = at[0] - origin[0];
+        lp.topMargin = at[1] - origin[1];
+        host.addView(r, lp);
+        r.animate().scaleX(1f + dp(c, 28) / (float) v.getWidth())
+                .scaleY(1f + dp(c, 28) / (float) v.getHeight()).alpha(0f).setDuration(450)
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        host.removeView(r);
+                    }
+                }).start();
     }
 
     /**

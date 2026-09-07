@@ -59,7 +59,7 @@
     .line 608
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$900(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
+    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$800(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
 
     move-result-object v0
 
@@ -72,7 +72,7 @@
     .line 609
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$900(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
+    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$800(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
 
     move-result-object v0
 

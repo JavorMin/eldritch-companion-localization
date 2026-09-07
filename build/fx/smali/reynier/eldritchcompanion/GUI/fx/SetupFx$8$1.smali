@@ -54,7 +54,7 @@
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8$1;->val$v:Landroid/view/View;
 
-    invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$800(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;)V
+    invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$700(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;)V
 
     .line 594
     return-void

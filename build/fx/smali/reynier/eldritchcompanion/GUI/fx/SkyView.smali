@@ -12,10 +12,14 @@
 
 .field private static final METEOR_MAX_Y:F = 270.0f
 
+.field private static final METEOR_MAX_Y_BAND:F = 80.0f
+
 .field private static final SIZE:[F
 
 
 # instance fields
+.field private band:Z
+
 .field private final density:F
 
 .field private mAngle:F
@@ -102,7 +106,7 @@
 .method public constructor <init>(Landroid/content/Context;)V
     .registers 7
 
-    .line 44
+    .line 55
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     .line 27
@@ -121,7 +125,7 @@
 
     iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorPaint:Landroid/graphics/Paint;
 
-    .line 41
+    .line 45
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
@@ -140,14 +144,14 @@
 
     iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorRnd:Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
-    .line 45
+    .line 56
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->reducedMotion(Landroid/content/Context;)Z
 
     move-result v0
 
     iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->reduced:Z
 
-    .line 46
+    .line 57
     invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -160,12 +164,12 @@
 
     iput p1, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->density:F
 
-    .line 47
+    .line 58
     const/4 p1, 0x0
 
     invoke-virtual {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->setWillNotDraw(Z)V
 
-    .line 48
+    .line 59
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
@@ -178,14 +182,31 @@
 
     iput-wide v0, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorAt:J
 
-    .line 49
+    .line 60
     return-void
+.end method
+
+.method public static band(Landroid/content/Context;)Lreynier/eldritchcompanion/GUI/fx/SkyView;
+    .registers 2
+
+    .line 49
+    new-instance v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;
+
+    invoke-direct {v0, p0}, Lreynier/eldritchcompanion/GUI/fx/SkyView;-><init>(Landroid/content/Context;)V
+
+    .line 50
+    const/4 p0, 0x1
+
+    iput-boolean p0, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->band:Z
+
+    .line 51
+    return-object v0
 .end method
 
 .method private drawMeteor(Landroid/graphics/Canvas;J)Z
     .registers 20
 
-    .line 125
+    .line 147
     move-object/from16 v0, p0
 
     move-wide/from16 v1, p2
@@ -198,19 +219,19 @@
 
     cmpl-float v3, v3, v5
 
-    if-nez v3, :cond_6d
+    if-nez v3, :cond_74
 
-    .line 126
+    .line 148
     iget-wide v6, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorAt:J
 
     cmp-long v3, v1, v6
 
     if-gez v3, :cond_13
 
-    .line 127
+    .line 149
     return v4
 
-    .line 129
+    .line 151
     :cond_13
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorRnd:Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
@@ -230,13 +251,23 @@
 
     iput v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->mx:F
 
-    .line 130
+    .line 152
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorRnd:Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     const-wide/high16 v10, 0x4024000000000000L    # 10.0
 
+    iget-boolean v12, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->band:Z
+
+    if-eqz v12, :cond_2f
+
+    const-wide/high16 v12, 0x4054000000000000L    # 80.0
+
+    goto :goto_34
+
+    :cond_2f
     const-wide v12, 0x4070e00000000000L    # 270.0
 
+    :goto_34
     invoke-virtual {v3, v10, v11, v12, v13}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->range(DD)D
 
     move-result-wide v10
@@ -249,7 +280,7 @@
 
     iput v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->my:F
 
-    .line 131
+    .line 153
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorRnd:Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     const-wide v10, 0x4046800000000000L    # 45.0
@@ -262,7 +293,7 @@
 
     iput v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->mAngle:F
 
-    .line 132
+    .line 154
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorRnd:Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     const-wide v6, 0x4066800000000000L    # 180.0
@@ -279,7 +310,7 @@
 
     iput v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->mTravel:F
 
-    .line 133
+    .line 155
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorRnd:Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     const-wide v6, 0x408c200000000000L    # 900.0
@@ -294,11 +325,11 @@
 
     iput v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->mDur:F
 
-    .line 134
+    .line 156
     iput-wide v1, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorAt:J
 
-    .line 136
-    :cond_6d
+    .line 158
+    :cond_74
     iget-wide v6, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorAt:J
 
     sub-long v6, v1, v6
@@ -309,17 +340,17 @@
 
     div-float/2addr v3, v6
 
-    .line 137
+    .line 159
     const/high16 v6, 0x3f800000    # 1.0f
 
     cmpl-float v7, v3, v6
 
-    if-ltz v7, :cond_85
+    if-ltz v7, :cond_8c
 
-    .line 138
+    .line 160
     iput v5, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->mDur:F
 
-    .line 139
+    .line 161
     invoke-direct/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->nextGap()J
 
     move-result-wide v5
@@ -328,18 +359,18 @@
 
     iput-wide v1, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorAt:J
 
-    .line 140
+    .line 162
     return v4
 
-    .line 142
-    :cond_85
+    .line 164
+    :cond_8c
     sub-float v1, v6, v3
 
     mul-float v1, v1, v1
 
     sub-float v1, v6, v1
 
-    .line 143
+    .line 165
     iget v2, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->mAngle:F
 
     float-to-double v4, v2
@@ -348,7 +379,7 @@
 
     move-result-wide v4
 
-    .line 144
+    .line 166
     iget v2, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->mx:F
 
     invoke-static {v4, v5}, Ljava/lang/Math;->cos(D)D
@@ -365,7 +396,7 @@
 
     add-float v10, v2, v7
 
-    .line 145
+    .line 167
     iget v2, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->my:F
 
     invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
@@ -382,7 +413,7 @@
 
     add-float v11, v2, v4
 
-    .line 146
+    .line 168
     const/high16 v2, 0x437f0000    # 255.0f
 
     const v4, 0x3da3d70a    # 0.08f
@@ -403,7 +434,7 @@
 
     move-result v15
 
-    .line 147
+    .line 169
     iget-object v9, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorPaint:Landroid/graphics/Paint;
 
     iget v12, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->mAngle:F
@@ -422,7 +453,7 @@
 
     invoke-static/range {v8 .. v15}, Lreynier/eldritchcompanion/GUI/fx/Ui;->streak(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFFFI)V
 
-    .line 148
+    .line 170
     const/4 v1, 0x1
 
     return v1
@@ -431,7 +462,7 @@
 .method private nextGap()J
     .registers 6
 
-    .line 52
+    .line 63
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->meteorRnd:Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     const-wide v1, 0x40a3880000000000L    # 2500.0
@@ -450,7 +481,7 @@
 .method private static twinkle(JJZ)F
     .registers 9
 
-    .line 79
+    .line 93
     rem-long/2addr p0, p2
 
     long-to-double p0, p0
@@ -459,15 +490,15 @@
 
     div-double/2addr p0, p2
 
-    .line 80
+    .line 94
     if-eqz p4, :cond_a
 
-    .line 81
+    .line 95
     const-wide/high16 p2, 0x3ff0000000000000L    # 1.0
 
     sub-double p0, p2, p0
 
-    .line 83
+    .line 97
     :cond_a
     const-wide p2, 0x3fdccccccccccccdL    # 0.45
 
@@ -503,9 +534,9 @@
 
 # virtual methods
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .registers 19
+    .registers 20
 
-    .line 88
+    .line 102
     move-object/from16 v0, p0
 
     move-object/from16 v7, p1
@@ -518,38 +549,82 @@
 
     move-result v2
 
-    .line 89
+    .line 103
+    iget-boolean v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->band:Z
+
+    const-wide/16 v8, 0x10
+
+    const-wide/16 v10, 0x3c
+
+    if-eqz v3, :cond_2e
+
+    .line 104
+    iget-boolean v1, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->reduced:Z
+
+    if-nez v1, :cond_26
+
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v1
+
+    invoke-direct {v0, v7, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->drawMeteor(Landroid/graphics/Canvas;J)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_26
+
+    .line 105
+    invoke-virtual {v0, v8, v9}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->postInvalidateDelayed(J)V
+
+    goto :goto_2d
+
+    .line 106
+    :cond_26
+    iget-boolean v1, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->reduced:Z
+
+    if-nez v1, :cond_2d
+
+    .line 107
+    invoke-virtual {v0, v10, v11}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->postInvalidateDelayed(J)V
+
+    .line 109
+    :cond_2d
+    :goto_2d
+    return-void
+
+    .line 111
+    :cond_2e
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->stars:[[F
 
-    if-eqz v3, :cond_da
+    if-eqz v3, :cond_103
 
-    if-nez v1, :cond_14
+    if-nez v1, :cond_36
 
-    goto/16 :goto_da
+    goto/16 :goto_103
 
-    .line 92
-    :cond_14
+    .line 114
+    :cond_36
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
 
     iget-object v4, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->sky:Landroid/graphics/Shader;
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 93
+    .line 115
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
 
     const/16 v4, 0xff
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 94
+    .line 116
     const/4 v3, 0x0
 
     const/4 v4, 0x0
 
     int-to-float v5, v1
 
-    int-to-float v8, v2
+    int-to-float v12, v2
 
     iget-object v6, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
 
@@ -561,62 +636,62 @@
 
     move v4, v5
 
-    move v5, v8
+    move v5, v12
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 95
+    .line 117
     iget-object v1, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
 
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 97
+    .line 119
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v1
 
-    .line 98
+    .line 120
     iget-boolean v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->reduced:Z
 
     const/4 v4, 0x4
 
     const/4 v5, 0x0
 
-    if-eqz v3, :cond_47
+    if-eqz v3, :cond_69
 
-    .line 99
+    .line 121
     new-array v3, v4, [F
 
-    fill-array-data v3, :array_dc
+    fill-array-data v3, :array_104
 
-    goto :goto_67
+    goto :goto_89
 
-    .line 100
-    :cond_47
+    .line 122
+    :cond_69
     new-array v3, v4, [F
 
-    const-wide/16 v9, 0x1194
+    const-wide/16 v13, 0x1194
 
-    invoke-static {v1, v2, v9, v10, v5}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->twinkle(JJZ)F
+    invoke-static {v1, v2, v13, v14, v5}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->twinkle(JJZ)F
 
     move-result v4
 
     aput v4, v3, v5
 
-    const-wide/16 v11, 0x1964
+    const-wide/16 v8, 0x1964
 
     const/4 v4, 0x1
 
-    invoke-static {v1, v2, v11, v12, v4}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->twinkle(JJZ)F
+    invoke-static {v1, v2, v8, v9, v4}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->twinkle(JJZ)F
 
     move-result v6
 
     aput v6, v3, v4
 
-    .line 101
-    invoke-static {v1, v2, v9, v10, v5}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->twinkle(JJZ)F
+    .line 123
+    invoke-static {v1, v2, v13, v14, v5}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->twinkle(JJZ)F
 
     move-result v4
 
@@ -630,157 +705,163 @@
 
     aput v6, v3, v4
 
-    .line 103
-    :goto_67
+    .line 125
+    :goto_89
     const/4 v4, 0x0
 
-    :goto_68
+    :goto_8a
     iget-object v6, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->stars:[[F
 
     array-length v6, v6
 
-    if-ge v4, v6, :cond_c6
+    if-ge v4, v6, :cond_ef
 
-    .line 104
+    .line 126
     iget-object v6, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
 
-    sget-object v9, Lreynier/eldritchcompanion/GUI/fx/SkyView;->COLOR:[I
+    sget-object v8, Lreynier/eldritchcompanion/GUI/fx/SkyView;->COLOR:[I
 
-    aget v9, v9, v4
+    aget v8, v8, v4
 
-    invoke-virtual {v6, v9}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v6, v8}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 105
+    .line 127
     sget-object v6, Lreynier/eldritchcompanion/GUI/fx/SkyView;->SIZE:[F
 
     aget v6, v6, v4
 
-    iget v9, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->density:F
+    iget v8, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->density:F
 
-    mul-float v6, v6, v9
+    mul-float v6, v6, v8
 
-    const/high16 v9, 0x40000000    # 2.0f
+    const/high16 v8, 0x40000000    # 2.0f
 
-    div-float/2addr v6, v9
+    div-float/2addr v6, v8
 
-    .line 106
-    iget-object v9, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->stars:[[F
+    .line 128
+    iget-object v8, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->stars:[[F
 
-    aget-object v9, v9, v4
+    aget-object v8, v8, v4
 
-    .line 107
-    const/4 v10, 0x0
+    .line 129
+    const/4 v9, 0x0
 
-    :goto_86
-    array-length v11, v9
+    :goto_a8
+    array-length v13, v8
 
-    if-ge v10, v11, :cond_c3
+    if-ge v9, v13, :cond_e9
 
-    .line 109
-    const/high16 v11, 0x3f800000    # 1.0f
+    .line 131
+    const/high16 v13, 0x3f800000    # 1.0f
 
-    const v12, 0x3f0ccccd    # 0.55f
+    const v14, 0x3f0ccccd    # 0.55f
 
-    const/4 v13, 0x0
+    const/4 v5, 0x0
 
-    add-int/lit8 v14, v10, 0x1
+    add-int/lit8 v15, v9, 0x1
 
-    aget v15, v9, v14
+    aget v16, v8, v15
 
-    div-float/2addr v15, v8
+    div-float v16, v16, v12
 
-    const v16, 0x3e99999a    # 0.3f
+    const v17, 0x3e99999a    # 0.3f
 
-    sub-float v15, v15, v16
+    sub-float v16, v16, v17
 
-    const v16, 0x3f333333    # 0.7f
+    const v17, 0x3f333333    # 0.7f
 
-    div-float v15, v15, v16
+    div-float v10, v16, v17
 
-    invoke-static {v13, v15}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v5, v10}, Ljava/lang/Math;->max(FF)F
 
-    move-result v13
+    move-result v5
 
-    mul-float v13, v13, v12
+    mul-float v5, v5, v14
 
-    sub-float/2addr v11, v13
+    sub-float/2addr v13, v5
 
-    .line 110
-    iget-object v12, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
+    .line 132
+    iget-object v5, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
 
-    const v13, 0x430c4000    # 140.25f
+    const v10, 0x430c4000    # 140.25f
 
-    aget v15, v3, v4
+    aget v11, v3, v4
 
-    mul-float v15, v15, v13
+    mul-float v11, v11, v10
 
-    mul-float v15, v15, v11
+    mul-float v11, v11, v13
 
-    invoke-static {v15}, Ljava/lang/Math;->round(F)I
+    invoke-static {v11}, Ljava/lang/Math;->round(F)I
 
-    move-result v11
+    move-result v10
 
-    invoke-virtual {v12, v11}, Landroid/graphics/Paint;->setAlpha(I)V
+    invoke-virtual {v5, v10}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 111
-    aget v11, v9, v10
+    .line 133
+    aget v5, v8, v9
 
-    aget v12, v9, v14
+    aget v10, v8, v15
 
-    iget-object v13, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
+    iget-object v11, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->paint:Landroid/graphics/Paint;
 
-    invoke-virtual {v7, v11, v12, v6, v13}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
+    invoke-virtual {v7, v5, v10, v6, v11}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 107
-    add-int/lit8 v10, v10, 0x2
+    .line 129
+    add-int/lit8 v9, v9, 0x2
 
-    goto :goto_86
+    const/4 v5, 0x0
 
-    .line 103
-    :cond_c3
+    const-wide/16 v10, 0x3c
+
+    goto :goto_a8
+
+    .line 125
+    :cond_e9
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_68
+    const/4 v5, 0x0
 
-    .line 115
-    :cond_c6
+    const-wide/16 v10, 0x3c
+
+    goto :goto_8a
+
+    .line 137
+    :cond_ef
     iget-boolean v3, v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->reduced:Z
 
-    if-eqz v3, :cond_cb
+    if-eqz v3, :cond_f4
 
-    .line 117
+    .line 139
     return-void
 
-    .line 119
-    :cond_cb
+    .line 141
+    :cond_f4
     invoke-direct {v0, v7, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->drawMeteor(Landroid/graphics/Canvas;J)Z
 
     move-result v1
 
-    .line 120
-    if-eqz v1, :cond_d4
+    .line 142
+    if-eqz v1, :cond_fd
 
-    const-wide/16 v1, 0x10
+    const-wide/16 v8, 0x10
 
-    goto :goto_d6
+    goto :goto_ff
 
-    :cond_d4
-    const-wide/16 v1, 0x3c
+    :cond_fd
+    const-wide/16 v8, 0x3c
 
-    :goto_d6
-    invoke-virtual {v0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->postInvalidateDelayed(J)V
+    :goto_ff
+    invoke-virtual {v0, v8, v9}, Lreynier/eldritchcompanion/GUI/fx/SkyView;->postInvalidateDelayed(J)V
 
-    .line 121
+    .line 143
     return-void
 
-    .line 90
-    :cond_da
-    :goto_da
+    .line 112
+    :cond_103
+    :goto_103
     return-void
 
-    nop
-
-    :array_dc
+    :array_104
     .array-data 4
         0x3f59999a    # 0.85f
         0x3f59999a    # 0.85f
@@ -792,14 +873,23 @@
 .method protected onSizeChanged(IIII)V
     .registers 13
 
-    .line 57
+    .line 68
+    iget-boolean p3, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->band:Z
+
+    if-eqz p3, :cond_5
+
+    .line 69
+    return-void
+
+    .line 71
+    :cond_5
     new-instance p3, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     const-wide/16 v0, 0x539
 
     invoke-direct {p3, v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;-><init>(J)V
 
-    .line 58
+    .line 72
     sget-object p4, Lreynier/eldritchcompanion/GUI/fx/SkyView;->COUNT:[I
 
     array-length p4, p4
@@ -808,36 +898,36 @@
 
     iput-object p4, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->stars:[[F
 
-    .line 59
+    .line 73
     const/4 p4, 0x0
 
     const/4 v0, 0x0
 
-    :goto_10
+    :goto_15
     sget-object v1, Lreynier/eldritchcompanion/GUI/fx/SkyView;->COUNT:[I
 
     array-length v2, v1
 
-    if-ge v0, v2, :cond_44
+    if-ge v0, v2, :cond_49
 
-    .line 60
+    .line 74
     aget v1, v1, v0
 
     mul-int/lit8 v1, v1, 0x2
 
     new-array v1, v1, [F
 
-    .line 61
+    .line 75
     const/4 v2, 0x0
 
-    :goto_1c
+    :goto_21
     sget-object v3, Lreynier/eldritchcompanion/GUI/fx/SkyView;->COUNT:[I
 
     aget v3, v3, v0
 
-    if-ge v2, v3, :cond_3d
+    if-ge v2, v3, :cond_42
 
-    .line 62
+    .line 76
     mul-int/lit8 v3, v2, 0x2
 
     invoke-virtual {p3}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->next()D
@@ -852,7 +942,7 @@
 
     aput v4, v1, v3
 
-    .line 63
+    .line 77
     add-int/lit8 v3, v3, 0x1
 
     invoke-virtual {p3}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->next()D
@@ -867,24 +957,24 @@
 
     aput v4, v1, v3
 
-    .line 61
+    .line 75
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_1c
+    goto :goto_21
 
-    .line 65
-    :cond_3d
+    .line 79
+    :cond_42
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->stars:[[F
 
     aput-object v1, v2, v0
 
-    .line 59
+    .line 73
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_10
+    goto :goto_15
 
-    .line 68
-    :cond_44
+    .line 82
+    :cond_49
     const p3, 0x3fb33333    # 1.4f
 
     int-to-float p1, p1
@@ -897,7 +987,7 @@
 
     mul-float p4, p4, p2
 
-    .line 69
+    .line 83
     new-instance v7, Landroid/graphics/RadialGradient;
 
     const/high16 v0, 0x40000000    # 2.0f
@@ -912,11 +1002,11 @@
 
     new-array v4, v0, [I
 
-    fill-array-data v4, :array_82
+    fill-array-data v4, :array_86
 
     new-array v5, v0, [F
 
-    fill-array-data v5, :array_8e
+    fill-array-data v5, :array_92
 
     sget-object v6, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
@@ -932,29 +1022,27 @@
 
     iput-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->sky:Landroid/graphics/Shader;
 
-    .line 72
+    .line 86
     new-instance v0, Landroid/graphics/Matrix;
 
     invoke-direct {v0}, Landroid/graphics/Matrix;-><init>()V
 
-    .line 73
+    .line 87
     const/high16 v1, 0x3f800000    # 1.0f
 
     div-float/2addr p4, p3
 
     invoke-virtual {v0, v1, p4, p1, p2}, Landroid/graphics/Matrix;->setScale(FFFF)V
 
-    .line 74
+    .line 88
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SkyView;->sky:Landroid/graphics/Shader;
 
     invoke-virtual {p1, v0}, Landroid/graphics/Shader;->setLocalMatrix(Landroid/graphics/Matrix;)V
 
-    .line 75
+    .line 89
     return-void
 
-    nop
-
-    :array_82
+    :array_86
     .array-data 4
         -0xd5cfa0
         -0xe5e0c3
@@ -962,7 +1050,7 @@
         -0xf0efe7
     .end array-data
 
-    :array_8e
+    :array_92
     .array-data 4
         0x0
         0x3ecccccd    # 0.4f

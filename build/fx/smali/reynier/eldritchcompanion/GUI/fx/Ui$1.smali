@@ -5,7 +5,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lreynier/eldritchcompanion/GUI/fx/Ui;->vGradient([I[F)Landroid/graphics/drawable/Drawable;
+    value = Lreynier/eldritchcompanion/GUI/fx/Ui;->vGradient([I[FF)Landroid/graphics/drawable/Drawable;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -24,7 +24,7 @@
 .method constructor <init>([I[F)V
     .registers 3
 
-    .line 117
+    .line 129
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$1;->val$colors:[I
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$1;->val$stops:[F
@@ -39,7 +39,7 @@
 .method public resize(II)Landroid/graphics/Shader;
     .registers 11
 
-    .line 120
+    .line 132
     new-instance p1, Landroid/graphics/LinearGradient;
 
     int-to-float v4, p2

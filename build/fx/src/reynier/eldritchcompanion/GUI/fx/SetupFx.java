@@ -215,7 +215,7 @@ public final class SetupFx {
                 fStart.setTypeface(Typeface.DEFAULT);
                 fCont.setTypeface(Typeface.DEFAULT);
                 if (footer != null) {
-                    segmented(footer);
+                    Ui.segmented(footer);
                 }
             }
         });
@@ -632,24 +632,6 @@ public final class SetupFx {
         b.setPadding(0, 0, 0, 0);
         b.setMinWidth(0);
         b.setMinHeight(0);
-    }
-
-    /** The EN / RU / BG segmented control. LangHelper.styleFooter disables the active language. */
-    private void segmented(ViewGroup footer) {
-        footer.setBackground(Ui.rect(0, Ui.BORDER, dp(1), dp(8)));
-        footer.setPadding(dp(2), dp(2), dp(2), dp(2));
-        for (int i = 0; i < footer.getChildCount(); i++) {
-            Button b = (Button) footer.getChildAt(i);
-            boolean active = !b.isEnabled();
-            b.setBackground(active ? Ui.rect(Ui.SEG_ACTIVE, 0, 0, dp(6)) : null);
-            b.setTextColor(active ? Ui.SEG_TEXT : Ui.TEXT);
-            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-            b.setAllCaps(false);
-            b.setPadding(0, 0, 0, 0);
-            b.setMinWidth(0);
-            b.setMinHeight(0);
-        }
-        footer.requestLayout();
     }
 
     // ---- misc ---------------------------------------------------------------------------------

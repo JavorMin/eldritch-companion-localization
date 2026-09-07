@@ -19,7 +19,20 @@
     "rd_ao_atlach_nacha": "Atlach-Nacha",
     "rd_ao_shudde_m_ell": "Shudde M'ell",
     "rd_ao_nyarlathotep": "Nyarlathotep",
-    "rd_ao_antediluvium": "Antediluvium"
+    "rd_ao_antediluvium": "Antediluvium",
+    "rd_deck_americas": "Americas",
+    "rd_deck_europe": "Europe",
+    "rd_deck_asia": "Asia / Australia",
+    "rd_deck_general": "General",
+    "rd_deck_ant_west": "Antarctica West",
+    "rd_deck_ant_east": "Antarctica East",
+    "rd_deck_africa": "Africa",
+    "rd_deck_egypt": "Egypt",
+    "rd_deck_dreamlands": "Dreamlands",
+    "rd_deck_other_world": "Other World",
+    "rd_deck_expedition": "Expedition",
+    "rd_deck_mystic": "Mystic Ruins",
+    "rd_deck_dreamq": "Dream-Quest"
   },
   "ru": {
     "rd_new_game": "Новая игра",
@@ -41,7 +54,20 @@
     "rd_ao_atlach_nacha": "Атлах-Нача",
     "rd_ao_shudde_m_ell": "Шудде-Мелл",
     "rd_ao_nyarlathotep": "Ньярлатхотеп",
-    "rd_ao_antediluvium": "Антедилювиум"
+    "rd_ao_antediluvium": "Антедилювиум",
+    "rd_deck_americas": "Америка",
+    "rd_deck_europe": "Европа",
+    "rd_deck_asia": "Азия / Австралия",
+    "rd_deck_general": "Общая",
+    "rd_deck_ant_west": "Антарктида: запад",
+    "rd_deck_ant_east": "Антарктида: восток",
+    "rd_deck_africa": "Африка",
+    "rd_deck_egypt": "Египет",
+    "rd_deck_dreamlands": "Мир грёз",
+    "rd_deck_other_world": "Иной мир",
+    "rd_deck_expedition": "Экспедиция",
+    "rd_deck_mystic": "Таинственные руины",
+    "rd_deck_dreamq": "Сновидческие искания"
   },
   "bg": {
     "rd_new_game": "Нова игра",
@@ -63,6 +89,19 @@
     "rd_ao_atlach_nacha": "Атлах-Нача",
     "rd_ao_shudde_m_ell": "Шуде-Мел",
     "rd_ao_nyarlathotep": "Нярлатотеп",
-    "rd_ao_antediluvium": "Антедилувиум"
+    "rd_ao_antediluvium": "Антедилувиум",
+    "rd_deck_americas": "Америките",
+    "rd_deck_europe": "Европа",
+    "rd_deck_asia": "Азия / Австралия",
+    "rd_deck_general": "Общи",
+    "rd_deck_ant_west": "Антарктида: запад",
+    "rd_deck_ant_east": "Антарктида: изток",
+    "rd_deck_africa": "Африка",
+    "rd_deck_egypt": "Египет",
+    "rd_deck_dreamlands": "Светът на сънищата",
+    "rd_deck_other_world": "Друг свят",
+    "rd_deck_expedition": "Експедиция",
+    "rd_deck_mystic": "Мистични руини",
+    "rd_deck_dreamq": "Сънно търсене"
   }
 }

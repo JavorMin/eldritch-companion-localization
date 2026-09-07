@@ -43,6 +43,12 @@ AO = {
     "Antediluvium": "Antediluvium",
 }
 
+# Deck tile art: `rd_deck_<key>` from the prototype's encounter-back scans. Antarctica West
+# uses the mountain back and East the outpost back; the Special decks reuse the general back.
+DECK = ("americas", "europe", "asia", "general", "gate", "research", "expedition",
+        "mystic-ruins", "dream-quest", "disaster", "devastation",
+        "mountain", "outpost", "africa", "egypt", "dreamlands", "ant-research")
+
 # Expansion glyph -> the checkbox whose row shows it. Base uses the Elder Sign vector.
 EXP = {
     "fl": "forsakenLoreBox",
@@ -73,7 +79,10 @@ def main():
         copy(WIKI / f"{stem}_small.png", f"rd_ao_{slug(key)}_sm")
     for name in EXP:
         copy(PROTO / "exp" / f"{name}.png", f"rd_exp_{name}")
-    print(f"{OUT}: {len(AO) * 2 + len(EXP)} files")
+    for name in DECK:
+        copy(PROTO / "deck" / f"{name}.png", f"rd_deck_{slug(name)}")
+    copy(PROTO / "gate-token.png", "rd_token_gate")
+    print(f"{OUT}: {len(AO) * 2 + len(EXP) + len(DECK) + 1} files")
 
 
 if __name__ == "__main__":

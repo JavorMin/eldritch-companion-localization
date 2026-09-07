@@ -50,10 +50,10 @@
     .line 501
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    invoke-static {v0, p1, p2}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$300(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;Z)V
+    invoke-static {v0, p1, p2}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$200(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;Z)V
 
     .line 502
-    invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$400()[[Ljava/lang/String;
+    invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$300()[[Ljava/lang/String;
 
     move-result-object p1
 
@@ -84,7 +84,7 @@
     .line 504
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$500(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Ljava/util/Map;
+    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$400(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Ljava/util/Map;
 
     move-result-object v5
 
@@ -96,12 +96,12 @@
 
     check-cast v5, Landroid/view/View;
 
-    invoke-static {v4, v5, p2}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$600(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;Z)V
+    invoke-static {v4, v5, p2}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$500(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;Z)V
 
     .line 505
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$700(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Ljava/util/Map;
+    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$600(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Ljava/util/Map;
 
     move-result-object v4
 
