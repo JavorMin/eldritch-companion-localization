@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Assert no hardcoded EN UI strings remain in bytecode after ticket-04 localization.
 
-Fails loudly (exit 1) if the count of any pattern changes from the expected 0,
+Fails loudly (exit 1) if the count of any pattern changes from its expected count,
 which means a new occurrence was introduced and must be converted to R.string lookup.
+Expected 0 everywhere but "EMPTY": MainFx.expeditionEmpty() compares the Expedition deck's
+location against that marker, which the single-language apps still hardcode - it is a value the
+app tests, never one it shows.
 """
 import os
 import re
@@ -12,7 +15,7 @@ CHECKS = [
     (r'const-string\s+\w+,\s+"Random"',                  0, "Spinner 'Random'"),
     (r'const-string\s+\w+,\s+"Choose At Least One',      0, "'Choose At Least One Expansion' toast"),
     (r'const-string\s+\w+,\s+"Discard - "',              0, "'Discard - ' deck label"),
-    (r'const-string\s+\w+,\s+"EMPTY"',                   0, "'EMPTY' location label"),
+    (r'const-string\s+\w+,\s+"EMPTY"',                   1, "'EMPTY' location label"),
     (r'const-string\s+\w+,\s+"EXPEDITION \[',            0, "'EXPEDITION [' button prefix"),
     (r'const-string\s+\w+,\s+"Mystic Ruins \[',          0, "'Mystic Ruins [' button prefix"),
     (r'const-string\s+\w+,\s+"Dream-Quest \[',           0, "'Dream-Quest [' button prefix"),
