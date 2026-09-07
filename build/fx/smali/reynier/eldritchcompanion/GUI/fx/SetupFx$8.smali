@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)V
     .registers 2
 
-    .line 611
+    .line 613
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 5
 
-    .line 614
+    .line 616
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8$1;
 
     invoke-direct {v0, p0, p1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8$1;-><init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;Landroid/view/View;)V
@@ -47,6 +47,6 @@
 
     invoke-virtual {p1, v0, v1, v2}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 620
+    .line 622
     return-void
 .end method

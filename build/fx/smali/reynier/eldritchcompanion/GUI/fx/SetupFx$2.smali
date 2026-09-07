@@ -20,6 +20,8 @@
 # instance fields
 .field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
+.field final synthetic val$content:Landroid/view/ViewGroup;
+
 .field final synthetic val$fCont:Landroid/widget/Button;
 
 .field final synthetic val$fStart:Landroid/widget/Button;
@@ -28,8 +30,8 @@
 
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/widget/Button;Landroid/widget/Button;Landroid/view/ViewGroup;)V
-    .registers 5
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/widget/Button;Landroid/widget/Button;Landroid/view/ViewGroup;Landroid/view/ViewGroup;)V
+    .registers 6
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -44,6 +46,8 @@
     iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$fCont:Landroid/widget/Button;
 
     iput-object p4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$footer:Landroid/view/ViewGroup;
+
+    iput-object p5, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$content:Landroid/view/ViewGroup;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -72,12 +76,24 @@
     .line 241
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$footer:Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_15
+    if-eqz v0, :cond_1c
 
     .line 242
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->segmented(Landroid/view/ViewGroup;)V
 
-    .line 244
-    :cond_15
+    .line 243
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$footer:Landroid/view/ViewGroup;
+
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$content:Landroid/view/ViewGroup;
+
+    invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->arm(Landroid/view/ViewGroup;Landroid/view/View;)V
+
+    .line 245
+    :cond_1c
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$content:Landroid/view/ViewGroup;
+
+    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->replay(Landroid/view/View;)V
+
+    .line 246
     return-void
 .end method

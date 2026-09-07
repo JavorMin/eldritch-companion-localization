@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 470
+    .line 472
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->val$name:Ljava/lang/String;
@@ -51,7 +51,7 @@
 .method public run()V
     .registers 5
 
-    .line 473
+    .line 475
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$400(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/widget/TextView;
@@ -62,7 +62,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 474
+    .line 476
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$500(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/widget/ImageView;
@@ -73,7 +73,7 @@
 
     invoke-static {v0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$600(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;Landroid/widget/ImageView;Ljava/lang/String;)V
 
-    .line 475
+    .line 477
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$700(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/view/View;
@@ -96,7 +96,7 @@
 
     invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->ring(Landroid/view/View;F)V
 
-    .line 476
+    .line 478
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$700(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/view/View;
@@ -111,6 +111,6 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 482
+    .line 484
     return-void
 .end method

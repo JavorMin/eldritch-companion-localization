@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 376
+    .line 378
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     iput p2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->val$index:I
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 4
 
-    .line 379
+    .line 381
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$300(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)I
@@ -63,6 +63,6 @@
     :cond_b
     invoke-static {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$100(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;I)V
 
-    .line 380
+    .line 382
     return-void
 .end method

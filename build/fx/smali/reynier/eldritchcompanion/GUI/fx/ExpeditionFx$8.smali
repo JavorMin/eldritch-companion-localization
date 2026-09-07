@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 548
+    .line 550
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$8;->val$run:Ljava/lang/Runnable;
@@ -47,11 +47,11 @@
 .method public run()V
     .registers 2
 
-    .line 551
+    .line 553
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$8;->val$run:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    .line 552
+    .line 554
     return-void
 .end method

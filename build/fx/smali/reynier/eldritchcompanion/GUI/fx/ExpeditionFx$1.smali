@@ -20,12 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
+.field final synthetic val$content:Landroid/view/ViewGroup;
+
 .field final synthetic val$seg:Landroid/view/ViewGroup;
 
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;Landroid/view/ViewGroup;)V
-    .registers 3
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;Landroid/view/ViewGroup;Landroid/view/ViewGroup;)V
+    .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -36,6 +38,8 @@
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$1;->val$seg:Landroid/view/ViewGroup;
+
+    iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$1;->val$content:Landroid/view/ViewGroup;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -62,12 +66,24 @@
     .line 158
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$1;->val$seg:Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_12
+    if-eqz v0, :cond_19
 
     .line 159
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->segmented(Landroid/view/ViewGroup;)V
 
-    .line 161
-    :cond_12
+    .line 160
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$1;->val$seg:Landroid/view/ViewGroup;
+
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$1;->val$content:Landroid/view/ViewGroup;
+
+    invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->arm(Landroid/view/ViewGroup;Landroid/view/View;)V
+
+    .line 162
+    :cond_19
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$1;->val$content:Landroid/view/ViewGroup;
+
+    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->replay(Landroid/view/View;)V
+
+    .line 163
     return-void
 .end method

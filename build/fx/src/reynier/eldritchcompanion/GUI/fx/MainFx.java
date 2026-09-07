@@ -165,7 +165,7 @@ public final class MainFx {
         if (a.getActionBar() != null) {
             a.getActionBar().hide();     // the header carries the title and End game now
         }
-        ViewGroup content = (ViewGroup) a.findViewById(android.R.id.content);
+        final ViewGroup content = (ViewGroup) a.findViewById(android.R.id.content);
         ScrollView scroll = (ScrollView) find("mainScrollView");
         LinearLayout col = (LinearLayout) scroll.getChildAt(0);
         View langEn = find("zLangEn");
@@ -217,6 +217,7 @@ public final class MainFx {
                 @Override
                 public void run() {
                     Ui.segmented(seg);
+                    Reveal.arm(seg, content);
                 }
             });
         }
@@ -311,6 +312,9 @@ public final class MainFx {
         discard();
         if (first) {
             dealIn();       // after discard(), so a dimmed empty pile deals in dimmed
+            // The deck labels are written in onResume, so this is the first frame that holds
+            // the new language; a switch on the table replays over it.
+            Reveal.replay(a.findViewById(android.R.id.content));
         }
     }
 

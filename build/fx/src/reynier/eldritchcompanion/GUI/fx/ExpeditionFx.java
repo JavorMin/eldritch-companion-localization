@@ -98,7 +98,7 @@ public final class ExpeditionFx {
         if (a.getActionBar() != null) {
             a.getActionBar().hide();          // the header carries the title and the compass
         }
-        ViewGroup content = (ViewGroup) a.findViewById(android.R.id.content);
+        final ViewGroup content = (ViewGroup) a.findViewById(android.R.id.content);
         ScrollView scroll = (ScrollView) find("removeScroll");
         LinearLayout col = (LinearLayout) scroll.getChildAt(0);
         group = (RadioGroup) find("expeditionGroup");
@@ -157,7 +157,9 @@ public final class ExpeditionFx {
                 select(-1);
                 if (seg != null) {
                     Ui.segmented(seg);
+                    Reveal.arm(seg, content);
                 }
+                Reveal.replay(content);
             }
         });
     }

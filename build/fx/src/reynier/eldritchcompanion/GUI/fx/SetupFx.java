@@ -146,7 +146,7 @@ public final class SetupFx {
             a.getActionBar().hide();     // Setup has no options menu; the design has no bar
         }
 
-        ViewGroup content = (ViewGroup) a.findViewById(android.R.id.content);
+        final ViewGroup content = (ViewGroup) a.findViewById(android.R.id.content);
         ScrollView scroll = (ScrollView) find("setupScrollView");
         LinearLayout col = (LinearLayout) find("linearLayout");
         spinner = (Spinner) find("spinner");
@@ -240,7 +240,9 @@ public final class SetupFx {
                 fCont.setTypeface(Typeface.DEFAULT);
                 if (footer != null) {
                     Ui.segmented(footer);
+                    Reveal.arm(footer, content);
                 }
+                Reveal.replay(content);
             }
         });
     }

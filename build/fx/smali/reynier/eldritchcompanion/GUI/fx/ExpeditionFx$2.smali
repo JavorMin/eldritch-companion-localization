@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)V
     .registers 2
 
-    .line 192
+    .line 194
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 2
 
-    .line 195
+    .line 197
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$200(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/app/Activity;
@@ -47,6 +47,6 @@
 
     invoke-virtual {v0}, Landroid/app/Activity;->finish()V
 
-    .line 196
+    .line 198
     return-void
 .end method

@@ -3,12 +3,12 @@
 .source "Reveal.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnTouchListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lreynier/eldritchcompanion/GUI/fx/Reveal;->play(IZ)V
+    value = Lreynier/eldritchcompanion/GUI/fx/Reveal;->arm(Landroid/view/ViewGroup;Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,34 +18,20 @@
 
 
 # instance fields
-.field private frame:I
-
-.field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
-
-.field final synthetic val$handler:Landroid/os/Handler;
-
-.field final synthetic val$keepSame:Z
-
-.field final synthetic val$total:I
+.field final synthetic val$content:Landroid/view/View;
 
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/Reveal;IZLandroid/os/Handler;)V
-    .registers 5
+.method constructor <init>(Landroid/view/View;)V
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 74
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
-
-    iput p2, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$total:I
-
-    iput-boolean p3, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$keepSame:Z
-
-    iput-object p4, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$handler:Landroid/os/Handler;
+    .line 46
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$content:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -54,129 +40,54 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 8
+.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .registers 3
 
-    .line 79
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
+    .line 49
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$000(Lreynier/eldritchcompanion/GUI/fx/Reveal;)Z
+    move-result p1
 
-    move-result v0
+    if-nez p1, :cond_29
 
-    if-eqz v0, :cond_9
+    .line 50
+    new-instance p1, Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
-    .line 80
-    return-void
+    invoke-direct {p1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;-><init>()V
 
-    .line 82
-    :cond_9
-    iget v0, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->frame:I
+    .line 51
+    iget-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$content:Landroid/view/View;
 
-    iget v1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$total:I
+    invoke-virtual {p1, p2}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->snap(Landroid/view/View;)V
 
-    if-lt v0, v1, :cond_15
+    .line 52
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$100(Lreynier/eldritchcompanion/GUI/fx/Reveal;)Ljava/util/List;
 
-    .line 83
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
+    move-result-object p1
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$100(Lreynier/eldritchcompanion/GUI/fx/Reveal;)V
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$002(Ljava/util/List;)Ljava/util/List;
 
-    .line 84
-    return-void
+    .line 53
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$content:Landroid/view/View;
 
-    .line 86
-    :cond_15
-    const/4 v0, 0x0
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$300(Landroid/view/View;)Ljava/lang/String;
 
-    :goto_16
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
+    move-result-object p1
 
-    invoke-static {v1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$200(Lreynier/eldritchcompanion/GUI/fx/Reveal;)Ljava/util/List;
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$202(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v1
+    .line 54
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$content:Landroid/view/View;
 
-    invoke-interface {v1}, Ljava/util/List;->size()I
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$500(Landroid/view/View;)Ljava/lang/String;
 
-    move-result v1
+    move-result-object p1
 
-    if-ge v0, v1, :cond_59
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$402(Ljava/lang/String;)Ljava/lang/String;
 
-    .line 87
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
+    .line 56
+    :cond_29
+    const/4 p1, 0x0
 
-    invoke-static {v1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$200(Lreynier/eldritchcompanion/GUI/fx/Reveal;)Ljava/util/List;
-
-    move-result-object v1
-
-    invoke-interface {v1, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Landroid/widget/TextView;
-
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
-
-    invoke-static {v2}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$300(Lreynier/eldritchcompanion/GUI/fx/Reveal;)Ljava/util/List;
-
-    move-result-object v3
-
-    invoke-interface {v3, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Ljava/lang/CharSequence;
-
-    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
-
-    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$400(Lreynier/eldritchcompanion/GUI/fx/Reveal;)Ljava/util/List;
-
-    move-result-object v4
-
-    invoke-interface {v4, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Ljava/lang/CharSequence;
-
-    iget v5, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->frame:I
-
-    int-to-float v5, v5
-
-    iget v6, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$total:I
-
-    int-to-float v6, v6
-
-    div-float/2addr v5, v6
-
-    iget-boolean v6, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$keepSame:Z
-
-    invoke-static {v2, v3, v4, v5, v6}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$500(Lreynier/eldritchcompanion/GUI/fx/Reveal;Ljava/lang/CharSequence;Ljava/lang/CharSequence;FZ)Ljava/lang/CharSequence;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 86
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_16
-
-    .line 90
-    :cond_59
-    iget v0, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->frame:I
-
-    add-int/lit8 v0, v0, 0x1
-
-    iput v0, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->frame:I
-
-    .line 91
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$1;->val$handler:Landroid/os/Handler;
-
-    const-wide/16 v1, 0x1e
-
-    invoke-virtual {v0, p0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    .line 92
-    return-void
+    return p1
 .end method
