@@ -44,6 +44,9 @@ public final class Ui {
     /** Set by Setup when Start closed the iris, read once by Main so it can open one. */
     public static boolean irisPending;
 
+    /** Set by the End game overlay, read once by Setup so it can open an iris and its stars. */
+    public static boolean endPending;
+
     private static Typeface caslon;
 
     private Ui() {

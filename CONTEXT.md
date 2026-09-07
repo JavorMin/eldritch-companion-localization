@@ -49,9 +49,10 @@ turned out to be ambiguous.
 - **fx layer** — the redesign's Java view code under `build/fx/src/…/GUI/fx/`. Compiled to smali by
   `build/fx_compile.ps1` (javac → d8 → baksmali) and checked in at `build/fx/smali/`. No smali is
   ever written by hand.
-- **Hook** — the single `invoke-static/range` line the apply script inserts into an activity, after
-  `setContentView`, calling that screen's `attach(Activity)`. Five hooks total; game logic is
-  otherwise untouched.
+- **Hook** — the single `invoke-static/range` line the apply script inserts into an activity: four
+  after `setContentView` calling that screen's `attach(Activity)`, and one at the end of Main's and
+  of Setup's `onResume` calling its `resume(Activity)`. Six hooks total; game logic is otherwise
+  untouched.
 - **Attach helper** — `SetupFx`, `MainFx`, `CardFx`, `ExpeditionFx`: the per-screen entry points the
   hooks call.
 - **State carrier** — an existing widget kept in the layout (Ancient One `Spinner`, expansion

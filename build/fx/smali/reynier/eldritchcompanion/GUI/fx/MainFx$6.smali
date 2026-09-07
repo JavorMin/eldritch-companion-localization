@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/MainFx;)V
     .registers 2
 
-    .line 633
+    .line 638
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,10 +38,10 @@
 .method public run()V
     .registers 3
 
-    .line 636
+    .line 641
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/MainFx;->access$100(Lreynier/eldritchcompanion/GUI/fx/MainFx;)Landroid/widget/TextView;
+    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/MainFx;->access$200(Lreynier/eldritchcompanion/GUI/fx/MainFx;)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -49,6 +49,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 637
+    .line 642
     return-void
 .end method

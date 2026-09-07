@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 238
+    .line 241
     iput-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$4;->val$reduced:Z
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$4;->val$v:Landroid/view/View;
@@ -47,12 +47,12 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 5
 
-    .line 241
+    .line 244
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p1
 
-    .line 242
+    .line 245
     iget-boolean p2, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$4;->val$reduced:Z
 
     const/4 v0, 0x0
@@ -63,14 +63,14 @@
 
     if-nez p1, :cond_12
 
-    .line 243
+    .line 246
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$4;->val$v:Landroid/view/View;
 
     invoke-static {p1, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->access$000(Landroid/view/View;Z)V
 
     goto :goto_1c
 
-    .line 244
+    .line 247
     :cond_12
     if-eq p1, v1, :cond_17
 
@@ -78,13 +78,13 @@
 
     if-ne p1, p2, :cond_1c
 
-    .line 246
+    .line 249
     :cond_17
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$4;->val$v:Landroid/view/View;
 
     invoke-static {p1, v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->access$000(Landroid/view/View;Z)V
 
-    .line 248
+    .line 251
     :cond_1c
     :goto_1c
     return v0

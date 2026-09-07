@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 251
+    .line 254
     iput-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$reduced:Z
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$action:Ljava/lang/Runnable;
@@ -59,20 +59,20 @@
 .method public onClick(Landroid/view/View;)V
     .registers 5
 
-    .line 254
+    .line 257
     iget-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$reduced:Z
 
     if-eqz p1, :cond_a
 
-    .line 255
+    .line 258
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$action:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 256
+    .line 259
     return-void
 
-    .line 258
+    .line 261
     :cond_a
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$v:Landroid/view/View;
 
@@ -80,7 +80,7 @@
 
     invoke-static {p1, v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->ring(Landroid/view/View;F)V
 
-    .line 259
+    .line 262
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$v:Landroid/view/View;
 
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$action:Ljava/lang/Runnable;
@@ -91,6 +91,6 @@
 
     invoke-virtual {p1, v0, v1, v2}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 260
+    .line 263
     return-void
 .end method

@@ -36,13 +36,21 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 3
 
     .line 273
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/MainFx;->access$000(Lreynier/eldritchcompanion/GUI/fx/MainFx;)V
+    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/MainFx;->access$000(Lreynier/eldritchcompanion/GUI/fx/MainFx;)Landroid/app/Activity;
 
-    .line 274
+    move-result-object v0
+
+    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/MainFx$2$1;
+
+    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/MainFx$2$1;-><init>(Lreynier/eldritchcompanion/GUI/fx/MainFx$2;)V
+
+    invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->show(Landroid/app/Activity;Ljava/lang/Runnable;)V
+
+    .line 279
     return-void
 .end method

@@ -270,7 +270,12 @@ public final class MainFx {
         Ui.tap(b, dp(8), 170, new Runnable() {
             @Override
             public void run() {
-                endGame();
+                EndView.show(a, new Runnable() {
+                    @Override
+                    public void run() {
+                        endGame();
+                    }
+                });
             }
         });
         return b;

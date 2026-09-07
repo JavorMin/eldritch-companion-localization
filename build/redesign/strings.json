@@ -54,7 +54,12 @@
     "rd_exp_current": "Current",
     "rd_exp_removed": "Removed",
     "rd_exp_help": "Tap a location, then set it as the next expedition or take it out of the deck.",
-    "rd_exp_maps": "Antarctica=antarctica|Arkham=arkham|Buenos Aires=buenos_aires|Istanbul=istanbul|London=london|Rome=rome|San Francisco=san_francisco|Shanghai=shanghai|Sydney=sydney|The Amazon=amazon|The Heart of Africa=heart_of_africa|The Himalayas=himalayas|The Pyramids=pyramids|Tokyo=tokyo|Tunguska=tunguska"
+    "rd_exp_maps": "Antarctica=antarctica|Arkham=arkham|Buenos Aires=buenos_aires|Istanbul=istanbul|London=london|Rome=rome|San Francisco=san_francisco|Shanghai=shanghai|Sydney=sydney|The Amazon=amazon|The Heart of Africa=heart_of_africa|The Himalayas=himalayas|The Pyramids=pyramids|Tokyo=tokyo|Tunguska=tunguska",
+    "rd_end_title": "End this game?",
+    "rd_end_body": "Deck order, discards and the expedition deck are lost. You return to setup.",
+    "rd_end_confirm": "End game",
+    "rd_end_cancel": "Keep playing",
+    "rd_close": "Close"
   },
   "ru": {
     "rd_new_game": "Новая игра",
@@ -111,7 +116,12 @@
     "rd_exp_current": "Текущая",
     "rd_exp_removed": "Убрана",
     "rd_exp_help": "Выберите место, затем сделайте его следующей экспедицией или уберите из колоды.",
-    "rd_exp_maps": "Амазония=amazon|Антарктида=antarctica|Аркхэм=arkham|Буэнос-Айрес=buenos_aires|Гималаи=himalayas|Лондон=london|Пирамиды=pyramids|Рим=rome|Сан-Франциско=san_francisco|Сердце Африки=heart_of_africa|Сидней=sydney|Стамбул=istanbul|Токио=tokyo|Тунгуска=tunguska|Шанхай=shanghai"
+    "rd_exp_maps": "Амазония=amazon|Антарктида=antarctica|Аркхэм=arkham|Буэнос-Айрес=buenos_aires|Гималаи=himalayas|Лондон=london|Пирамиды=pyramids|Рим=rome|Сан-Франциско=san_francisco|Сердце Африки=heart_of_africa|Сидней=sydney|Стамбул=istanbul|Токио=tokyo|Тунгуска=tunguska|Шанхай=shanghai",
+    "rd_end_title": "Завершить игру?",
+    "rd_end_body": "Порядок колод, сброс и колода экспедиций будут потеряны. Вы вернётесь к настройке.",
+    "rd_end_confirm": "Завершить",
+    "rd_end_cancel": "Продолжить игру",
+    "rd_close": "Закрыть"
   },
   "bg": {
     "rd_new_game": "Нова игра",
@@ -168,6 +178,11 @@
     "rd_exp_current": "Текуща",
     "rd_exp_removed": "Махната",
     "rd_exp_help": "Изберете място, после го направете следваща експедиция или го махнете от тестето.",
-    "rd_exp_maps": "Амазония=amazon|Амазонка=amazon|Антарктида=antarctica|Аркам=arkham|Буенос Айрес=buenos_aires|Истанбул=istanbul|Лондон=london|Пирамидите=pyramids|Рим=rome|Сан Франциско=san_francisco|Сидни=sydney|Сърцето на Африка=heart_of_africa|Токио=tokyo|Тунгуска=tunguska|Хималаите=himalayas|Шанхай=shanghai"
+    "rd_exp_maps": "Амазония=amazon|Амазонка=amazon|Антарктида=antarctica|Аркам=arkham|Буенос Айрес=buenos_aires|Истанбул=istanbul|Лондон=london|Пирамидите=pyramids|Рим=rome|Сан Франциско=san_francisco|Сидни=sydney|Сърцето на Африка=heart_of_africa|Токио=tokyo|Тунгуска=tunguska|Хималаите=himalayas|Шанхай=shanghai",
+    "rd_end_title": "Край на играта?",
+    "rd_end_body": "Редът на тестетата, сложените карти и тестето за експедиции се губят. Връщате се към настройката.",
+    "rd_end_confirm": "Край",
+    "rd_end_cancel": "Продължи играта",
+    "rd_close": "Затвори"
   }
 }

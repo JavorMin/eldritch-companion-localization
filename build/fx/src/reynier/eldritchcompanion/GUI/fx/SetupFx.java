@@ -84,6 +84,9 @@ public final class SetupFx {
     private static final int CELL_DP = 92;
     private static final int PORTRAIT_DP = 64;
 
+    /** The instance the resume hook talks to; a weak reference, as Main's. */
+    private static java.lang.ref.WeakReference<SetupFx> current;
+
     private final Activity a;
     private final boolean reduced;
     private final Map<String, CheckBox> boxes = new HashMap<String, CheckBox>();
@@ -91,6 +94,7 @@ public final class SetupFx {
     private final Map<String, View> rows = new HashMap<String, View>();
 
     private Spinner spinner;
+    private SkyView sky;
     private LinearLayout aoRow;
     private TextView subline;
     private Ui.CoverImageView heroFront, heroBack;
@@ -99,7 +103,26 @@ public final class SetupFx {
     private int lastSelection = -1;
 
     public static void attach(Activity a) {
-        new SetupFx(a).build();
+        SetupFx fx = new SetupFx(a);
+        current = new java.lang.ref.WeakReference<SetupFx>(fx);
+        fx.build();
+    }
+
+    /**
+     * End of onResume. Setup is never recreated by End game - it has been sitting under Main all
+     * along - so the scene change the design asks for is staged here, on the way back up.
+     */
+    public static void resume(Activity a) {
+        if (!Ui.endPending) {
+            return;
+        }
+        Ui.endPending = false;
+        SetupFx fx = current == null ? null : current.get();
+        if (fx == null || fx.a != a) {
+            return;
+        }
+        IrisView.open((ViewGroup) a.findViewById(android.R.id.content));
+        fx.sky.fadeIn();
     }
 
     private SetupFx(Activity a) {
@@ -177,7 +200,8 @@ public final class SetupFx {
             Ui.detach(footer);
         }
         content.removeAllViews();
-        content.addView(new SkyView(a), new FrameLayout.LayoutParams(
+        sky = new SkyView(a);
+        content.addView(sky, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         LinearLayout outer = new LinearLayout(a);

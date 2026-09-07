@@ -44,6 +44,41 @@ public final class SkyView extends View {
 
     private final Fx.Rnd meteorRnd = new Fx.Rnd(SystemClock.uptimeMillis() & 0x7fffffff | 1);
 
+    /** 0 when the field is simply there; otherwise the uptime the layer fade-in started at. */
+    private long fadeAt;
+
+    /** The design's post-End-game entrance: each layer fades in over 0.9 s, 0.25 s apart. */
+    private static final int FADE_MS = 900;
+    private static final int FADE_STAGGER_MS = 250;
+
+    /**
+     * Fade the star layers in one after the other; the sky gradient stays put. Reduced motion
+     * gets the design's plain 150 ms fade of the whole field instead of the staggered one.
+     */
+    public void fadeIn() {
+        if (reduced) {
+            setAlpha(0f);
+            animate().alpha(1f).setDuration(150).start();
+            return;
+        }
+        fadeAt = SystemClock.uptimeMillis();
+        invalidate();
+    }
+
+    /** How far layer {@code layer} has faded in, 0..1; 1 whenever no fade is running. */
+    private float layerIn(int layer, long t) {
+        if (fadeAt == 0) {
+            return 1f;
+        }
+        float p = (t - fadeAt - (long) layer * FADE_STAGGER_MS) / (float) FADE_MS;
+        return p <= 0f ? 0f : (p >= 1f ? 1f : 1f - (1f - p) * (1f - p));   // ease-out
+    }
+
+    /** Uptime by which every layer has arrived. */
+    private long fadeEnd() {
+        return fadeAt + (COUNT.length - 1L) * FADE_STAGGER_MS + FADE_MS;
+    }
+
     /** The Main header band: shooting stars only, over whatever is already drawn there. */
     public static SkyView band(Context c) {
         SkyView v = new SkyView(c);
@@ -122,24 +157,29 @@ public final class SkyView extends View {
                 : new float[]{twinkle(t, 4500, false), twinkle(t, 6500, true),
                         twinkle(t, 4500, false), 0.95f};
 
+        boolean fading = fadeAt != 0;
         for (int l = 0; l < stars.length; l++) {
             paint.setColor(COLOR[l]);
             float radius = SIZE[l] * density / 2f;
+            float in = layerIn(l, t);
             float[] pts = stars[l];
             for (int i = 0; i < pts.length; i += 2) {
                 // The design masks the field to 45% by the bottom edge.
                 float fade = 1f - 0.55f * Math.max(0f, (pts[i + 1] / h - 0.3f) / 0.7f);
-                paint.setAlpha(Math.round(255 * LAYER_ALPHA * layerAlpha[l] * fade));
+                paint.setAlpha(Math.round(255 * LAYER_ALPHA * layerAlpha[l] * fade * in));
                 canvas.drawCircle(pts[i], pts[i + 1], radius, paint);
             }
         }
 
+        if (fading && t >= fadeEnd()) {
+            fadeAt = 0;
+        }
         if (reduced) {
             // Static frame: no twinkle, no meteors, and nothing to schedule.
             return;
         }
         boolean meteorLive = drawMeteor(canvas, t);
-        postInvalidateDelayed(meteorLive ? 16 : 60);
+        postInvalidateDelayed(meteorLive || fading ? 16 : 60);
     }
 
     /** @return true while a streak is on screen. */
