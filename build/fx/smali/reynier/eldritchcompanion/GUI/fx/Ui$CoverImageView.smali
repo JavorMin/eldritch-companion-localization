@@ -1,4 +1,4 @@
-.class public final Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;
+.class public Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;
 .super Landroid/widget/ImageView;
 .source "Ui.java"
 
@@ -9,7 +9,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x19
+    accessFlags = 0x9
     name = "CoverImageView"
 .end annotation
 
@@ -22,30 +22,30 @@
 .method public constructor <init>(Landroid/content/Context;F)V
     .registers 3
 
-    .line 337
+    .line 342
     invoke-direct {p0, p1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 338
+    .line 343
     iput p2, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->focusY:F
 
-    .line 339
+    .line 344
     sget-object p1, Landroid/widget/ImageView$ScaleType;->MATRIX:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 340
+    .line 345
     return-void
 .end method
 
 .method private apply()V
     .registers 7
 
-    .line 356
+    .line 361
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
-    .line 357
+    .line 362
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->getWidth()I
 
     move-result v1
@@ -54,7 +54,7 @@
 
     move-result v2
 
-    .line 358
+    .line 363
     if-eqz v0, :cond_4e
 
     if-eqz v1, :cond_4e
@@ -63,7 +63,7 @@
 
     goto :goto_4e
 
-    .line 361
+    .line 366
     :cond_13
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getIntrinsicWidth()I
 
@@ -77,7 +77,7 @@
 
     int-to-float v0, v0
 
-    .line 362
+    .line 367
     const/4 v4, 0x0
 
     cmpg-float v5, v3, v4
@@ -90,7 +90,7 @@
 
     goto :goto_4d
 
-    .line 365
+    .line 370
     :cond_27
     int-to-float v1, v1
 
@@ -104,15 +104,15 @@
 
     move-result v4
 
-    .line 366
+    .line 371
     new-instance v5, Landroid/graphics/Matrix;
 
     invoke-direct {v5}, Landroid/graphics/Matrix;-><init>()V
 
-    .line 367
+    .line 372
     invoke-virtual {v5, v4, v4}, Landroid/graphics/Matrix;->setScale(FF)V
 
-    .line 368
+    .line 373
     mul-float v3, v3, v4
 
     sub-float/2addr v1, v3
@@ -131,18 +131,18 @@
 
     invoke-virtual {v5, v1, v2}, Landroid/graphics/Matrix;->postTranslate(FF)Z
 
-    .line 369
+    .line 374
     invoke-virtual {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setImageMatrix(Landroid/graphics/Matrix;)V
 
-    .line 370
+    .line 375
     return-void
 
-    .line 363
+    .line 368
     :cond_4d
     :goto_4d
     return-void
 
-    .line 359
+    .line 364
     :cond_4e
     :goto_4e
     return-void
@@ -153,27 +153,27 @@
 .method protected setFrame(IIII)Z
     .registers 5
 
-    .line 344
+    .line 349
     invoke-super {p0, p1, p2, p3, p4}, Landroid/widget/ImageView;->setFrame(IIII)Z
 
     move-result p1
 
-    .line 345
+    .line 350
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->apply()V
 
-    .line 346
+    .line 351
     return p1
 .end method
 
 .method public setImageDrawable(Landroid/graphics/drawable/Drawable;)V
     .registers 2
 
-    .line 351
+    .line 356
     invoke-super {p0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 352
+    .line 357
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->apply()V
 
-    .line 353
+    .line 358
     return-void
 .end method

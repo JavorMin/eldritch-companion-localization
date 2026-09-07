@@ -61,6 +61,31 @@ EXP = {
     "mon": "masksOfNyarlathotepBox",
 }
 
+# Round location tokens, `rd_map_<slug>`. The prototype ships the Base-game spaces and the six
+# expedition locations; the expansion stations are the same tokens off the wiki at 115px.
+MAP_PROTO = ("amazon", "antarctica", "arkham", "buenos-aires", "city", "heart-of-africa",
+             "himalayas", "istanbul", "london", "pyramids", "rome", "san-francisco", "sea",
+             "shanghai", "sydney", "tokyo", "tunguska", "wilderness")
+
+# map slug -> wiki file stem (`<stem>_small.png`). Slugged by hand: Celephaïs is not ASCII.
+MAP_WIKI = {
+    "snowy_mountains": "Snowy_Mountains",
+    "city_of_the_elder_things": "City_of_the_Elder_Things",
+    "plateau_of_leng": "Plateau_of_Leng",
+    "miskatonic_outpost": "Miskatonic_Outpost",
+    "lake_camp": "Lake_Camp",
+    "frozen_waste": "Frozen_Waste",
+    "the_sahara_desert": "The_Sahara_Desert",
+    "tel_el_amarna": "Tel_el-Amarna",
+    "the_nile_river": "The_Nile_River",
+    "alexandria": "Alexandria",
+    "the_bent_pyramid": "The_Bent_Pyramid",
+    "cairo": "Cairo",
+    "celephais": "Celephaïs",
+    "ulthar": "Ulthar",
+    "dylath_leen": "Dylath-Leen",
+}
+
 
 def slug(name):
     return re.sub(r"_+", "_", re.sub(r"[^a-z0-9]", "_", name.lower())).strip("_")
@@ -82,7 +107,14 @@ def main():
     for name in DECK:
         copy(PROTO / "deck" / f"{name}.png", f"rd_deck_{slug(name)}")
     copy(PROTO / "gate-token.png", "rd_token_gate")
-    print(f"{OUT}: {len(AO) * 2 + len(EXP) + len(DECK) + 1} files")
+    for name in MAP_PROTO:
+        copy(PROTO / "map" / f"{name}.png", f"rd_map_{slug(name)}")
+    for name, stem in MAP_WIKI.items():
+        copy(WIKI / f"{stem}_small.png", f"rd_map_{name}")
+    # The card page's parchment. A jpg, like the prototype's - it is a photographic texture.
+    shutil.copyfile(PROTO / "location-bg.jpg", OUT / "rd_paper.jpg")
+    print(f"{OUT}: {len(AO) * 2 + len(EXP) + len(DECK) + len(MAP_PROTO) + len(MAP_WIKI) + 2}"
+          " files")
 
 
 if __name__ == "__main__":

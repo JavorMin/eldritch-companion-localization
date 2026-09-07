@@ -1,0 +1,86 @@
+.class Lreynier/eldritchcompanion/GUI/fx/CardFx$3;
+.super Ljava/lang/Object;
+.source "CardFx.java"
+
+# interfaces
+.implements Landroid/support/v4/view/ViewPager$OnPageChangeListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lreynier/eldritchcompanion/GUI/fx/CardFx;->ready()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
+
+.field final synthetic val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
+
+
+# direct methods
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/support/v4/view/ViewPager$OnPageChangeListener;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 246
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
+
+    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onPageScrollStateChanged(I)V
+    .registers 3
+
+    .line 260
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
+
+    invoke-interface {v0, p1}, Landroid/support/v4/view/ViewPager$OnPageChangeListener;->onPageScrollStateChanged(I)V
+
+    .line 261
+    return-void
+.end method
+
+.method public onPageScrolled(IFI)V
+    .registers 5
+
+    .line 249
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
+
+    invoke-interface {v0, p1, p2, p3}, Landroid/support/v4/view/ViewPager$OnPageChangeListener;->onPageScrolled(IFI)V
+
+    .line 250
+    return-void
+.end method
+
+.method public onPageSelected(I)V
+    .registers 3
+
+    .line 254
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
+
+    invoke-interface {v0, p1}, Landroid/support/v4/view/ViewPager$OnPageChangeListener;->onPageSelected(I)V
+
+    .line 255
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
+
+    invoke-static {v0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$200(Lreynier/eldritchcompanion/GUI/fx/CardFx;I)V
+
+    .line 256
+    return-void
+.end method

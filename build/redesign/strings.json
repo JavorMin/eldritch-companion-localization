@@ -33,7 +33,21 @@
     "rd_deck_expedition": "Expedition",
     "rd_deck_mystic": "Mystic Ruins",
     "rd_deck_dreamq": "Dream-Quest",
-    "rd_tag_empty": "Empty"
+    "rd_tag_empty": "Empty",
+    "rd_deck_gate": "Gate",
+    "rd_deck_research": "Research",
+    "rd_deck_ant_research": "Antarctica Research",
+    "rd_deck_special": "Special",
+    "rd_deck_disaster": "Disaster",
+    "rd_deck_devastation": "Devastation",
+    "rd_deck_discard": "Discard",
+    "rd_card": "Card",
+    "rd_left": "left",
+    "rd_shuffle": "Shuffle",
+    "rd_discard": "Discard",
+    "rd_remove": "Remove",
+    "rd_glossary": "Glossary",
+    "rd_terms_map": ""
   },
   "ru": {
     "rd_new_game": "Новая игра",
@@ -69,7 +83,21 @@
     "rd_deck_expedition": "Экспедиция",
     "rd_deck_mystic": "Таинственные руины",
     "rd_deck_dreamq": "Сновидческие искания",
-    "rd_tag_empty": "Пусто"
+    "rd_tag_empty": "Пусто",
+    "rd_deck_gate": "Врата",
+    "rd_deck_research": "Исследование",
+    "rd_deck_ant_research": "Исследование Антарктиды",
+    "rd_deck_special": "Особая",
+    "rd_deck_disaster": "Бедствие",
+    "rd_deck_devastation": "Опустошение",
+    "rd_deck_discard": "Сброс",
+    "rd_card": "Карта",
+    "rd_left": "осталось",
+    "rd_shuffle": "Замешать",
+    "rd_discard": "Сбросить",
+    "rd_remove": "Убрать",
+    "rd_glossary": "Глоссарий",
+    "rd_terms_map": "OBSERVATION=ВНИМАНИЕ|LORE=ЗНАНИЯ|WILL=ВОЛЯ|INFLUENCE=ОБЩЕНИЕ|STRENGTH=СИЛА|RECKONING=РАСПЛАТА"
   },
   "bg": {
     "rd_new_game": "Нова игра",
@@ -105,6 +133,20 @@
     "rd_deck_expedition": "Експедиция",
     "rd_deck_mystic": "Мистични руини",
     "rd_deck_dreamq": "Сънно търсене",
-    "rd_tag_empty": "Празно"
+    "rd_tag_empty": "Празно",
+    "rd_deck_gate": "Портал",
+    "rd_deck_research": "Изследване",
+    "rd_deck_ant_research": "Изследване на Антарктида",
+    "rd_deck_special": "Особена",
+    "rd_deck_disaster": "Бедствие",
+    "rd_deck_devastation": "Опустошение",
+    "rd_deck_discard": "Сложени",
+    "rd_card": "Карта",
+    "rd_left": "остават",
+    "rd_shuffle": "Размеси",
+    "rd_discard": "Сложи",
+    "rd_remove": "Махни",
+    "rd_glossary": "Речник",
+    "rd_terms_map": "OBSERVATION=НАБЛЮДАТЕЛНОСТ|LORE=ЗНАНИЕ|WILL=ВОЛЯ|INFLUENCE=ВЛИЯНИЕ|STRENGTH=СИЛА|RECKONING=РАЗПЛАТА"
   }
 }

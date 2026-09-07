@@ -1,5 +1,9 @@
 package reynier.eldritchcompanion.GUI.fx;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 /**
  * Android-free helpers for the redesign layer.
  *
@@ -42,6 +46,186 @@ public final class Fx {
      */
     public static String stations(String buttonText) {
         return buttonText.replace(" \u2014 ", " \u00b7 ").replace(" - ", " \u00b7 ");
+    }
+
+    // ---- card screen --------------------------------------------------------------------------
+
+    /**
+     * The three station map tokens of a region deck, in the order the card XML lists its headers -
+     * which is not the order the deck button lists them in. Keyed by deck rather than by station
+     * name because the station names are localized and the art file names are not.
+     *
+     * <p>Antarctica Research prints pairs ("Miskatonic Outpost or Lake Camp"); it takes the token
+     * of the first of each pair.
+     */
+    private static final String[][] MAPS = {
+            {"AMERICAS", "arkham", "san_francisco", "buenos_aires"},
+            {"EUROPE", "london", "rome", "istanbul"},
+            {"ASIA", "shanghai", "tokyo", "sydney"},
+            {"GENERAL", "city", "wilderness", "sea"},
+            {"RESEARCH", "city", "wilderness", "sea"},
+            {"ANTARCTICA-WEST", "snowy_mountains", "city_of_the_elder_things", "plateau_of_leng"},
+            {"ANTARCTICA-EAST", "miskatonic_outpost", "lake_camp", "frozen_waste"},
+            {"ANTARCTICA-RESEARCH", "miskatonic_outpost", "frozen_waste",
+                    "city_of_the_elder_things"},
+            {"AFRICA", "the_sahara_desert", "tel_el_amarna", "the_nile_river"},
+            {"EGYPT", "alexandria", "the_bent_pyramid", "cairo"},
+            {"DREAMLANDS", "celephais", "ulthar", "dylath_leen"},
+    };
+
+    /** {@code rd_map_} suffix for a deck's station, or null for a deck that has no stations. */
+    public static String mapKey(String deck, int slot) {
+        for (String[] row : MAPS) {
+            if (row[0].equals(deck)) {
+                return row[slot + 1];
+            }
+        }
+        return null;
+    }
+
+    /** True when the deck prints three stations rather than one named card. */
+    public static boolean hasStations(String deck) {
+        return mapKey(deck, 0) != null;
+    }
+
+    /** Cards left beneath the page on screen: the header's "\u00b7 n left". */
+    public static int left(int count, int index) {
+        return Math.max(0, count - 1 - index);
+    }
+
+    /** The bracket tokens printed on a card, in order, without repeats. */
+    public static List<String> tokens(String text) {
+        List<String> out = new ArrayList<String>();
+        if (text == null) {
+            return out;
+        }
+        int at = 0;
+        while (true) {
+            int open = text.indexOf('[', at);
+            if (open < 0) {
+                break;
+            }
+            int close = text.indexOf(']', open);
+            if (close < 0) {
+                break;
+            }
+            String token = text.substring(open + 1, close).trim();
+            if (token.length() > 0 && !out.contains(token)) {
+                out.add(token);
+            }
+            at = close + 1;
+        }
+        return out;
+    }
+
+    /**
+     * The same token with its skill word swapped to the other language, or null when the token
+     * carries no skill word. {@code map} is the rd_terms_map string: {@code EN=NATIVE|...}, empty
+     * in English. The swap goes both ways, so it reads the card whichever terms mode wrote it.
+     */
+    public static String swapTerm(String token, String map) {
+        if (token == null || map == null || map.isEmpty()) {
+            return null;
+        }
+        for (String pair : map.split("\\|")) {
+            int eq = pair.indexOf('=');
+            if (eq < 0) {
+                continue;
+            }
+            String en = pair.substring(0, eq), native_ = pair.substring(eq + 1);
+            if (token.startsWith(en)) {
+                return native_ + token.substring(en.length());
+            }
+            if (token.startsWith(native_)) {
+                return en + token.substring(native_.length());
+            }
+        }
+        return null;
+    }
+
+    // ---- glyph reveal -------------------------------------------------------------------------
+
+    /** The design's arcane alphabet, from the prototype's {@code GL}. */
+    static final String GLYPHS = "\u0394\u0398\u039b\u039e\u03a0\u03a3\u03a6\u03a8\u03a9\u2020"
+            + "\u2021\u2727\u2609\u263d\u26b9\u2234\u2235\u00a7\u00b6\u16df\u16a6\u16c9";
+
+    /** One frame of a reveal: the text to show and the ranges of it that are lead glyphs. */
+    public static final class Frame {
+        public final String text;
+        /** start,end pairs, in the accent colour at 80%. */
+        public final int[] bands;
+
+        Frame(String text, int[] bands) {
+            this.text = text;
+            this.bands = bands;
+        }
+    }
+
+    /**
+     * The prototype's {@code morphStr}: the string resolves outward from a centre derived from
+     * its own characters, a six-character band of glyphs leading the edge and the old string's
+     * characters filling the tail. {@code p} runs 0 to 1 over the reveal's frames.
+     *
+     * <p>{@code keepSame} leaves a string that did not change alone - that is the terms toggle,
+     * which only re-renders what it altered; a language switch cycles everything.
+     */
+    public static Frame morph(String from, String to, float p, boolean keepSame, Random rnd) {
+        String a = from == null ? "" : from;
+        int n = to == null ? 0 : to.length();
+        if (n == 0) {
+            return new Frame(to == null ? "" : to, new int[0]);
+        }
+        boolean same = a.equals(to);
+        if (same && keepSame) {
+            return new Frame(to, new int[0]);
+        }
+        long x = 7;
+        for (int i = 0; i < n; i++) {
+            x = (x * 31 + to.charAt(i)) & 0xffffffffL;
+        }
+        int c = (int) (x % n);
+        float reach = Math.max(c, n - c) + 6;
+        float r = p * reach;
+
+        StringBuilder out = new StringBuilder(n);
+        List<Integer> bands = new ArrayList<Integer>();
+        int bandStart = -1;
+        for (int i = 0; i < n; i++) {
+            char ch = to.charAt(i);
+            int d = Math.abs(i - c);
+            boolean glyph;
+            if (d < r || ch == ' ' || !Character.isLetter(ch)) {
+                out.append(ch);
+                glyph = false;
+            } else if (d < r + 6) {
+                out.append(glyph(rnd));
+                glyph = true;
+            } else {
+                char old = i < a.length() ? a.charAt(i) : 0;
+                out.append(!same && old != 0 && old != ' ' ? old : glyph(rnd));
+                glyph = true;
+            }
+            if (glyph && bandStart < 0) {
+                bandStart = i;
+            } else if (!glyph && bandStart >= 0) {
+                bands.add(bandStart);
+                bands.add(i);
+                bandStart = -1;
+            }
+        }
+        if (bandStart >= 0) {
+            bands.add(bandStart);
+            bands.add(n);
+        }
+        int[] flat = new int[bands.size()];
+        for (int i = 0; i < flat.length; i++) {
+            flat[i] = bands.get(i);
+        }
+        return new Frame(out.toString(), flat);
+    }
+
+    private static char glyph(Random rnd) {
+        return GLYPHS.charAt(rnd.nextInt(GLYPHS.length()));
     }
 
     /**
@@ -87,6 +271,59 @@ public final class Fx {
             double v = a.next();
             assert v == b.next() && v >= 0 && v < 1 : v;
         }
+
+        // Station maps: the card XML's header order, not the deck button's.
+        assert mapKey("AMERICAS", 0).equals("arkham");
+        assert mapKey("ANTARCTICA-WEST", 2).equals("plateau_of_leng");
+        assert mapKey("GATE", 0) == null;
+        assert hasStations("RESEARCH") && !hasStations("EXPEDITION");
+
+        assert left(14, 0) == 13 && left(14, 13) == 0 && left(1, 0) == 0;
+        assert left(0, 0) == 0 : "an empty deck never reads as -1 left";
+
+        assert tokens("a [LORE + 1] b [WILL] c [LORE + 1]").toString()
+                .equals("[LORE + 1, WILL]");
+        assert tokens("no brackets").isEmpty() && tokens(null).isEmpty();
+        assert tokens("unclosed [LORE").isEmpty();
+
+        String ru = "OBSERVATION=ВНИМАНИЕ|LORE="
+                + "ЗНАНИЯ";
+        assert swapTerm("LORE - 1", ru).equals("ЗНАНИЯ - 1");
+        assert swapTerm("ЗНАНИЯ", ru).equals("LORE");
+        assert swapTerm("LOCATION", ru) == null : "an unmapped token gets no glossary row";
+        assert swapTerm("LORE", "") == null : "English has no other language to show";
+
+        checkMorph();
         System.out.println("Fx: ok");
+    }
+
+    private static void checkMorph() {
+        Random rnd = new Random(4);
+        String from = "Americas", to = "Америка";
+        // The last frame is the finished string, with nothing left in the glyph band.
+        Frame end = morph(from, to, 1f, false, rnd);
+        assert end.text.equals(to) && end.bands.length == 0 : end.text;
+        // ... and so is every frame of a string that did not change, when asked to keep it.
+        assert morph(to, to, 0f, true, rnd).text.equals(to);
+        assert morph(to, to, 0f, false, rnd).bands.length > 0 : "a switch cycles even equal strings";
+
+        for (int f = 0; f <= 19; f++) {
+            Frame fr = morph(from, to, f / 19f, false, rnd);
+            assert fr.text.length() == to.length() : fr.text;
+            for (int i = 0; i + 1 < fr.bands.length; i += 2) {
+                assert fr.bands[i] < fr.bands[i + 1] && fr.bands[i + 1] <= to.length();
+                assert i == 0 || fr.bands[i] > fr.bands[i - 1] : "bands are disjoint and in order";
+            }
+        }
+        // Spaces and punctuation never scramble, at any point of the reveal.
+        String spaced = "a b · c-d";
+        for (int f = 0; f <= 12; f++) {
+            String out = morph("x y · z-w", spaced, f / 12f, false, rnd).text;
+            for (int i = 0; i < spaced.length(); i++) {
+                assert Character.isLetter(spaced.charAt(i)) || out.charAt(i) == spaced.charAt(i)
+                        : out;
+            }
+        }
+        assert morph("x", "", 0f, false, rnd).text.isEmpty();
     }
 }

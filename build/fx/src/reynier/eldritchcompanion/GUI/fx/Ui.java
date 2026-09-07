@@ -156,9 +156,14 @@ public final class Ui {
 
     /** A 10sp uppercase tracked kicker: the design's section label. */
     public static TextView kicker(Context c, String s, int color) {
-        TextView t = text(c, s.toUpperCase(c.getResources().getConfiguration().locale), 10f, color);
+        TextView t = text(c, upper(c, s), 10f, color);
         t.setLetterSpacing(0.1f);
         return t;
+    }
+
+    /** Uppercased in the app's current language, not the device's. */
+    public static String upper(Context c, String s) {
+        return s.toUpperCase(c.getResources().getConfiguration().locale);
     }
 
     public static LinearLayout row(Context c) {
@@ -330,7 +335,7 @@ public final class Ui {
      * {@code object-fit: cover} with a vertical focal point, which ImageView's CENTER_CROP fixes
      * at 50%. The design crops its art high (hero 35%, tiles 28%, Mystic Ruins 18%).
      */
-    public static final class CoverImageView extends ImageView {
+    public static class CoverImageView extends ImageView {
         private final float focusY;
 
         public CoverImageView(Context c, float focusY) {
