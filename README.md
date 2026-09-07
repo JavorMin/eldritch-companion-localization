@@ -106,4 +106,4 @@ docs/                      screenshots
 
 ## Credits and legal
 
-*Eldritch Companion* is by its original author; *Eldritch Horror* and its card text are © Fantasy Flight Games. This is a fan localization for personal use, distributed by side-loading only. No affiliation with either party.
+*Eldritch Companion* is by its original author; *Eldritch Horror* and its card text are © Fantasy Flight Games. The Ancient One art and expansion symbols in the redesigned screens come from [eldritchhorror.fandom.com](https://eldritchhorror.fandom.com); they are fan-wiki scans of Fantasy Flight artwork. This is a fan localization for personal use, distributed by side-loading only. No affiliation with either party.

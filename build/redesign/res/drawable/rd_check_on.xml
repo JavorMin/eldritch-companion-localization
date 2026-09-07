@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Expansion checkbox, checked: accent fill with a #161826 check. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp" android:height="18dp"
+    android:viewportWidth="18" android:viewportHeight="18">
+    <path
+        android:pathData="M4,0 L14,0 A4,4 0 0 1 18,4 L18,14 A4,4 0 0 1 14,18 L4,18 A4,4 0 0 1 0,14 L0,4 A4,4 0 0 1 4,0 Z"
+        android:fillColor="#ff9184d9" />
+    <path
+        android:pathData="M4.3,9.3 L7.4,12.4 L13.7,5.7"
+        android:strokeColor="#ff161826" android:strokeWidth="2"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

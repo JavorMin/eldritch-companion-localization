@@ -10,16 +10,16 @@ Start closes an iris to black and Main opens with an iris.
 
 **Blocked by:** 01 — Pipeline proof.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Star field: four seeded layers, two twinkle loops, bottom mask; meteors every 2.5–7.5 s within the design bounds
-- [ ] Hero header with lighten blend, gradient, kicker row and "New game" in the display font; 600 ms cross-fade on pick
-- [ ] Portrait row mirrors the hidden spinner's entries (including after expansion changes) and selects by index; selected cell glows; subline names the expansion
-- [ ] Random cell present; pressing Start with Random selected starts a game with a random enabled Ancient One; Setup still shows Random afterwards
-- [ ] RU/BG display names from the glossary transliterations; the English key still drives the game (no crash on Start for every Ancient One)
-- [ ] All 16 Ancient Ones have hero and portrait art
-- [ ] Expansion rows 42 dp with glyphs; dependent rows 36 dp, hidden until the parent is checked, collapse (280 ms) and uncheck when the parent is unchecked; checkbox pop
-- [ ] Start / Continue / segmented footer per design; Continue visibility unchanged; active language shown as the selected segment
-- [ ] Start: 120 ms press hand-off, iris close, Main opens with iris open
-- [ ] Rotation keeps choices; reduced motion skips iris and meteors
-- [ ] Built, installed, screenshotted on the phone in EN, RU, BG (Merged)
+- [x] Star field: four seeded layers, two twinkle loops, bottom mask; meteors every 2.5–7.5 s within the design bounds
+- [x] Hero header with lighten blend, gradient, kicker row and "New game" in the display font; 600 ms cross-fade on pick
+- [x] Portrait row mirrors the hidden spinner's entries (including after expansion changes) and selects by index; selected cell glows; subline names the expansion
+- [x] Random cell present; pressing Start with Random selected starts a game with a random enabled Ancient One; Setup still shows Random afterwards
+- [x] RU/BG display names from the glossary transliterations; the English key still drives the game (no crash on Start for every Ancient One)
+- [x] All 16 Ancient Ones have hero and portrait art
+- [x] Expansion rows 42 dp with glyphs; dependent rows 36 dp, hidden until the parent is checked, collapse (280 ms) and uncheck when the parent is unchecked; checkbox pop
+- [x] Start / Continue / segmented footer per design; Continue visibility unchanged; active language shown as the selected segment
+- [x] Start: 120 ms press hand-off, iris close, Main opens with iris open
+- [x] Rotation keeps choices; reduced motion skips iris and meteors
+- [x] Built, installed, screenshotted on the phone in EN, RU, BG (Merged)

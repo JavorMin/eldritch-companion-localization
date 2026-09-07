@@ -25,17 +25,26 @@ if (-not (Test-Path $AndroidJar)) { throw "missing $AndroidJar" }
 if (-not (Test-Path $D8Jar))      { throw "missing $D8Jar" }
 
 $classes = "build\fx\out\classes"
+$stubOut = "build\fx\out\stubs"
 $dexDir  = "build\fx\out\dex"
 $smali   = "build\fx\smali"
-foreach ($d in $classes, $dexDir, $smali) {
+foreach ($d in $classes, $stubOut, $dexDir, $smali) {
     if (Test-Path $d) { Remove-Item -Recurse -Force $d }
     New-Item -ItemType Directory -Force -Path $d | Out-Null
 }
 
-# 1. javac against the SDK android.jar; stubs resolve app members but are not compiled.
+# 1a. Stubs compile to their own directory. javac's default source path is the class path, so
+#     leaving them as .java beside the sources would compile them into $classes and dex them.
+$stubs = @(Get-ChildItem -Recurse build\fx\stubs -Filter *.java | ForEach-Object { $_.FullName })
+if ($stubs) {
+    & javac -nowarn -source 8 -target 8 -bootclasspath $AndroidJar -d $stubOut @stubs
+    if ($LASTEXITCODE -ne 0) { throw "javac failed on stubs" }
+}
+
+# 1b. javac against the SDK android.jar; stubs resolve app members but are not dexed.
 $sources = Get-ChildItem -Recurse build\fx\src -Filter *.java | ForEach-Object { $_.FullName }
 if (-not $sources) { throw "no sources under build/fx/src" }
-& javac -nowarn -source 8 -target 8 -bootclasspath $AndroidJar -classpath "build\fx\stubs" `
+& javac -nowarn -source 8 -target 8 -bootclasspath $AndroidJar -classpath $stubOut `
         -d $classes @sources
 if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 

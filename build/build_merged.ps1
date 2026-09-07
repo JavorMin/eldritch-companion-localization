@@ -25,8 +25,12 @@ if (-not (Test-Path work_orig)) { java -jar apktool.jar d eldritchCompanion.apk 
 git -c core.autocrlf=false apply -p2 --directory=work_merged build\merged.patch
 if ($LASTEXITCODE -ne 0) { throw "merged.patch did not apply cleanly" }
 
-# 3. Card variants (validated by validate_variants.py into build/cards/)
+# 3. Card variants (validated by validate_variants.py into build/cards/) and the redesign art
+#    (staged by build/redesign/art_stage.py). Both are kept out of the patch - see
+#    build/snapshot_merged.py.
 Copy-Item build\cards\cards.*.xml work_merged\assets\
+New-Item -ItemType Directory -Force -Path work_merged\res\drawable-nodpi | Out-Null
+Copy-Item build\redesign\res\drawable-nodpi\* work_merged\res\drawable-nodpi\
 
 # 4. Guard: no English UI literals left in bytecode
 python build\assert_bytecode_localized.py
