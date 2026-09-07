@@ -48,7 +48,13 @@
     "rd_remove": "Remove",
     "rd_glossary": "Glossary",
     "rd_terms_map": "",
-    "rd_back": "Back"
+    "rd_back": "Back",
+    "rd_exp_active": "Active expedition",
+    "rd_exp_order": "Deck order",
+    "rd_exp_current": "Current",
+    "rd_exp_removed": "Removed",
+    "rd_exp_help": "Tap a location, then set it as the next expedition or take it out of the deck.",
+    "rd_exp_maps": "Antarctica=antarctica|Arkham=arkham|Buenos Aires=buenos_aires|Istanbul=istanbul|London=london|Rome=rome|San Francisco=san_francisco|Shanghai=shanghai|Sydney=sydney|The Amazon=amazon|The Heart of Africa=heart_of_africa|The Himalayas=himalayas|The Pyramids=pyramids|Tokyo=tokyo|Tunguska=tunguska"
   },
   "ru": {
     "rd_new_game": "Новая игра",
@@ -99,7 +105,13 @@
     "rd_remove": "Убрать",
     "rd_glossary": "Глоссарий",
     "rd_terms_map": "OBSERVATION=ВНИМАНИЕ|LORE=ЗНАНИЯ|WILL=ВОЛЯ|INFLUENCE=ОБЩЕНИЕ|STRENGTH=СИЛА|RECKONING=РАСПЛАТА",
-    "rd_back": "Назад"
+    "rd_back": "Назад",
+    "rd_exp_active": "Текущая экспедиция",
+    "rd_exp_order": "Порядок колоды",
+    "rd_exp_current": "Текущая",
+    "rd_exp_removed": "Убрана",
+    "rd_exp_help": "Выберите место, затем сделайте его следующей экспедицией или уберите из колоды.",
+    "rd_exp_maps": "Амазония=amazon|Антарктида=antarctica|Аркхэм=arkham|Буэнос-Айрес=buenos_aires|Гималаи=himalayas|Лондон=london|Пирамиды=pyramids|Рим=rome|Сан-Франциско=san_francisco|Сердце Африки=heart_of_africa|Сидней=sydney|Стамбул=istanbul|Токио=tokyo|Тунгуска=tunguska|Шанхай=shanghai"
   },
   "bg": {
     "rd_new_game": "Нова игра",
@@ -150,6 +162,12 @@
     "rd_remove": "Махни",
     "rd_glossary": "Речник",
     "rd_terms_map": "OBSERVATION=НАБЛЮДАТЕЛНОСТ|LORE=ЗНАНИЕ|WILL=ВОЛЯ|INFLUENCE=ВЛИЯНИЕ|STRENGTH=СИЛА|RECKONING=РАЗПЛАТА",
-    "rd_back": "Назад"
+    "rd_back": "Назад",
+    "rd_exp_active": "Текуща експедиция",
+    "rd_exp_order": "Ред на тестето",
+    "rd_exp_current": "Текуща",
+    "rd_exp_removed": "Махната",
+    "rd_exp_help": "Изберете място, после го направете следваща експедиция или го махнете от тестето.",
+    "rd_exp_maps": "Амазония=amazon|Амазонка=amazon|Антарктида=antarctica|Аркам=arkham|Буенос Айрес=buenos_aires|Истанбул=istanbul|Лондон=london|Пирамидите=pyramids|Рим=rome|Сан Франциско=san_francisco|Сидни=sydney|Сърцето на Африка=heart_of_africa|Токио=tokyo|Тунгуска=tunguska|Хималаите=himalayas|Шанхай=shanghai"
   }
 }

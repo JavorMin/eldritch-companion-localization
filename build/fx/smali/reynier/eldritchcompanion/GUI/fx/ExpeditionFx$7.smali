@@ -1,0 +1,48 @@
+.class Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$7;
+.super Ljava/lang/Object;
+.source "ExpeditionFx.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->footer(Landroid/view/ViewGroup;)Landroid/widget/LinearLayout;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
+
+
+# direct methods
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)V
+    .registers 2
+
+    .line 522
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$7;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .registers 2
+
+    .line 525
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$7;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
+
+    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$900(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)V
+
+    .line 526
+    return-void
+.end method

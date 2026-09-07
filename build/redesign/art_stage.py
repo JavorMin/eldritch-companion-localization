@@ -107,13 +107,16 @@ def main():
     for name in DECK:
         copy(PROTO / "deck" / f"{name}.png", f"rd_deck_{slug(name)}")
     copy(PROTO / "gate-token.png", "rd_token_gate")
+    copy(PROTO / "expedition-token.png", "rd_token_expedition")
     for name in MAP_PROTO:
         copy(PROTO / "map" / f"{name}.png", f"rd_map_{slug(name)}")
     for name, stem in MAP_WIKI.items():
         copy(WIKI / f"{stem}_small.png", f"rd_map_{name}")
-    # The card page's parchment. A jpg, like the prototype's - it is a photographic texture.
+    # The card page's parchment and the Expedition screen's world map, jpgs like the
+    # prototype's - both are photographic textures.
     shutil.copyfile(PROTO / "location-bg.jpg", OUT / "rd_paper.jpg")
-    print(f"{OUT}: {len(AO) * 2 + len(EXP) + len(DECK) + len(MAP_PROTO) + len(MAP_WIKI) + 2}"
+    shutil.copyfile(PROTO / "world-map.jpg", OUT / "rd_world_map.jpg")
+    print(f"{OUT}: {len(AO) * 2 + len(EXP) + len(DECK) + len(MAP_PROTO) + len(MAP_WIKI) + 4}"
           " files")
 
 

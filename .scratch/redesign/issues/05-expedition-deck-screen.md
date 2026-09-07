@@ -8,14 +8,14 @@ and greyed. A compass swings gently in the header. The Current label is localize
 
 **Blocked by:** 01 — Pipeline proof.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] World map at .18 with sepia and gradient; header with back arrow, display-font title, compass swinging −6°↔+7° over 5 s
-- [ ] Active slot: gold border and tint, 44 dp map thumbnail, kicker, name; reads the active expedition
-- [ ] Rows built from the hidden radio group's children: numeral, 32 dp thumbnail (grayscale when removed), name, Current/Removed tags; tap checks the radio and highlights the row
-- [ ] Set as next: rise animation 380 ms → existing handler → finish after 520 ms; the Expedition deck's top card is the chosen location
-- [ ] Contextual Remove/Return button: label follows the selected row's state; strike-through 300 ms on remove; existing handlers still remove/return cards
-- [ ] Both buttons disabled with no selection
-- [ ] "Current" label uses the localized string, not the hardcoded English
-- [ ] Segmented footer in Merged; stripped in RU/BG
-- [ ] Built, installed, screenshotted on the phone in EN, RU, BG (Merged)
+- [x] World map at .18 with sepia and gradient; header with back arrow, display-font title, compass swinging −6°↔+7° over 5 s
+- [x] Active slot: gold border and tint, 44 dp map thumbnail, kicker, name; reads the active expedition
+- [x] Rows built from the hidden radio group's children: numeral, 32 dp thumbnail (grayscale when removed), name, Current/Removed tags; tap checks the radio and highlights the row
+- [x] Set as next: rise animation 380 ms → existing handler → finish after 520 ms; the Expedition deck's top card is the chosen location
+- [x] Contextual Remove/Return button: label follows the selected row's state; strike-through 300 ms on remove; existing handlers still remove/return cards
+- [x] Both buttons disabled with no selection
+- [x] "Current" label uses the localized string, not the hardcoded English
+- [x] Segmented footer in Merged; stripped in RU/BG
+- [x] Built, installed, screenshotted on the phone in EN, RU, BG (Merged) - `docs/exp-{en,ru,bg}.png`

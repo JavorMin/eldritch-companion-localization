@@ -19,6 +19,11 @@ public class Decks {
         throw new UnsupportedOperationException("stub");
     }
 
+    /** The locations whose cards are out of the deck, by the name the cards print. */
+    public java.util.Set getRemovedExpeditionLocations() {
+        throw new UnsupportedOperationException("stub");
+    }
+
     public String getMysticRuinsLocation() {
         throw new UnsupportedOperationException("stub");
     }

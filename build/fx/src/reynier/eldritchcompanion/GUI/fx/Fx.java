@@ -139,6 +139,26 @@ public final class Fx {
         return null;
     }
 
+    // ---- expedition deck ----------------------------------------------------------------------
+
+    /**
+     * The {@code rd_map_} suffix for an expedition location, out of the rd_exp_maps table
+     * ({@code Name=key|Name=key}). The locations are card headers, so they arrive in the app's
+     * current language and only a per-language table can name their art.
+     */
+    public static String expMap(String location, String table) {
+        if (location == null || table == null) {
+            return null;
+        }
+        for (String pair : table.split("\\|")) {
+            int eq = pair.indexOf('=');
+            if (eq > 0 && location.equals(pair.substring(0, eq))) {
+                return pair.substring(eq + 1);
+            }
+        }
+        return null;
+    }
+
     // ---- glyph reveal -------------------------------------------------------------------------
 
     /** The design's arcane alphabet, from the prototype's {@code GL}. */
@@ -288,6 +308,13 @@ public final class Fx {
         assert swapTerm("ЗНАНИЯ", ru).equals("LORE");
         assert swapTerm("LOCATION", ru) == null : "an unmapped token gets no glossary row";
         assert swapTerm("LORE", "") == null : "English has no other language to show";
+
+        String maps = "The Amazon=amazon|Tokyo=tokyo|The Heart of Africa=heart_of_africa";
+        assert expMap("The Amazon", maps).equals("amazon");
+        assert expMap("The Heart of Africa", maps).equals("heart_of_africa");
+        assert expMap("Tokyo", maps).equals("tokyo") : "the last entry has no trailing separator";
+        assert expMap("The Amazonas", maps) == null : "a location matches whole, not by prefix";
+        assert expMap("Tunguska", maps) == null && expMap(null, maps) == null;
 
         checkMorph();
         System.out.println("Fx: ok");
