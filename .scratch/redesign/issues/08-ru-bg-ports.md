@@ -13,3 +13,4 @@ language with no language footer and no terms toggle, installed side by side wit
 - [ ] Long Cyrillic labels wrap inside tiles and rows without clipping
 - [ ] Fresh decompile → apply → build → sign (RU: debug keystore, BG: BG keystore) → install as upgrades over the shipped apps
 - [ ] Every screen screenshotted on the phone in both apps; the new strings listed in the commit message for review
+- [ ] Decide what card text the single-language apps ship: their assets/cards.xml comes from their own shipped APK and is thousands of lines behind build/cards/cards.{ru,bg}.on.xml (older skill terms, and the Amazon naming fixed in slice 5)
