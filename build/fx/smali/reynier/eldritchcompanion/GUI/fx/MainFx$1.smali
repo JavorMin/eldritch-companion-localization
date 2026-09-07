@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 211
+    .line 216
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->val$seg:Landroid/view/ViewGroup;
@@ -47,11 +47,11 @@
 .method public run()V
     .registers 2
 
-    .line 214
+    .line 219
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->val$seg:Landroid/view/ViewGroup;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->segmented(Landroid/view/ViewGroup;)V
 
-    .line 215
+    .line 220
     return-void
 .end method

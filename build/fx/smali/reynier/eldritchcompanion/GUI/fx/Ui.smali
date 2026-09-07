@@ -107,20 +107,20 @@
 .method public static detach(Landroid/view/View;)V
     .registers 2
 
-    .line 310
+    .line 313
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 311
+    .line 314
     if-eqz v0, :cond_b
 
-    .line 312
+    .line 315
     invoke-virtual {v0, p0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 314
+    .line 317
     :cond_b
     return-void
 .end method
@@ -270,12 +270,12 @@
 .method public static lighten(Landroid/view/View;)V
     .registers 4
 
-    .line 304
+    .line 307
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0}, Landroid/graphics/Paint;-><init>()V
 
-    .line 305
+    .line 308
     new-instance v1, Landroid/graphics/PorterDuffXfermode;
 
     sget-object v2, Landroid/graphics/PorterDuff$Mode;->LIGHTEN:Landroid/graphics/PorterDuff$Mode;
@@ -284,12 +284,12 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setXfermode(Landroid/graphics/Xfermode;)Landroid/graphics/Xfermode;
 
-    .line 306
+    .line 309
     const/4 v1, 0x2
 
     invoke-virtual {p0, v1, v0}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
 
-    .line 307
+    .line 310
     return-void
 .end method
 
@@ -343,92 +343,103 @@
 .end method
 
 .method private static press(Landroid/view/View;Z)V
-    .registers 6
+    .registers 7
 
-    .line 260
+    .line 262
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    const v1, 0x3f75c28f    # 0.96f
+    const-wide/16 v1, 0x0
 
-    const/high16 v2, 0x3f800000    # 1.0f
+    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setStartDelay(J)Landroid/view/ViewPropertyAnimator;
 
-    if-eqz p1, :cond_f
+    move-result-object v0
 
-    const v3, 0x3f75c28f    # 0.96f
+    const/4 v1, 0x0
 
-    goto :goto_11
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
-    :cond_f
+    move-result-object v0
+
+    .line 263
+    const v2, 0x3f75c28f    # 0.96f
+
     const/high16 v3, 0x3f800000    # 1.0f
 
-    :goto_11
-    invoke-virtual {v0, v3}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
+    if-eqz p1, :cond_1a
+
+    const v4, 0x3f75c28f    # 0.96f
+
+    goto :goto_1c
+
+    :cond_1a
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    :goto_1c
+    invoke-virtual {v0, v4}, Landroid/view/ViewPropertyAnimator;->scaleX(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    if-eqz p1, :cond_18
+    if-eqz p1, :cond_23
 
-    goto :goto_1a
+    goto :goto_25
 
-    :cond_18
-    const/high16 v1, 0x3f800000    # 1.0f
+    :cond_23
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    :goto_1a
-    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
+    :goto_25
+    invoke-virtual {v0, v2}, Landroid/view/ViewPropertyAnimator;->scaleY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    const-wide/16 v1, 0x78
+    const-wide/16 v2, 0x78
 
-    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 261
-    if-nez p1, :cond_2f
-
-    .line 262
-    const/4 p1, 0x0
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p0, p1, v0}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
-
-    .line 263
-    return-void
+    .line 264
+    if-nez p1, :cond_39
 
     .line 265
-    :cond_2f
+    const/4 p1, 0x0
+
+    invoke-virtual {p0, p1, v1}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
+
+    .line 266
+    return-void
+
+    .line 268
+    :cond_39
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
-    .line 266
+    .line 269
     new-instance v0, Landroid/graphics/ColorMatrixColorFilter;
 
     const/16 v1, 0x14
 
     new-array v1, v1, [F
 
-    fill-array-data v1, :array_48
+    fill-array-data v1, :array_52
 
     invoke-direct {v0, v1}, Landroid/graphics/ColorMatrixColorFilter;-><init>([F)V
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 268
+    .line 271
     const/4 v0, 0x2
 
     invoke-virtual {p0, v0, p1}, Landroid/view/View;->setLayerType(ILandroid/graphics/Paint;)V
 
-    .line 269
+    .line 272
     return-void
 
-    :array_48
+    :array_52
     .array-data 4
         0x3f8f5c29    # 1.12f
         0x0
@@ -540,12 +551,12 @@
 .method static ring(Landroid/view/View;F)V
     .registers 10
 
-    .line 273
+    .line 276
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 274
+    .line 277
     invoke-virtual {p0}, Landroid/view/View;->getRootView()Landroid/view/View;
 
     move-result-object v1
@@ -556,7 +567,7 @@
 
     move-result-object v1
 
-    .line 275
+    .line 278
     instance-of v2, v1, Landroid/widget/FrameLayout;
 
     if-eqz v2, :cond_a1
@@ -569,29 +580,29 @@
 
     goto/16 :goto_a1
 
-    .line 278
+    .line 281
     :cond_1b
     check-cast v1, Landroid/widget/FrameLayout;
 
-    .line 279
+    .line 282
     const/4 v2, 0x2
 
     new-array v3, v2, [I
 
     new-array v2, v2, [I
 
-    .line 280
+    .line 283
     invoke-virtual {p0, v3}, Landroid/view/View;->getLocationInWindow([I)V
 
-    .line 281
+    .line 284
     invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->getLocationInWindow([I)V
 
-    .line 283
+    .line 286
     new-instance v4, Landroid/view/View;
 
     invoke-direct {v4, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 284
+    .line 287
     const v5, -0x736e7b27
 
     const/high16 v6, 0x40000000    # 2.0f
@@ -612,7 +623,7 @@
 
     invoke-virtual {v4, p1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 285
+    .line 288
     new-instance p1, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
@@ -625,7 +636,7 @@
 
     invoke-direct {p1, v5, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
-    .line 286
+    .line 289
     aget v5, v3, v7
 
     aget v6, v2, v7
@@ -634,7 +645,7 @@
 
     iput v5, p1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 287
+    .line 290
     const/4 v5, 0x1
 
     aget v3, v3, v5
@@ -645,10 +656,10 @@
 
     iput v3, p1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 288
+    .line 291
     invoke-virtual {v1, v4, p1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 289
+    .line 292
     invoke-virtual {v4}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p1
@@ -677,7 +688,7 @@
 
     move-result-object p1
 
-    .line 290
+    .line 293
     invoke-static {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->dp(Landroid/content/Context;F)I
 
     move-result v0
@@ -714,18 +725,18 @@
 
     invoke-direct {p1, v1, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui$6;-><init>(Landroid/widget/FrameLayout;Landroid/view/View;)V
 
-    .line 291
+    .line 294
     invoke-virtual {p0, p1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object p0
 
-    .line 296
+    .line 299
     invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 297
+    .line 300
     return-void
 
-    .line 276
+    .line 279
     :cond_a1
     :goto_a1
     return-void
@@ -919,12 +930,12 @@
 .method public static selectionRing(Landroid/content/Context;Z)Landroid/graphics/drawable/Drawable;
     .registers 7
 
-    .line 318
+    .line 321
     const/4 v0, 0x0
 
     if-nez p1, :cond_11
 
-    .line 319
+    .line 322
     const p1, -0xc0bdb3
 
     const/high16 v1, 0x3f800000    # 1.0f
@@ -939,7 +950,7 @@
 
     return-object p0
 
-    .line 321
+    .line 324
     :cond_11
     new-instance p1, Landroid/graphics/drawable/LayerDrawable;
 
@@ -951,7 +962,7 @@
 
     const/high16 v3, 0x40a00000    # 5.0f
 
-    .line 322
+    .line 325
     invoke-static {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->dp(Landroid/content/Context;F)I
 
     move-result v3
@@ -980,7 +991,7 @@
 
     invoke-direct {p1, v1}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
 
-    .line 323
+    .line 326
     return-object p1
 .end method
 
@@ -1004,20 +1015,20 @@
 .method static streak(Landroid/graphics/Canvas;Landroid/graphics/Paint;FFFFFI)V
     .registers 16
 
-    .line 373
+    .line 376
     invoke-virtual {p0}, Landroid/graphics/Canvas;->save()I
 
-    .line 374
+    .line 377
     invoke-virtual {p0, p2, p3}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 375
+    .line 378
     const/high16 p2, 0x43340000    # 180.0f
 
     add-float/2addr p4, p2
 
     invoke-virtual {p0, p4}, Landroid/graphics/Canvas;->rotate(F)V
 
-    .line 376
+    .line 379
     new-instance p2, Landroid/graphics/LinearGradient;
 
     const/4 p3, 0x3
@@ -1046,10 +1057,10 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 379
+    .line 382
     invoke-virtual {p1, p7}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 380
+    .line 383
     neg-float p2, p6
 
     const/high16 p3, 0x40000000    # 2.0f
@@ -1064,10 +1075,10 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 381
+    .line 384
     invoke-virtual {p0}, Landroid/graphics/Canvas;->restore()V
 
-    .line 382
+    .line 385
     return-void
 
     nop

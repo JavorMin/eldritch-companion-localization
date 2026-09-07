@@ -257,7 +257,10 @@ public final class Ui {
     }
 
     private static void press(View v, boolean down) {
-        v.animate().scaleX(down ? 0.96f : 1f).scaleY(down ? 0.96f : 1f).setDuration(120).start();
+        // animate() is one animator per view and its delay is sticky, so without this reset the
+        // press would still be waiting out the deal-in stagger the grid left on the tile.
+        v.animate().setStartDelay(0).setInterpolator(null)
+                .scaleX(down ? 0.96f : 1f).scaleY(down ? 0.96f : 1f).setDuration(120).start();
         if (!down) {
             v.setLayerType(View.LAYER_TYPE_NONE, null);
             return;

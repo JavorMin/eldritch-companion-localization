@@ -34,6 +34,11 @@ and pulses when a card lands. Tiles deal in on first appearance and respond to t
   dimmed and tagged, and the Discard row is dimmed at 0 — its count already reads "· 0". Every
   other deck reshuffles itself the moment it is asked for, so probing one would reshuffle it.
 - **Special 1–3** are 76 dp title-only tiles on the general back, keeping their data-driven labels.
+- **Deck titles come off the button, not out of `strings.xml`.** Only the merged tree has the
+  `btn_*` / `label_empty` resources; the RU and BG trees carry those labels inline in the layout,
+  so `Ui.str(a, "btn_gate")` would have thrown there the moment ticket 08 ran the apply script on
+  them. Gate, Research, Antarctica Research, Disaster, Devastation and Discard read `getText()`;
+  the Empty tag became `rd_tag_empty`, merged into all three trees like every other `rd_` string.
 - **The grid is built at the end of `onResume`, not in `attach`**: `onCreate` decides which decks
   are in play *after* the hook runs, and `onResume` is where the activity refreshes the Expedition,
   Mystic Ruins and Dream-Quest labels. Later resumes only re-read the labels and the discard count.

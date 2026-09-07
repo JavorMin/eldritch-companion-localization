@@ -32,7 +32,8 @@
     "rd_deck_other_world": "Other World",
     "rd_deck_expedition": "Expedition",
     "rd_deck_mystic": "Mystic Ruins",
-    "rd_deck_dreamq": "Dream-Quest"
+    "rd_deck_dreamq": "Dream-Quest",
+    "rd_tag_empty": "Empty"
   },
   "ru": {
     "rd_new_game": "Новая игра",
@@ -67,7 +68,8 @@
     "rd_deck_other_world": "Иной мир",
     "rd_deck_expedition": "Экспедиция",
     "rd_deck_mystic": "Таинственные руины",
-    "rd_deck_dreamq": "Сновидческие искания"
+    "rd_deck_dreamq": "Сновидческие искания",
+    "rd_tag_empty": "Пусто"
   },
   "bg": {
     "rd_new_game": "Нова игра",
@@ -102,6 +104,7 @@
     "rd_deck_other_world": "Друг свят",
     "rd_deck_expedition": "Експедиция",
     "rd_deck_mystic": "Мистични руини",
-    "rd_deck_dreamq": "Сънно търсене"
+    "rd_deck_dreamq": "Сънно търсене",
+    "rd_tag_empty": "Празно"
   }
 }

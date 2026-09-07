@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 502
+    .line 507
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$4;->val$remove:Landroid/widget/Button;
@@ -47,11 +47,11 @@
 .method public run()V
     .registers 2
 
-    .line 505
+    .line 510
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$4;->val$remove:Landroid/widget/Button;
 
     invoke-virtual {v0}, Landroid/widget/Button;->performClick()Z
 
-    .line 506
+    .line 511
     return-void
 .end method

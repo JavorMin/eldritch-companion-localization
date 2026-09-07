@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 291
+    .line 294
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$6;->val$host:Landroid/widget/FrameLayout;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$6;->val$r:Landroid/view/View;
@@ -47,13 +47,13 @@
 .method public run()V
     .registers 3
 
-    .line 294
+    .line 297
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$6;->val$host:Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$6;->val$r:Landroid/view/View;
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
 
-    .line 295
+    .line 298
     return-void
 .end method

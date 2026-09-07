@@ -35,7 +35,9 @@ public final class MainFx {
 
     // Label sources that are not a string resource name.
     private static final String STATIONS = "@stations";      // the button's own station list
-    private static final String BUTTON = "@button";          // the button's own text (Special 1-3)
+    // The button's own text: the Special decks' data-driven labels, and every deck title the
+    // RU and BG trees carry inline in the layout rather than as a string resource.
+    private static final String BUTTON = "@button";
     private static final String AO = "@ao";                  // Ancient One display name
     private static final String EXPEDITION = "@expedition";
     private static final String MYSTIC = "@mystic";
@@ -88,21 +90,21 @@ public final class MainFx {
             d("dreamlandsButton", "rd_deck_dreamlands", STATIONS, "dreamlands", 0xffbcdc4d),
             d("generalButton", "rd_deck_general", STATIONS, "general", 0xff000000)
                     .title(Ui.TEXT).wash(0xb3),
-            d("gateButton", "btn_gate", "rd_deck_other_world", "gate", 0xff4de3c1)
+            d("gateButton", BUTTON, "rd_deck_other_world", "gate", 0xff4de3c1)
                     .span().h(88).crop(0.42f).op(0.9f).token(),
             d("expeditionButton", EXPEDITION, "rd_deck_expedition", "expedition", 0xffe3c15a)
                     .crop(0.5f).op(0.75f).pencil(),
-            d("researchButton", "btn_research", AO, "research", 0xffe9e9ed).crop(0.3f),
-            d("antResearchButton", "btn_ant_research", null, "ant_research", 0xffe08a4a).crop(0.3f),
+            d("researchButton", BUTTON, AO, "research", 0xffe9e9ed).crop(0.3f),
+            d("antResearchButton", BUTTON, null, "ant_research", 0xffe08a4a).crop(0.3f),
             d("mysticRuinsButton", "rd_deck_mystic", MYSTIC, "mystic_ruins", 0xff4f8dff).crop(0.18f),
             d("dreamQuestButton", "rd_deck_dreamq", DREAM_QUEST, "dream_quest", 0xfff07ad0)
                     .crop(0.5f).op(0.8f),
             d("special1Button", BUTTON, null, "general", 0xff7fd0c6).h(76),
             d("special2Button", BUTTON, null, "general", 0xff4fd18d).h(76),
             d("special3Button", BUTTON, null, "general", 0xff35c47f).h(76),
-            d("disasterButton", "btn_disaster", null, "disaster", 0xffb3121b)
+            d("disasterButton", BUTTON, null, "disaster", 0xffb3121b)
                     .title(0xffe0282f).h(76).crop(0.4f).op(0.8f),
-            d("devastationButton", "btn_devastation", null, "devastation", 0xffc97a4a)
+            d("devastationButton", BUTTON, null, "devastation", 0xffc97a4a)
                     .title(0xffe8a877).h(76).crop(0.35f).op(0.8f),
     };
 
@@ -110,8 +112,9 @@ public final class MainFx {
     private static final int RADIUS_DP = 10;
     private static final int GAP_DP = 8;
 
-    /** The instance the resume hook talks to; there is only ever one Main on screen. */
-    private static MainFx current;
+    /** The instance the resume hook talks to; there is only ever one Main on screen. A weak
+     * reference so an ended game does not pin its activity and every tile bitmap in it. */
+    private static java.lang.ref.WeakReference<MainFx> current;
 
     private final Activity a;
     private final boolean reduced;
@@ -125,8 +128,9 @@ public final class MainFx {
 
     public static void attach(Activity a) {
         Log.i(Fx.TAG, "MainFx.attach");
-        current = new MainFx(a);
-        current.build();
+        MainFx fx = new MainFx(a);
+        current = new java.lang.ref.WeakReference<MainFx>(fx);
+        fx.build();
         if (Ui.irisPending) {
             Ui.irisPending = false;
             IrisView.open((ViewGroup) a.findViewById(android.R.id.content));
@@ -135,8 +139,9 @@ public final class MainFx {
 
     /** End of onResume: the activity has just rewritten its deck labels. */
     public static void resume(Activity a) {
-        if (current != null && current.a == a) {
-            current.refresh();
+        MainFx fx = current == null ? null : current.get();
+        if (fx != null && fx.a == a) {
+            fx.refresh();
         }
     }
 
@@ -468,7 +473,7 @@ public final class MainFx {
             f.addView(pencil(), pencilParams());
         }
 
-        TextView tag = Ui.kicker(a, Ui.str(a, "label_empty"), Ui.TEXT2);
+        TextView tag = Ui.kicker(a, Ui.str(a, "rd_tag_empty"), Ui.TEXT2);
         tag.setBackground(Ui.rect(0x99161826, Ui.BORDER, dp(1), dp(999)));
         tag.setPadding(dp(6), dp(3), dp(6), dp(3));
         tag.setTag("tag");
@@ -577,7 +582,7 @@ public final class MainFx {
         trash.setImageDrawable(Ui.drawable(a, "rd_ic_trash"));
         row.addView(trash, Ui.lp(dp(16), dp(16)));
 
-        TextView label = Ui.text(a, Ui.str(a, "btn_discard") + "  \u00b7", 13f, Ui.MUTED);
+        TextView label = Ui.text(a, b.getText() + "  \u00b7", 13f, Ui.MUTED);
         LinearLayout.LayoutParams llp = Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         llp.leftMargin = dp(8);
