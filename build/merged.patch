@@ -44,6 +44,28 @@ index 735b077..d9e6865 100644
 +    </application>
  </manifest>
 \ No newline at end of file
+diff --git a/work_orig/apktool.yml b/work_merged/apktool.yml
+index eee76bb..d9333fb 100644
+--- a/work_orig/apktool.yml
++++ b/work_merged/apktool.yml
+@@ -6,14 +6,14 @@ usesFramework:
+   - 1
+   tag: null
+ sdkInfo:
+-  minSdkVersion: 16
++  minSdkVersion: 21
+   targetSdkVersion: 16
+ packageInfo:
+   forcedPackageId: 127
+   renameManifestPackage: null
+ versionInfo:
+-  versionCode: 12
+-  versionName: 8.0
++  versionCode: 13
++  versionName: 9.0
+ resourcesAreCompressed: false
+ sharedLibrary: false
+ sparseResources: false
 diff --git a/work_orig/res/drawable-hdpi/ic_launcher.png b/work_merged/res/drawable-hdpi/ic_launcher.png
 index 6dc663a13bc4e55f2a2ada30cd4c0bd09319de3c..31618408f77521ee097bd0a70dfd34db108d42f2 100644
 GIT binary patch
@@ -1279,6 +1301,35 @@ z@sAH9bWTBZgXFjfykGCW20iY?SXSQT$eJ(*85I?`&EtCky<j4f?afrfg()8e1;He)
 z-P8pt4G;nq6LxKy!?$m5(L@9#3Y63qmbx94EigJl0*)@f{|p+RS(!+t=h+FyQ2hUv
 eME9gG7$S6cBd3@k=kKpB02v8I@hVZHp#KBdz*JlS
 
+diff --git a/work_orig/res/layout/activity_card.xml b/work_merged/res/layout/activity_card.xml
+index 94eda17..0d5b141 100644
+--- a/work_orig/res/layout/activity_card.xml
++++ b/work_merged/res/layout/activity_card.xml
+@@ -1,15 +1,15 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<RelativeLayout n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
++<RelativeLayout n1:background="#ffefe6d3" n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
+   xmlns:n1="http://schemas.android.com/apk/res/android">
+     <ScrollView n1:id="@id/cardScroll" n1:scrollbars="none" n1:layout_width="wrap_content" n1:layout_height="700.0dip" n1:layout_above="@id/idBox" n1:layout_alignParentLeft="true" n1:layout_alignParentTop="true" n1:layout_alignParentRight="true">
+         <LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="wrap_content">
+-            <TextView n1:textSize="20.0dip" n1:textColor="#ff000000" n1:gravity="bottom|center" n1:id="@id/topName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="TOP NAME" />
+-            <TextView n1:textSize="12.0dip" n1:id="@id/topEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="This is where the top encounter goes" />
+-            <TextView n1:textSize="20.0dip" n1:textColor="#ff000000" n1:gravity="bottom|center" n1:layout_gravity="center" n1:id="@id/middleName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="15.0dip" n1:text="MIDDLE NAME" />
+-            <TextView n1:textSize="12.0dip" n1:layout_gravity="center_horizontal" n1:id="@id/middleEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="MIDDLE ENCOUNTER" />
+-            <TextView n1:textSize="20.0dip" n1:textColor="#ff000000" n1:gravity="bottom|center" n1:id="@id/bottomName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="15.0dip" n1:text="BOTTOM NAME" />
+-            <TextView n1:textSize="12.0dip" n1:id="@id/bottomEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="BOTTOM ENCOUNTER" />
++            <TextView n1:textSize="20.0dip" n1:textColor="#ff2a2420" n1:gravity="bottom|center" n1:id="@id/topName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="TOP NAME" />
++            <TextView n1:textColor="#ff2a2420" n1:textSize="12.0dip" n1:id="@id/topEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="This is where the top encounter goes" />
++            <TextView n1:textSize="20.0dip" n1:textColor="#ff2a2420" n1:gravity="bottom|center" n1:layout_gravity="center" n1:id="@id/middleName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="15.0dip" n1:text="MIDDLE NAME" />
++            <TextView n1:textColor="#ff2a2420" n1:textSize="12.0dip" n1:layout_gravity="center_horizontal" n1:id="@id/middleEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="MIDDLE ENCOUNTER" />
++            <TextView n1:textSize="20.0dip" n1:textColor="#ff2a2420" n1:gravity="bottom|center" n1:id="@id/bottomName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="15.0dip" n1:text="BOTTOM NAME" />
++            <TextView n1:textColor="#ff2a2420" n1:textSize="12.0dip" n1:id="@id/bottomEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="BOTTOM ENCOUNTER" />
+         </LinearLayout>
+     </ScrollView>
+-    <TextView n1:textSize="10.0dip" n1:gravity="center|right" n1:layout_gravity="right" n1:id="@id/idBox" n1:layout_width="180.0dip" n1:layout_height="20.0dip" n1:text="ID" n1:layout_alignRight="@id/cardScroll" n1:layout_alignParentBottom="true" />
++    <TextView n1:textColor="#ff6b5f48" n1:textSize="10.0dip" n1:gravity="center|right" n1:layout_gravity="right" n1:id="@id/idBox" n1:layout_width="180.0dip" n1:layout_height="20.0dip" n1:text="ID" n1:layout_alignRight="@id/cardScroll" n1:layout_alignParentBottom="true" />
+ </RelativeLayout>
+\ No newline at end of file
 diff --git a/work_orig/res/layout/activity_eldritch_companion.xml b/work_merged/res/layout/activity_eldritch_companion.xml
 index b7801e5..f9d9294 100644
 --- a/work_orig/res/layout/activity_eldritch_companion.xml
@@ -1472,11 +1523,34 @@ index 267d5bb..164a26d 100644
 +        <Button n1:id="@id/zLangBg" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="BG" n1:onClick="setLangBg" />
 +    </LinearLayout>
 +</LinearLayout>
-diff --git a/work_orig/res/layout-large/activity_eldritch_companion.xml b/work_merged/res/layout-large/activity_eldritch_companion.xml
-index 1d98602..f9d9294 100644
+diff --git a/work_orig/res/layout-large/activity_card.xml b/work_orig/res/layout-large/activity_card.xml
+deleted file mode 100644
+index a3ea7ca..0000000
+--- a/work_orig/res/layout-large/activity_card.xml
++++ /dev/null
+@@ -1,15 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<RelativeLayout n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
+-  xmlns:n1="http://schemas.android.com/apk/res/android">
+-    <ScrollView n1:id="@id/cardScroll" n1:scrollbars="none" n1:layout_width="wrap_content" n1:layout_height="700.0dip" n1:layout_above="@id/idBox" n1:layout_alignParentLeft="true" n1:layout_alignParentTop="true" n1:layout_alignParentRight="true">
+-        <LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="wrap_content">
+-            <TextView n1:textSize="30.0dip" n1:textColor="#ff000000" n1:gravity="center_horizontal" n1:id="@id/topName" n1:paddingBottom="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="TOP NAME" />
+-            <TextView n1:textSize="20.0dip" n1:id="@id/topEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="This is where the top encounter goes" />
+-            <TextView n1:textSize="30.0dip" n1:textColor="#ff000000" n1:gravity="center_horizontal" n1:id="@id/middleName" n1:paddingBottom="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="20.0dip" n1:text="MIDDLE NAME" />
+-            <TextView n1:textSize="20.0dip" n1:layout_gravity="center_horizontal" n1:id="@id/middleEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="MIDDLE ENCOUNTER" />
+-            <TextView n1:textSize="30.0dip" n1:textColor="#ff000000" n1:gravity="center_horizontal" n1:id="@id/bottomName" n1:paddingBottom="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="20.0dip" n1:text="BOTTOM NAME" />
+-            <TextView n1:textSize="20.0sp" n1:id="@id/bottomEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="BOTTOM ENCOUNTER" />
+-        </LinearLayout>
+-    </ScrollView>
+-    <TextView n1:gravity="center|right" n1:layout_gravity="right" n1:id="@id/idBox" n1:layout_width="180.0dip" n1:layout_height="50.0dip" n1:text="ID" n1:layout_alignRight="@id/cardScroll" n1:layout_alignParentBottom="true" />
+-</RelativeLayout>
+\ No newline at end of file
+diff --git a/work_orig/res/layout-large/activity_eldritch_companion.xml b/work_orig/res/layout-large/activity_eldritch_companion.xml
+deleted file mode 100644
+index 1d98602..0000000
 --- a/work_orig/res/layout-large/activity_eldritch_companion.xml
-+++ b/work_merged/res/layout-large/activity_eldritch_companion.xml
-@@ -1,30 +1,37 @@
++++ /dev/null
+@@ -1,30 +0,0 @@
 -<?xml version="1.0" encoding="utf-8"?>
 -<ScrollView n1:orientation="vertical" n1:id="@id/mainScrollView" n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:scrollbars="none" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
 -  xmlns:n1="http://schemas.android.com/apk/res/android">
@@ -1508,69 +1582,24 @@ index 1d98602..f9d9294 100644
 -    </LinearLayout>
 -</ScrollView>
 \ No newline at end of file
-+<?xml version="1.0" encoding="utf-8"?>
-+<LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
-+  xmlns:n1="http://schemas.android.com/apk/res/android">
-+    <ScrollView n1:orientation="vertical" n1:id="@id/mainScrollView" n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:scrollbars="none" n1:layout_width="fill_parent" n1:layout_height="0.0dip" n1:layout_weight="1.0">
-+        <LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent">
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/americasButton" n1:background="#ff00741e" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_americas" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/europeButton" n1:background="#ffc96900" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_europe" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/asiaButton" n1:background="#ff5a0e8a" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_asia" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/antWestButton" n1:background="#ffb897bb" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_ant_west" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/antEastButton" n1:background="#a1746100" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_ant_east" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/africaButton" n1:background="#ff7b5000" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_africa" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/egyptButton" n1:background="#ffb60101" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_egypt" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/dreamlandsButton" n1:background="#ff8caa2f" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_dreamlands" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/generalButton" n1:background="#5e000000" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_general" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/gateButton" n1:background="#fe00cd5b" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginTop="10.0dip" n1:text="@string/btn_gate" n1:height="75.0dip" n1:onClick="drawCard" />
-+            <LinearLayout n1:orientation="horizontal" n1:id="@id/expLayout" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="10.0dip" n1:weightSum="6.0">
-+                <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/expeditionButton" n1:background="#ff1a0077" n1:layout_width="0.0dip" n1:layout_height="50.0dip" n1:text="@string/btn_expedition" n1:height="75.0dip" n1:layout_weight="4.0" n1:onClick="drawCard" />
-+                <Button n1:textSize="15.0dip" n1:layout_gravity="fill_horizontal|center" n1:id="@id/removeButton" n1:layout_width="0.0dip" n1:layout_height="50.0dip" n1:text="@string/btn_customize" n1:height="75.0dip" n1:singleLine="true" n1:layout_weight="2.0" n1:onClick="removeExpedition" />
-+            </LinearLayout>
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/mysticRuinsButton" n1:background="#a21d00f2" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_mystic_ruins" n1:height="75.0dip" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/dreamQuestButton" n1:background="#ff5e30ad" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="@string/btn_dream_quest" n1:height="50.0dip" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/researchButton" n1:background="#ff000000" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginTop="10.0dip" n1:text="@string/btn_research" n1:height="75.0dip" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/antResearchButton" n1:background="#d98b4512" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_ant_research" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/special1Button" n1:background="#d9578b84" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginTop="10.0dip" n1:text="@string/btn_special1" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/special2Button" n1:background="#d92c8b5e" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_special2" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/special3Button" n1:background="#d9075e35" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_special3" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/disasterButton" n1:background="@android:color/holo_blue_dark" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginTop="10.0dip" n1:text="@string/btn_disaster" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/devastationButton" n1:background="@android:color/holo_red_light" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:text="@string/btn_devastation" n1:onClick="drawCard" />
-+            <Button n1:textSize="15.0dip" n1:textColor="#ffffffff" n1:id="@id/discardButton" n1:background="#ff3d4876" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginTop="10.0dip" n1:text="@string/btn_discard" n1:onClick="drawCard" />
-+        </LinearLayout>
-+    </ScrollView>
-+    <LinearLayout n1:orientation="horizontal" n1:layout_width="fill_parent" n1:layout_height="50.0dip">
-+        <Button n1:id="@id/zLangEn" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="EN" n1:onClick="setLangEn" />
-+        <Button n1:id="@id/zLangRu" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="RU" n1:onClick="setLangRu" />
-+        <Button n1:id="@id/zLangBg" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="BG" n1:onClick="setLangBg" />
-+    </LinearLayout>
-+</LinearLayout>
-diff --git a/work_orig/res/layout-large/activity_gallery.xml b/work_merged/res/layout-large/activity_gallery.xml
-index fa85dda..6293d86 100644
+diff --git a/work_orig/res/layout-large/activity_gallery.xml b/work_orig/res/layout-large/activity_gallery.xml
+deleted file mode 100644
+index fa85dda..0000000
 --- a/work_orig/res/layout-large/activity_gallery.xml
-+++ b/work_merged/res/layout-large/activity_gallery.xml
-@@ -1,5 +1,10 @@
++++ /dev/null
+@@ -1,5 +0,0 @@
 -<?xml version="1.0" encoding="utf-8"?>
 -<LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
 -  xmlns:n1="http://schemas.android.com/apk/res/android">
 -    <android.support.v4.view.ViewPager n1:id="@id/viewpager" n1:layout_width="fill_parent" n1:layout_height="fill_parent" />
 -</LinearLayout>
 \ No newline at end of file
-+<?xml version="1.0" encoding="utf-8"?>
-+<LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
-+  xmlns:n1="http://schemas.android.com/apk/res/android">
-+    <android.support.v4.view.ViewPager n1:id="@id/viewpager" n1:layout_width="fill_parent" n1:layout_height="0.0dip" n1:layout_weight="1.0" />
-+    <LinearLayout n1:orientation="horizontal" n1:layout_width="fill_parent" n1:layout_height="50.0dip">
-+        <Button n1:id="@id/zLangEn" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="EN" n1:onClick="setLangEn" />
-+        <Button n1:id="@id/zLangRu" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="RU" n1:onClick="setLangRu" />
-+        <Button n1:id="@id/zLangBg" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="BG" n1:onClick="setLangBg" />
-+    </LinearLayout>
-+</LinearLayout>
-diff --git a/work_orig/res/layout-large/activity_remove_expedition.xml b/work_merged/res/layout-large/activity_remove_expedition.xml
-index 520d74b..a29cb9a 100644
+diff --git a/work_orig/res/layout-large/activity_remove_expedition.xml b/work_orig/res/layout-large/activity_remove_expedition.xml
+deleted file mode 100644
+index 520d74b..0000000
 --- a/work_orig/res/layout-large/activity_remove_expedition.xml
-+++ b/work_merged/res/layout-large/activity_remove_expedition.xml
-@@ -1,11 +1,18 @@
++++ /dev/null
+@@ -1,11 +0,0 @@
 -<?xml version="1.0" encoding="utf-8"?>
 -<RelativeLayout n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
 -  xmlns:n1="http://schemas.android.com/apk/res/android">
@@ -1583,29 +1612,12 @@ index 520d74b..a29cb9a 100644
 -    </ScrollView>
 -</RelativeLayout>
 \ No newline at end of file
-+<?xml version="1.0" encoding="utf-8"?>
-+<LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
-+  xmlns:n1="http://schemas.android.com/apk/res/android">
-+    <ScrollView n1:id="@id/removeScroll" n1:scrollbars="none" n1:layout_width="fill_parent" n1:layout_height="0.0dip" n1:layout_weight="1.0" n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin">
-+        <LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent" n1:baselineAligned="false">
-+            <TextView n1:textAppearance="?android:textAppearanceLarge" n1:textSize="20.0dip" n1:gravity="center_horizontal" n1:layout_gravity="center" n1:id="@id/currentLabel" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:text="@string/label_current" />
-+            <RadioGroup n1:layout_gravity="center_horizontal" n1:id="@id/expeditionGroup" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:layout_marginTop="40.0dip" n1:baselineAligned="false" />
-+            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:background="@drawable/round_button" n1:paddingLeft="24.0dip" n1:paddingRight="24.0dip" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:minWidth="120.0dip" n1:layout_marginTop="40.0dip" n1:text="@string/btn_set_next" n1:onClick="setNextExpedition" />
-+            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/removeButton" n1:background="@drawable/round_button" n1:layout_width="120.0dip" n1:layout_height="wrap_content" n1:layout_marginTop="20.0dip" n1:text="@string/btn_remove" n1:onClick="removeExpeditions" />
-+            <Button n1:textSize="20.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:background="@drawable/round_button" n1:paddingLeft="24.0dip" n1:paddingRight="24.0dip" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:minWidth="120.0dip" n1:layout_marginBottom="40.0dip" n1:layout_marginTop="20.0dip" n1:text="@string/btn_return" n1:onClick="returnExpeditions" />
-+        </LinearLayout>
-+    </ScrollView>
-+    <LinearLayout n1:orientation="horizontal" n1:layout_width="fill_parent" n1:layout_height="50.0dip">
-+        <Button n1:id="@id/zLangEn" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="EN" n1:onClick="setLangEn" />
-+        <Button n1:id="@id/zLangRu" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="RU" n1:onClick="setLangRu" />
-+        <Button n1:id="@id/zLangBg" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="BG" n1:onClick="setLangBg" />
-+    </LinearLayout>
-+</LinearLayout>
-diff --git a/work_orig/res/layout-large/activity_setup.xml b/work_merged/res/layout-large/activity_setup.xml
-index 97a24fa..164a26d 100644
+diff --git a/work_orig/res/layout-large/activity_setup.xml b/work_orig/res/layout-large/activity_setup.xml
+deleted file mode 100644
+index 97a24fa..0000000
 --- a/work_orig/res/layout-large/activity_setup.xml
-+++ b/work_merged/res/layout-large/activity_setup.xml
-@@ -1,25 +1,32 @@
++++ /dev/null
+@@ -1,25 +0,0 @@
 -<?xml version="1.0" encoding="utf-8"?>
 -<ScrollView n1:orientation="vertical" n1:id="@id/setupScrollView" n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:scrollbars="none" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
 -  xmlns:n1="http://schemas.android.com/apk/res/android">
@@ -1632,38 +1644,16 @@ index 97a24fa..164a26d 100644
 -    </LinearLayout>
 -</ScrollView>
 \ No newline at end of file
-+<?xml version="1.0" encoding="utf-8"?>
-+<LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
-+  xmlns:n1="http://schemas.android.com/apk/res/android">
-+    <ScrollView n1:orientation="vertical" n1:id="@id/setupScrollView" n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:scrollbars="none" n1:layout_width="fill_parent" n1:layout_height="0.0dip" n1:layout_weight="1.0">
-+        <LinearLayout n1:orientation="vertical" n1:id="@id/linearLayout" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:weightSum="1.0">
-+            <TextView n1:textSize="25.0dip" n1:gravity="center" n1:id="@id/expanHeader" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginLeft="0.0dip" n1:layout_marginTop="0.0dip" n1:text="@string/setup_select_expansions" n1:layout_alignParentLeft="true" n1:layout_alignParentTop="true" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/baseBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:checked="true" n1:text="@string/setup_base" n1:layout_below="@id/expanHeader" n1:layout_alignParentLeft="true" n1:onClick="populateSpinner" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/forsakenLoreBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:layout_marginTop="5.0dip" n1:checked="false" n1:text="@string/setup_forsaken_lore" n1:layout_below="@id/baseBox" n1:layout_alignParentLeft="true" n1:onClick="populateSpinner" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/mountainsOfMadnessBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:layout_marginTop="5.0dip" n1:checked="false" n1:text="@string/setup_mountains_of_madness" n1:layout_below="@id/forsakenLoreBox" n1:layout_alignParentLeft="true" n1:onClick="toggleAntarctica" />
-+            <CheckBox n1:enabled="false" n1:textSize="20.0dip" n1:id="@id/antarcticaBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:layout_marginLeft="30.0dip" n1:layout_marginTop="5.0dip" n1:text="@string/setup_antarctica" n1:layout_below="@id/mountainsOfMadnessBox" n1:layout_alignParentLeft="true" n1:layout_centerVertical="true" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/strangeRemnantsBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:layout_marginTop="5.0dip" n1:checked="false" n1:text="@string/setup_strange_remnants" n1:layout_below="@id/antarcticaBox" n1:layout_alignParentLeft="true" n1:onClick="toggleCosmicAlignment" />
-+            <CheckBox n1:enabled="false" n1:textSize="20.0dip" n1:gravity="top" n1:id="@id/cosmicAlignmentBox" n1:layout_width="wrap_content" n1:layout_height="wrap_content" n1:layout_marginLeft="30.0dip" n1:layout_marginTop="5.0dip" n1:checked="false" n1:text="@string/setup_cosmic_alignment" n1:layout_alignParentLeft="true" n1:layout_centerVertical="true" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/underThePyramidsBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:checked="false" n1:text="@string/setup_under_the_pyramids" n1:layout_below="@id/strangeRemnantsBox" n1:layout_alignParentLeft="true" n1:onClick="toggleEgyptAndLitany" />
-+            <CheckBox n1:enabled="false" n1:textSize="20.0dip" n1:id="@id/egyptBox" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginLeft="30.0dip" n1:checked="false" n1:text="@string/setup_egypt" n1:layout_alignParentLeft="true" n1:layout_centerVertical="true" />
-+            <CheckBox n1:enabled="false" n1:textSize="20.0dip" n1:gravity="top" n1:id="@id/litanyOfSecretsBox" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginLeft="30.0dip" n1:checked="false" n1:text="@string/setup_litany_of_secrets" n1:layout_alignParentLeft="true" n1:layout_centerVertical="true" n1:onClick="togglePreludeCards" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/signsOfCarcosaBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:layout_marginTop="5.0dip" n1:checked="false" n1:text="@string/setup_signs_of_carcosa" n1:layout_alignParentLeft="true" n1:onClick="populateSpinner" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/theDreamlandsBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:layout_marginTop="5.0dip" n1:checked="false" n1:text="@string/setup_the_dreamlands" n1:layout_alignParentLeft="true" n1:onClick="toggleDreamlandsBoard" />
-+            <CheckBox n1:enabled="false" n1:textSize="20.0dip" n1:id="@id/dreamlandsBoardBox" n1:layout_width="fill_parent" n1:layout_height="fill_parent" n1:layout_marginLeft="30.0dip" n1:checked="false" n1:text="@string/setup_dreamlands_board" n1:layout_weight="0.16" n1:layout_alignParentLeft="true" n1:layout_centerVertical="true" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/citiesInRuinBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:layout_marginTop="5.0dip" n1:checked="false" n1:text="@string/setup_cities_in_ruin" n1:layout_below="@id/dreamlandsBoardBox" n1:layout_alignParentLeft="true" n1:onClick="populateSpinner" />
-+            <CheckBox n1:textSize="20.0dip" n1:id="@id/masksOfNyarlathotepBox" n1:layout_width="fill_parent" n1:layout_height="25.0dip" n1:layout_marginTop="5.0dip" n1:checked="false" n1:text="@string/setup_masks_of_nyarlathotep" n1:layout_below="@id/citiesInRuinBox" n1:layout_alignParentLeft="true" n1:onClick="populateSpinner" />
-+            <TextView n1:textSize="25.0dip" n1:gravity="center" n1:id="@id/ancientHeader" n1:layout_width="fill_parent" n1:layout_height="50.0dip" n1:layout_marginTop="20.0dip" n1:text="@string/setup_select_ancient_one" n1:layout_below="@id/masksOfNyarlathotepBox" n1:layout_alignParentLeft="true" />
-+            <Spinner n1:layout_gravity="center_horizontal" n1:id="@id/spinner" n1:layout_width="350.0dip" n1:layout_height="wrap_content" n1:layout_below="@id/ancientHeader" n1:layout_centerHorizontal="true" n1:spinnerMode="dropdown" />
-+            <Button n1:textSize="25.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/startButton" n1:background="@drawable/round_button" n1:layout_width="145.0dip" n1:layout_height="30.0dip" n1:layout_marginTop="10.0dip" n1:text="@string/setup_start" n1:layout_centerHorizontal="true" n1:onClick="startGame" />
-+            <Button n1:textSize="25.0dip" n1:textColor="#ffffffff" n1:layout_gravity="center_horizontal" n1:id="@id/continueButton" n1:background="@drawable/round_button" n1:layout_width="145.0dip" n1:layout_height="30.0dip" n1:layout_marginTop="5.0dip" n1:text="@string/setup_continue" n1:layout_centerHorizontal="true" n1:onClick="continueGame" />
-+        </LinearLayout>
-+    </ScrollView>
-+    <LinearLayout n1:orientation="horizontal" n1:layout_width="fill_parent" n1:layout_height="50.0dip">
-+        <Button n1:id="@id/zLangEn" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="EN" n1:onClick="setLangEn" />
-+        <Button n1:id="@id/zLangRu" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="RU" n1:onClick="setLangRu" />
-+        <Button n1:id="@id/zLangBg" n1:layout_width="0.0dip" n1:layout_height="fill_parent" n1:layout_weight="1.0" n1:text="BG" n1:onClick="setLangBg" />
-+    </LinearLayout>
-+</LinearLayout>
+diff --git a/work_orig/res/layout-large/spinner_item.xml b/work_orig/res/layout-large/spinner_item.xml
+deleted file mode 100644
+index 89ea160..0000000
+--- a/work_orig/res/layout-large/spinner_item.xml
++++ /dev/null
+@@ -1,3 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<TextView n1:textSize="25.0dip" n1:ellipsize="marquee" n1:id="@android:id/text1" n1:paddingTop="10.0dip" n1:paddingBottom="10.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:singleLine="true" style="?android:spinnerItemStyle"
+-  xmlns:n1="http://schemas.android.com/apk/res/android" />
+\ No newline at end of file
 diff --git a/work_orig/res/values/ids.xml b/work_merged/res/values/ids.xml
 index d2d2699..0266046 100644
 --- a/work_orig/res/values/ids.xml
@@ -1959,6 +1949,24 @@ index 0b06d8d..12ccc24 100644
 +    <string name="toast_discard_empty">Discard Pile is Empty.</string>
 +    <string name="toast_expedition_empty">Expedition Deck is Empty.</string>
 +</resources>
+diff --git a/work_orig/res/values/styles.xml b/work_merged/res/values/styles.xml
+index 5edfaba..de15012 100644
+--- a/work_orig/res/values/styles.xml
++++ b/work_merged/res/values/styles.xml
+@@ -1,4 +1,12 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <style name="AppTheme" parent="@android:style/Theme.Holo.Light" />
++    <style name="AppTheme" parent="@android:style/Theme.Holo">
++        <item name="android:windowBackground">#ff161826</item>
++        <item name="android:colorBackground">#ff161826</item>
++        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
++        <item name="android:statusBarColor">#ff0f1019</item>
++        <item name="android:colorAccent">#ff9184d9</item>
++        <item name="android:textColorPrimary">#ffe9e9ed</item>
++        <item name="android:textColorSecondary">#ffb2b6ca</item>
++    </style>
+ </resources>
 diff --git a/work_merged/res/values-bg/strings.xml b/work_merged/res/values-bg/strings.xml
 new file mode 100644
 index 0000000..5dadcef
@@ -2566,10 +2574,10 @@ index 646831a..143a334 100644
      .locals 1
  
 diff --git a/work_orig/smali/reynier/eldritchcompanion/GUI/DeckGallery.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/DeckGallery.smali
-index 64ffc23..c23cd64 100644
+index 64ffc23..b600ca9 100644
 --- a/work_orig/smali/reynier/eldritchcompanion/GUI/DeckGallery.smali
 +++ b/work_merged/smali/reynier/eldritchcompanion/GUI/DeckGallery.smali
-@@ -210,11 +210,15 @@
+@@ -210,10 +210,15 @@
      .line 29
      invoke-super {p0, p1}, Landroid/support/v4/app/FragmentActivity;->onCreate(Landroid/os/Bundle;)V
  
@@ -2579,13 +2587,13 @@ index 64ffc23..c23cd64 100644
      const v0, 0x7f050002
  
      invoke-super {p0, v0}, Landroid/support/v4/app/FragmentActivity;->setContentView(I)V
- 
-+    invoke-static {p0}, Lreynier/eldritchcompanion/LangHelper;->styleFooter(Landroid/app/Activity;)V
++    invoke-static/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->attach(Landroid/app/Activity;)V
 +
++    invoke-static {p0}, Lreynier/eldritchcompanion/LangHelper;->styleFooter(Landroid/app/Activity;)V
+ 
      .line 31
      invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/DeckGallery;->initialisePaging()V
- 
-@@ -390,3 +394,138 @@
+@@ -390,3 +395,138 @@
      .line 64
      return-void
  .end method
@@ -2725,10 +2733,10 @@ index 64ffc23..c23cd64 100644
 +    return-void
 +.end method
 diff --git a/work_orig/smali/reynier/eldritchcompanion/GUI/EldritchCompanion.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/EldritchCompanion.smali
-index 6b1a4f7..8edb040 100644
+index 6b1a4f7..c931c6b 100644
 --- a/work_orig/smali/reynier/eldritchcompanion/GUI/EldritchCompanion.smali
 +++ b/work_merged/smali/reynier/eldritchcompanion/GUI/EldritchCompanion.smali
-@@ -1,1971 +1,1973 @@
+@@ -1,1971 +1,1976 @@
 -.class public Lreynier/eldritchcompanion/GUI/EldritchCompanion;
 -.super Landroid/app/Activity;
 -.source "EldritchCompanion.java"
@@ -6073,6 +6081,7 @@ index 6b1a4f7..8edb040 100644
 +    const v0, 0x7f050001
 +
 +    invoke-virtual {p0, v0}, Lreynier/eldritchcompanion/GUI/EldritchCompanion;->setContentView(I)V
++    invoke-static/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/MainFx;->attach(Landroid/app/Activity;)V
 +
 +    invoke-static {p0}, Lreynier/eldritchcompanion/LangHelper;->styleFooter(Landroid/app/Activity;)V
 +
@@ -6587,6 +6596,8 @@ index 6b1a4f7..8edb040 100644
 +    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/EldritchCompanion;->saveGame()V
 +
 +    .line 331
++    invoke-static/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/MainFx;->resume(Landroid/app/Activity;)V
++
 +    return-void
 +.end method
 +
@@ -6674,7 +6685,7 @@ index 6b1a4f7..8edb040 100644
 +    return-void
 +.end method
 diff --git a/work_orig/smali/reynier/eldritchcompanion/GUI/RemoveExpedition.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/RemoveExpedition.smali
-index 2769aa1..2bd9b13 100644
+index 2769aa1..f754bbd 100644
 --- a/work_orig/smali/reynier/eldritchcompanion/GUI/RemoveExpedition.smali
 +++ b/work_merged/smali/reynier/eldritchcompanion/GUI/RemoveExpedition.smali
 @@ -67,6 +67,14 @@
@@ -6702,16 +6713,17 @@ index 2769aa1..2bd9b13 100644
      .line 29
      const v20, 0x7f050003
  
-@@ -89,6 +100,8 @@
+@@ -88,6 +99,9 @@
+     move/from16 v1, v20
  
      invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->setContentView(I)V
- 
-+    invoke-static {v0}, Lreynier/eldritchcompanion/LangHelper;->styleFooter(Landroid/app/Activity;)V
++    invoke-static/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->attach(Landroid/app/Activity;)V
 +
++    invoke-static {v0}, Lreynier/eldritchcompanion/LangHelper;->styleFooter(Landroid/app/Activity;)V
+ 
      .line 31
      new-instance v4, Landroid/util/DisplayMetrics;
- 
-@@ -374,3 +387,101 @@
+@@ -374,3 +388,101 @@
      .line 78
      return-void
  .end method
@@ -6814,10 +6826,10 @@ index 2769aa1..2bd9b13 100644
 +    return-void
 +.end method
 diff --git a/work_orig/smali/reynier/eldritchcompanion/GUI/Setup.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/Setup.smali
-index 30621da..d74a284 100644
+index 30621da..231ba7e 100644
 --- a/work_orig/smali/reynier/eldritchcompanion/GUI/Setup.smali
 +++ b/work_merged/smali/reynier/eldritchcompanion/GUI/Setup.smali
-@@ -1,2230 +1,2323 @@
+@@ -1,2230 +1,2324 @@
 -.class public Lreynier/eldritchcompanion/GUI/Setup;
 -.super Landroid/app/Activity;
 -.source "Setup.java"
@@ -10315,6 +10327,7 @@ index 30621da..d74a284 100644
 +    const v4, 0x7f050004
 +
 +    invoke-virtual {p0, v4}, Lreynier/eldritchcompanion/GUI/Setup;->setContentView(I)V
++    invoke-static/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->attach(Landroid/app/Activity;)V
 +
 +    invoke-static {p0}, Lreynier/eldritchcompanion/LangHelper;->styleFooter(Landroid/app/Activity;)V
 +
@@ -11370,6 +11383,209 @@ index 30621da..d74a284 100644
 +        0x7f040012 -> :sswitch_0
 +        0x7f040026 -> :sswitch_1
 +    .end sparse-switch
++.end method
+diff --git a/work_merged/smali/reynier/eldritchcompanion/GUI/fx/CardFx.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/CardFx.smali
+new file mode 100644
+index 0000000..d77c40c
+--- /dev/null
++++ b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/CardFx.smali
+@@ -0,0 +1,53 @@
++.class public final Lreynier/eldritchcompanion/GUI/fx/CardFx;
++.super Ljava/lang/Object;
++.source "CardFx.java"
++
++
++# direct methods
++.method private constructor <init>()V
++    .registers 1
++
++    .line 9
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 10
++    return-void
++.end method
++
++.method public static attach(Landroid/app/Activity;)V
++    .registers 3
++
++    .line 13
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "CardFx.attach "
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    const-string v0, "eldritch.fx"
++
++    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 14
++    return-void
++.end method
+diff --git a/work_merged/smali/reynier/eldritchcompanion/GUI/fx/ExpeditionFx.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/ExpeditionFx.smali
+new file mode 100644
+index 0000000..a986ded
+--- /dev/null
++++ b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/ExpeditionFx.smali
+@@ -0,0 +1,29 @@
++.class public final Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
++.super Ljava/lang/Object;
++.source "ExpeditionFx.java"
++
++
++# direct methods
++.method private constructor <init>()V
++    .registers 1
++
++    .line 9
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 10
++    return-void
++.end method
++
++.method public static attach(Landroid/app/Activity;)V
++    .registers 2
++
++    .line 13
++    const-string p0, "eldritch.fx"
++
++    const-string v0, "ExpeditionFx.attach"
++
++    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 14
++    return-void
++.end method
+diff --git a/work_merged/smali/reynier/eldritchcompanion/GUI/fx/Fx.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/Fx.smali
+new file mode 100644
+index 0000000..8c12ffb
+--- /dev/null
++++ b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/Fx.smali
+@@ -0,0 +1,19 @@
++.class public final Lreynier/eldritchcompanion/GUI/fx/Fx;
++.super Ljava/lang/Object;
++.source "Fx.java"
++
++
++# static fields
++.field public static final TAG:Ljava/lang/String; = "eldritch.fx"
++
++
++# direct methods
++.method private constructor <init>()V
++    .registers 1
++
++    .line 8
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 9
++    return-void
++.end method
+diff --git a/work_merged/smali/reynier/eldritchcompanion/GUI/fx/MainFx.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/MainFx.smali
+new file mode 100644
+index 0000000..007d1a3
+--- /dev/null
++++ b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/MainFx.smali
+@@ -0,0 +1,43 @@
++.class public final Lreynier/eldritchcompanion/GUI/fx/MainFx;
++.super Ljava/lang/Object;
++.source "MainFx.java"
++
++
++# direct methods
++.method private constructor <init>()V
++    .registers 1
++
++    .line 9
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 10
++    return-void
++.end method
++
++.method public static attach(Landroid/app/Activity;)V
++    .registers 2
++
++    .line 13
++    const-string p0, "eldritch.fx"
++
++    const-string v0, "MainFx.attach"
++
++    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 14
++    return-void
++.end method
++
++.method public static resume(Landroid/app/Activity;)V
++    .registers 2
++
++    .line 18
++    const-string p0, "eldritch.fx"
++
++    const-string v0, "MainFx.resume"
++
++    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 19
++    return-void
++.end method
+diff --git a/work_merged/smali/reynier/eldritchcompanion/GUI/fx/SetupFx.smali b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/SetupFx.smali
+new file mode 100644
+index 0000000..631986b
+--- /dev/null
++++ b/work_merged/smali/reynier/eldritchcompanion/GUI/fx/SetupFx.smali
+@@ -0,0 +1,29 @@
++.class public final Lreynier/eldritchcompanion/GUI/fx/SetupFx;
++.super Ljava/lang/Object;
++.source "SetupFx.java"
++
++
++# direct methods
++.method private constructor <init>()V
++    .registers 1
++
++    .line 9
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    .line 10
++    return-void
++.end method
++
++.method public static attach(Landroid/app/Activity;)V
++    .registers 2
++
++    .line 13
++    const-string p0, "eldritch.fx"
++
++    const-string v0, "SetupFx.attach"
++
++    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 14
++    return-void
 +.end method
 diff --git a/work_merged/smali/reynier/eldritchcompanion/LangHelper.smali b/work_merged/smali/reynier/eldritchcompanion/LangHelper.smali
 new file mode 100644

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Holo">
+        <item name="android:windowBackground">#ff161826</item>
+        <item name="android:colorBackground">#ff161826</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">#ff0f1019</item>
+        <item name="android:colorAccent">#ff9184d9</item>
+        <item name="android:textColorPrimary">#ffe9e9ed</item>
+        <item name="android:textColorSecondary">#ffb2b6ca</item>
+    </style>
+</resources>

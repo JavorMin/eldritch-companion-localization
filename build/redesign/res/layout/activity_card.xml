@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout n1:background="#ffefe6d3" n1:paddingLeft="@dimen/activity_horizontal_margin" n1:paddingTop="@dimen/activity_vertical_margin" n1:paddingRight="@dimen/activity_horizontal_margin" n1:paddingBottom="@dimen/activity_vertical_margin" n1:layout_width="fill_parent" n1:layout_height="fill_parent"
+  xmlns:n1="http://schemas.android.com/apk/res/android">
+    <ScrollView n1:id="@id/cardScroll" n1:scrollbars="none" n1:layout_width="wrap_content" n1:layout_height="700.0dip" n1:layout_above="@id/idBox" n1:layout_alignParentLeft="true" n1:layout_alignParentTop="true" n1:layout_alignParentRight="true">
+        <LinearLayout n1:orientation="vertical" n1:layout_width="fill_parent" n1:layout_height="wrap_content">
+            <TextView n1:textSize="20.0dip" n1:textColor="#ff2a2420" n1:gravity="bottom|center" n1:id="@id/topName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:text="TOP NAME" />
+            <TextView n1:textColor="#ff2a2420" n1:textSize="12.0dip" n1:id="@id/topEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="This is where the top encounter goes" />
+            <TextView n1:textSize="20.0dip" n1:textColor="#ff2a2420" n1:gravity="bottom|center" n1:layout_gravity="center" n1:id="@id/middleName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="15.0dip" n1:text="MIDDLE NAME" />
+            <TextView n1:textColor="#ff2a2420" n1:textSize="12.0dip" n1:layout_gravity="center_horizontal" n1:id="@id/middleEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="MIDDLE ENCOUNTER" />
+            <TextView n1:textSize="20.0dip" n1:textColor="#ff2a2420" n1:gravity="bottom|center" n1:id="@id/bottomName" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="15.0dip" n1:text="BOTTOM NAME" />
+            <TextView n1:textColor="#ff2a2420" n1:textSize="12.0dip" n1:id="@id/bottomEncounter" n1:paddingLeft="20.0dip" n1:paddingRight="20.0dip" n1:layout_width="fill_parent" n1:layout_height="wrap_content" n1:layout_marginTop="5.0dip" n1:text="BOTTOM ENCOUNTER" />
+        </LinearLayout>
+    </ScrollView>
+    <TextView n1:textColor="#ff6b5f48" n1:textSize="10.0dip" n1:gravity="center|right" n1:layout_gravity="right" n1:id="@id/idBox" n1:layout_width="180.0dip" n1:layout_height="20.0dip" n1:text="ID" n1:layout_alignRight="@id/cardScroll" n1:layout_alignParentBottom="true" />
+</RelativeLayout>

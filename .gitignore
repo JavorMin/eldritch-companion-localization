@@ -14,6 +14,7 @@ build/eldritch_bg.keystore
 build/eldritch_merged.keystore
 
 # Intermediate build outputs
+build/fx/out/
 build/*.unsigned.apk
 build/*.aligned.apk
 
@@ -23,6 +24,7 @@ build/*.aligned.apk
 # Local backup archives (contents are already tracked as individual files)
 RUS ELDRITCH.rar
 My_ELDRITCH.rar
+Eldritch Companion app design.zip
 
 # Python cache
 **/__pycache__/
