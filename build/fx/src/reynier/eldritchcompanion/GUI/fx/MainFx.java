@@ -528,10 +528,21 @@ public final class MainFx {
         setText(tile, "title", label(t.title, b));
         setText(tile, "sub", label(t.sub, b));
 
-        boolean empty = EXPEDITION.equals(t.title)
-                && Decks.CARDS.getExpeditionLocation().equals(Config.EMPTY_LABEL);
+        boolean empty = EXPEDITION.equals(t.title) && expeditionEmpty();
         tile.setAlpha(empty ? 0.45f : 1f);
         tile.findViewWithTag("tag").setVisibility(empty ? View.VISIBLE : View.GONE);
+    }
+
+    /**
+     * Whether the Expedition deck has run out, by the marker its location getter returns: the
+     * label_empty string in the merged app, which localizes it, and the literal "EMPTY" the
+     * single-language apps still hardcode - reading Config.EMPTY_LABEL would be a
+     * NoSuchFieldError there, since that field is one of the merged app's own additions.
+     */
+    private boolean expeditionEmpty() {
+        String at = Decks.CARDS.getExpeditionLocation();
+        int id = Ui.resId(a, "string", "label_empty");
+        return "EMPTY".equals(at) || (id != 0 && at.equals(a.getString(id)));
     }
 
     private void setText(View tile, String tag, CharSequence value) {

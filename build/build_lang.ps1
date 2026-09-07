@@ -2,9 +2,10 @@
 # Run from repo root:  .\build\build_lang.ps1 ru      ->  eldritchCompanion.ru.apk
 #                      .\build\build_lang.ps1 bg      ->  eldritchCompanion.bg.apk
 #
-# Unlike the merged app there is no patch: the shipped APK is the source, and
-# build/redesign_apply.py is idempotent, so decompile -> apply -> build round-trips.
-# work/ and work_bg/ are disposable output.
+# Unlike the merged app there is no patch: the shipped APK is the source of everything but the
+# card text, and build/redesign_apply.py is idempotent, so decompile -> apply -> build
+# round-trips. Card text comes from build/cards/ instead, as it does for the merged app, so a
+# correction to a translation reaches all three apps. work/ and work_bg/ are disposable output.
 
 param(
     [Parameter(Mandatory = $true)][ValidateSet("ru", "bg")][string]$Lang,
@@ -35,6 +36,10 @@ if ($LASTEXITCODE -ne 0) { throw "customize_expedition failed" }
 # 3. Redesign shell (fx smali, resources, hooks, minSdk 21, version 9.0; no language footer)
 python build\redesign_apply.py $tree
 if ($LASTEXITCODE -ne 0) { throw "redesign_apply failed" }
+
+# 3b. Validated card text (build/validate_variants.py). The single-language apps have no terms
+#     toggle, so they ship the localized-terms variant.
+Copy-Item "build\cards\cards.$Lang.on.xml" "$tree\assets\cards.xml" -Force
 
 # 4. Build, align, sign in place over the shipped APK (same key = installs as an upgrade)
 java -jar apktool.jar b "$tree/" -o "build\$Lang.unsigned.apk"
