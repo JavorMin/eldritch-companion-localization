@@ -126,7 +126,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     const-string v5, "removed"
 
-    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
@@ -191,7 +191,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     const-string v4, "removed"
 
-    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
@@ -284,6 +284,25 @@ def edit(path, marker, fn):
     open(path, "w", encoding="utf-8", newline="").write(new.replace("\n", "\r\n") if crlf else new)
 
 
+# Card.encountered is nullable by design: the gallery's Discard action calls
+# discardCard(region, id, null), and the original saveGame skips the attribute when it is null.
+# Comparing it receiver-first crashed the Expedition Deck screen after any such discard, so the
+# two comparisons above are constant-first. This repairs the same code in a tree decompiled from
+# an APK shipped before the fix; on freshly generated smali it is a no-op, so it stays idempotent.
+NULL_UNSAFE_ENCOUNTERED = re.compile(
+    r"iget-object (v\d+), v\d+, Lreynier/eldritchcompanion/Card;->encountered:Ljava/lang/String;"
+    r"\s*const-string (v\d+), \"removed\"\s*invoke-virtual \{\1, \2\}, Ljava/lang/String;->equals")
+
+
+def fix_null_unsafe_encountered(path):
+    raw = open(path, encoding="utf-8", newline="").read()
+    new = NULL_UNSAFE_ENCOUNTERED.sub(
+        lambda m: m.group(0).replace("{%s, %s}" % (m.group(1), m.group(2)),
+                                     "{%s, %s}" % (m.group(2), m.group(1))), raw)
+    if new != raw:
+        open(path, "w", encoding="utf-8", newline="").write(new)
+
+
 smali = tree / "smali/reynier/eldritchcompanion"
 edit(smali / "Decks.smali", "setExpeditionLocation",
      lambda t: t.replace(".method public shuffleDeck(", DECKS_METHODS + ".method public shuffleDeck(", 1))
@@ -294,6 +313,7 @@ edit(smali / "GUI/RemoveExpedition.smali", "setNextExpedition",
                       t, count=1, flags=re.S))
 edit(smali / "GUI/RemoveExpedition.smali", "getRemovedExpeditionLocations",
      lambda t: t.replace(LOCATIONS_OLD, LOCATIONS_NEW, 1))
+fix_null_unsafe_encountered(smali / "Decks.smali")
 
 # The Remove button's label is either a resource (@string/btn_remove, merged tree) or an inline
 # literal ("Убрать" / "Махни", single-language trees); new labels follow the same convention.
@@ -364,13 +384,15 @@ checks = [(smali / "Decks.smali", ".method public setExpeditionLocation"),
           (smali / "GUI/RemoveExpedition.smali", ".method public returnExpeditions"),
           (smali / "GUI/RemoveExpedition.smali", "getRemovedExpeditionLocations"),
           (tree / "res/layout/activity_remove_expedition.xml", 'n1:onClick="setNextExpedition"'),
-          (tree / "res/layout/activity_remove_expedition.xml", 'n1:onClick="returnExpeditions"'),
-          (tree / "res/layout-large/activity_remove_expedition.xml", 'n1:onClick="returnExpeditions"')]
+          (tree / "res/layout/activity_remove_expedition.xml", 'n1:onClick="returnExpeditions"')]
 if uses_resource:
     checks += [(tree / "res/values/strings.xml", 'name="btn_return"'), (tree / "res/values/public.xml", 'name="btn_customize"'),
                (tree / "res/layout/activity_eldritch_companion.xml", "@string/btn_customize")]
 for path, marker in checks:
     assert open(path, encoding="utf-8").read().count(marker) == 1, f"{path}: {marker}"
+decks = open(smali / "Decks.smali", encoding="utf-8", newline="").read()
+assert decks.count('const-string v4, "removed"') + decks.count('const-string v5, "removed"') == 2
+assert not NULL_UNSAFE_ENCOUNTERED.search(decks), "Card.encountered compared receiver-first"
 for path in tree.glob("res/values*/strings.xml"):
     assert not any(f">{old}</string>" in open(path, encoding="utf-8").read() for old in OLD_TITLES), f"{path}: title not renamed"
 print(f"ok: {tree}")

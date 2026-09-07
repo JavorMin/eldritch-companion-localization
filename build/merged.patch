@@ -2162,7 +2162,7 @@ index ee7ec40..7fa67ef 100644
  
  .field public static BASE:Z
 diff --git a/work_orig/smali/reynier/eldritchcompanion/Decks.smali b/work_merged/smali/reynier/eldritchcompanion/Decks.smali
-index ee5ea95..c3e7b1d 100644
+index ee5ea95..826c9d2 100644
 --- a/work_orig/smali/reynier/eldritchcompanion/Decks.smali
 +++ b/work_merged/smali/reynier/eldritchcompanion/Decks.smali
 @@ -373,7 +373,7 @@
@@ -2310,7 +2310,7 @@ index ee5ea95..c3e7b1d 100644
 +
 +    const-string v5, "removed"
 +
-+    invoke-virtual {v3, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result v3
 +
@@ -2375,7 +2375,7 @@ index ee5ea95..c3e7b1d 100644
 +
 +    const-string v4, "removed"
 +
-+    invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result v3
 +

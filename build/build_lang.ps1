@@ -27,11 +27,16 @@ if (-not (Test-Path $cfg.keystore)) { throw "missing $($cfg.keystore) - the sign
 # 1. Fresh decompile of the shipped app
 java -jar apktool.jar d $apk -o "$tree/" --force
 
-# 2. Redesign shell (fx smali, resources, hooks, minSdk 21, version 9.0; no language footer)
+# 2. Expedition Deck screen. Already present in the shipped APK, so this is a no-op apart from
+#    its repair pass for the null-unsafe Card.encountered comparison shipped in 8.0.
+python build\customize_expedition.py $tree
+if ($LASTEXITCODE -ne 0) { throw "customize_expedition failed" }
+
+# 3. Redesign shell (fx smali, resources, hooks, minSdk 21, version 9.0; no language footer)
 python build\redesign_apply.py $tree
 if ($LASTEXITCODE -ne 0) { throw "redesign_apply failed" }
 
-# 3. Build, align, sign in place over the shipped APK (same key = installs as an upgrade)
+# 4. Build, align, sign in place over the shipped APK (same key = installs as an upgrade)
 java -jar apktool.jar b "$tree/" -o "build\$Lang.unsigned.apk"
 & "$BTools\zipalign.exe" -f 4 "build\$Lang.unsigned.apk" "build\$Lang.aligned.apk"
 & "$BTools\apksigner.bat" sign `
