@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 236
+    .line 248
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$fStart:Landroid/widget/Button;
@@ -59,41 +59,41 @@
 .method public run()V
     .registers 3
 
-    .line 239
+    .line 251
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$fStart:Landroid/widget/Button;
 
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 240
+    .line 252
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$fCont:Landroid/widget/Button;
 
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 241
+    .line 253
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$footer:Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_1c
 
-    .line 242
+    .line 254
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->segmented(Landroid/view/ViewGroup;)V
 
-    .line 243
+    .line 255
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$footer:Landroid/view/ViewGroup;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$content:Landroid/view/ViewGroup;
 
     invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->arm(Landroid/view/ViewGroup;Landroid/view/View;)V
 
-    .line 245
+    .line 257
     :cond_1c
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$2;->val$content:Landroid/view/ViewGroup;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->replay(Landroid/view/View;)V
 
-    .line 246
+    .line 258
     return-void
 .end method

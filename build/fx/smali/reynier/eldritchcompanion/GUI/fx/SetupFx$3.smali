@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 442
+    .line 454
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     iput p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$3;->val$index:I
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 445
+    .line 457
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$100(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/widget/Spinner;
@@ -58,6 +58,6 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/Spinner;->setSelection(I)V
 
-    .line 446
+    .line 458
     return-void
 .end method

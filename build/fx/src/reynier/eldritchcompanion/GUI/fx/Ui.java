@@ -251,6 +251,9 @@ public final class Ui {
                 return false;               // the click listener below still fires
             }
         });
+        // The action is delayed, so without this a double tap runs it twice - two card screens,
+        // two End game overlays stacked on the deck table.
+        final boolean[] pending = new boolean[1];
         v.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -258,8 +261,18 @@ public final class Ui {
                     action.run();
                     return;
                 }
+                if (pending[0]) {
+                    return;
+                }
+                pending[0] = true;
                 ring(v, radiusPx);
-                v.postDelayed(action, delayMs);
+                v.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        pending[0] = false;
+                        action.run();
+                    }
+                }, delayMs);
             }
         });
     }

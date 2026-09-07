@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
     .registers 2
 
-    .line 280
+    .line 295
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,12 +38,12 @@
 .method public run()V
     .registers 3
 
-    .line 283
+    .line 298
     const/4 v0, 0x1
 
     sput-boolean v0, Lreynier/eldritchcompanion/GUI/fx/Ui;->endPending:Z
 
-    .line 284
+    .line 299
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->access$200(Lreynier/eldritchcompanion/GUI/fx/EndView;)Ljava/lang/Runnable;
@@ -52,7 +52,7 @@
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    .line 285
+    .line 300
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->access$300(Lreynier/eldritchcompanion/GUI/fx/EndView;)Landroid/app/Activity;
@@ -63,6 +63,6 @@
 
     invoke-virtual {v0, v1, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
 
-    .line 286
+    .line 301
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
     .registers 2
 
-    .line 196
+    .line 203
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .registers 2
 
-    .line 199
+    .line 206
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->access$000(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
 
-    .line 200
+    .line 207
     return-void
 .end method

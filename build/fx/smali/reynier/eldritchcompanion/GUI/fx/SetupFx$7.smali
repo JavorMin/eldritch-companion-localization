@@ -32,7 +32,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;[ZZLandroid/view/View;Landroid/view/ViewGroup$LayoutParams;I)V
     .registers 7
 
-    .line 579
+    .line 591
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$7;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$7;->val$cancelled:[Z
@@ -55,7 +55,7 @@
 .method public onAnimationCancel(Landroid/animation/Animator;)V
     .registers 4
 
-    .line 582
+    .line 594
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$7;->val$cancelled:[Z
 
     const/4 v0, 0x0
@@ -64,14 +64,14 @@
 
     aput-boolean v1, p1, v0
 
-    .line 583
+    .line 595
     return-void
 .end method
 
 .method public onAnimationEnd(Landroid/animation/Animator;)V
     .registers 3
 
-    .line 587
+    .line 599
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$7;->val$cancelled:[Z
 
     const/4 v0, 0x0
@@ -86,7 +86,7 @@
 
     goto :goto_21
 
-    .line 590
+    .line 602
     :cond_c
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$7;->val$row:Landroid/view/View;
 
@@ -94,24 +94,24 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 591
+    .line 603
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$7;->val$lp:Landroid/view/ViewGroup$LayoutParams;
 
     iget v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$7;->val$full:I
 
     iput v0, p1, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 592
+    .line 604
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$7;->val$row:Landroid/view/View;
 
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 593
+    .line 605
     return-void
 
-    .line 588
+    .line 600
     :cond_21
     :goto_21
     return-void

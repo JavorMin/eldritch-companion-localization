@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)V
     .registers 2
 
-    .line 226
+    .line 238
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onPreDraw()Z
     .registers 2
 
-    .line 230
+    .line 242
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$000(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Z

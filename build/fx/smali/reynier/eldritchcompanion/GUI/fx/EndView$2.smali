@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
     .registers 2
 
-    .line 121
+    .line 128
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 124
+    .line 131
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->access$000(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
 
-    .line 125
+    .line 132
     return-void
 .end method

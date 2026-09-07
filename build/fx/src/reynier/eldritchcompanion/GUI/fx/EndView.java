@@ -47,6 +47,13 @@ public final class EndView extends FrameLayout {
     private final boolean reduced;
     private final Runnable onConfirm;
 
+    /**
+     * The overlay answers once. Ui.tap runs the confirm 170 ms after the click so the pulse ring
+     * is seen, and Back, the X and a tap on the hero band all dismiss inside that window: without
+     * this the game would be deleted after the user had already cancelled.
+     */
+    private boolean settled;
+
     /** Adds the overlay to the window's content view. */
     public static void show(Activity a, Runnable onConfirm) {
         ViewGroup content = (ViewGroup) a.findViewById(android.R.id.content);
@@ -261,6 +268,10 @@ public final class EndView extends FrameLayout {
     }
 
     private void close() {
+        if (settled) {
+            return;
+        }
+        settled = true;
         animate().alpha(0f).setDuration(reduced ? 150 : 180)
                 .withEndAction(new Runnable() {
                     @Override
@@ -276,6 +287,10 @@ public final class EndView extends FrameLayout {
      * its own and fade its stars in.
      */
     private void confirm() {
+        if (settled) {
+            return;
+        }
+        settled = true;
         setOnKeyListener(null);         // no second thought once the iris is closing
         IrisView.close((ViewGroup) a.findViewById(android.R.id.content), new Runnable() {
             @Override

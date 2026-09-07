@@ -113,7 +113,7 @@ public final class SetupFx {
      * along - so the scene change the design asks for is staged here, on the way back up.
      */
     public static void resume(Activity a) {
-        if (!Ui.endPending) {
+        if (!Ui.endPending || recreatePending(a)) {
             return;
         }
         Ui.endPending = false;
@@ -123,6 +123,18 @@ public final class SetupFx {
         }
         IrisView.open((ViewGroup) a.findViewById(android.R.id.content));
         fx.sky.fadeIn();
+    }
+
+    /**
+     * LangHelper.syncLocale runs at the top of Setup.onResume and recreates the activity when the
+     * window was styled in another language - after a switch on Main, that is this instance. The
+     * same test here leaves the flag set for the instance that replaces it, which would otherwise
+     * come up with no iris and no star fade.
+     */
+    private static boolean recreatePending(Activity a) {
+        Object tag = a.getWindow().getDecorView().getTag();     // styleFooter stamps the language
+        return tag != null
+                && !tag.equals(a.getSharedPreferences("app", 0).getString("lang", "en"));
     }
 
     private SetupFx(Activity a) {

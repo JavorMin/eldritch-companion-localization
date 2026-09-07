@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 502
+    .line 514
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->val$cb:Landroid/widget/CheckBox;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 506
+    .line 518
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->val$cb:Landroid/widget/CheckBox;
 
     invoke-virtual {p1}, Landroid/widget/CheckBox;->isEnabled()Z
@@ -56,12 +56,12 @@
 
     if-eqz p1, :cond_d
 
-    .line 507
+    .line 519
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->val$cb:Landroid/widget/CheckBox;
 
     invoke-virtual {p1}, Landroid/widget/CheckBox;->performClick()Z
 
-    .line 509
+    .line 521
     :cond_d
     return-void
 .end method
