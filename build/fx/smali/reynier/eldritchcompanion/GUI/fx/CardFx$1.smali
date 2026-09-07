@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 2
 
-    .line 221
+    .line 223
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,18 +38,18 @@
 .method public onChildViewAdded(Landroid/view/View;Landroid/view/View;)V
     .registers 3
 
-    .line 224
+    .line 226
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-static {p1, p2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$000(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/view/View;)V
 
-    .line 225
+    .line 227
     return-void
 .end method
 
 .method public onChildViewRemoved(Landroid/view/View;Landroid/view/View;)V
     .registers 3
 
-    .line 229
+    .line 231
     return-void
 .end method

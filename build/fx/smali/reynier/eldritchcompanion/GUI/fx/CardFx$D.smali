@@ -36,33 +36,33 @@
 .method constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
     .registers 9
 
-    .line 82
+    .line 83
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 83
+    .line 84
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->key:Ljava/lang/String;
 
-    .line 84
+    .line 85
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->title:Ljava/lang/String;
 
-    .line 85
+    .line 86
     iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->art:Ljava/lang/String;
 
-    .line 86
+    .line 87
     iput p4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->hue:I
 
-    .line 87
+    .line 88
     iput p5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footHeight:I
 
-    .line 88
+    .line 89
     iput p6, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footAlpha:F
 
-    .line 89
+    .line 90
     iput p7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footFocus:F
 
-    .line 90
+    .line 91
     iput-boolean p8, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footContain:Z
 
-    .line 91
+    .line 92
     return-void
 .end method

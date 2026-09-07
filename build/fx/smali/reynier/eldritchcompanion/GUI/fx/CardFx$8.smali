@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 2
 
-    .line 339
+    .line 344
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .registers 2
 
-    .line 342
+    .line 347
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$700(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
-    .line 343
+    .line 348
     return-void
 .end method

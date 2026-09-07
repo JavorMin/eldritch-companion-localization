@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 246
+    .line 248
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
@@ -47,40 +47,40 @@
 .method public onPageScrollStateChanged(I)V
     .registers 3
 
-    .line 260
+    .line 262
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
 
     invoke-interface {v0, p1}, Landroid/support/v4/view/ViewPager$OnPageChangeListener;->onPageScrollStateChanged(I)V
 
-    .line 261
+    .line 263
     return-void
 .end method
 
 .method public onPageScrolled(IFI)V
     .registers 5
 
-    .line 249
+    .line 251
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
 
     invoke-interface {v0, p1, p2, p3}, Landroid/support/v4/view/ViewPager$OnPageChangeListener;->onPageScrolled(IFI)V
 
-    .line 250
+    .line 252
     return-void
 .end method
 
 .method public onPageSelected(I)V
     .registers 3
 
-    .line 254
+    .line 256
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->val$inner:Landroid/support/v4/view/ViewPager$OnPageChangeListener;
 
     invoke-interface {v0, p1}, Landroid/support/v4/view/ViewPager$OnPageChangeListener;->onPageSelected(I)V
 
-    .line 255
+    .line 257
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-static {v0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$200(Lreynier/eldritchcompanion/GUI/fx/CardFx;I)V
 
-    .line 256
+    .line 258
     return-void
 .end method

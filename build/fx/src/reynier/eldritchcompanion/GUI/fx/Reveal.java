@@ -27,7 +27,9 @@ public final class Reveal {
 
     private final List<TextView> views = new ArrayList<TextView>();
     private final List<CharSequence> before = new ArrayList<CharSequence>();
+    private final List<CharSequence> after = new ArrayList<CharSequence>();
     private final Random rnd = new Random();
+    private boolean stopped;
 
     /** Record every visible, non-empty text view under {@code root}. */
     public void snap(View root) {
@@ -58,7 +60,6 @@ public final class Reveal {
         if (views.isEmpty()) {
             return;
         }
-        final List<CharSequence> after = new ArrayList<CharSequence>();
         for (TextView v : views) {
             after.add(v.getText());
         }
@@ -75,23 +76,43 @@ public final class Reveal {
 
             @Override
             public void run() {
-                boolean last = frame >= total;
+                if (stopped) {
+                    return;
+                }
+                if (frame >= total) {
+                    settle();
+                    return;
+                }
                 for (int i = 0; i < views.size(); i++) {
-                    TextView v = views.get(i);
-                    if (last) {
-                        v.setText(after.get(i));
-                        v.setShadowLayer(0, 0, 0, 0);
-                    } else {
-                        v.setText(frame(before.get(i), after.get(i), frame / (float) total,
-                                keepSame));
-                    }
+                    views.get(i).setText(frame(before.get(i), after.get(i),
+                            frame / (float) total, keepSame));
                 }
-                if (!last) {
-                    frame++;
-                    handler.postDelayed(this, FRAME_MS);
-                }
+                frame++;
+                handler.postDelayed(this, FRAME_MS);
             }
         });
+    }
+
+    /**
+     * End the reveal now, on the strings it was resolving towards.
+     *
+     * <p>Two reveals over the same views race - the terms toggle is 12 frames where a language
+     * switch is 19, so one started later can finish first and then be overwritten by the older
+     * one's stale target. A new switch stops the one in flight before it snapshots.
+     */
+    public void stop() {
+        if (!stopped && !after.isEmpty()) {
+            settle();
+        }
+        stopped = true;
+    }
+
+    private void settle() {
+        stopped = true;
+        for (int i = 0; i < views.size(); i++) {
+            views.get(i).setText(after.get(i));
+            views.get(i).setShadowLayer(0, 0, 0, 0);
+        }
     }
 
     private CharSequence frame(CharSequence from, CharSequence to, float p, boolean keepSame) {

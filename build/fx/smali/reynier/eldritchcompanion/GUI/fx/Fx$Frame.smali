@@ -24,15 +24,15 @@
 .method constructor <init>(Ljava/lang/String;[I)V
     .registers 3
 
-    .line 158
+    .line 154
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 159
+    .line 155
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;->text:Ljava/lang/String;
 
-    .line 160
+    .line 156
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;->bands:[I
 
-    .line 161
+    .line 157
     return-void
 .end method

@@ -64,6 +64,7 @@ public final class CardFx {
 
     private static final String GLOSS_TAG = "rd_gloss";
     private static final String GLOSS_LABEL_TAG = "rd_gloss_label";
+    private static final String KICKER_TAG = "rd_kicker";
 
     /** Marks the section a single-card deck prints instead of a station name. */
     private static final String PASS = "PASS";
@@ -150,6 +151,7 @@ public final class CardFx {
     private ImageView bookIcon;
     private boolean glossOpen;
     private String termsMap;
+    private Reveal running;
 
     public static void attach(Activity a) {
         Log.i(Fx.TAG, "CardFx.attach " + a.getClass().getSimpleName());
@@ -280,12 +282,15 @@ public final class CardFx {
         bar.setBackgroundColor(Ui.BG);
         bar.setPadding(dp(8), dp(14), dp(12), dp(8));
 
-        bar.addView(iconButton("rd_ic_arrow_left", 24, dp(36), new Runnable() {
+        View backBtn = iconButton("rd_ic_arrow_left", 24, dp(36), new Runnable() {
             @Override
             public void run() {
                 back();
             }
-        }), Ui.lp(dp(36), dp(36)));
+        });
+        // The header replaces the ActionBar's Up button, which came with its own description.
+        backBtn.setContentDescription(Ui.str(a, "rd_back"));
+        bar.addView(backBtn, Ui.lp(dp(36), dp(36)));
 
         thumb = new Ui.CoverImageView(a, 0f);
         thumb.setImageDrawable(art(d.art));
@@ -344,14 +349,17 @@ public final class CardFx {
         });
         bookIcon = (ImageView) ((ViewGroup) bookBtn).getChildAt(0);
         bookBtn.setContentDescription(Ui.str(a, "rd_glossary"));
-        showBook();
+        showBook(true);                      // corrected by the first page()
         bar.addView(bookBtn, Ui.lp(dp(36), dp(32)));
         return bar;
     }
 
-    /** The Book button only has something to say where the card carries translatable terms. */
-    private void showBook() {
-        bookBtn.setVisibility(termsMap.isEmpty() ? View.GONE : View.VISIBLE);
+    /**
+     * The Book button only appears where it has something to open: a language with skill terms of
+     * its own, and a card that actually prints one.
+     */
+    private void showBook(boolean hasEntries) {
+        bookBtn.setVisibility(!termsMap.isEmpty() && hasEntries ? View.VISIBLE : View.GONE);
     }
 
     private View iconButton(String drawable, int sizeDp, int height, Runnable action) {
@@ -398,6 +406,20 @@ public final class CardFx {
         if (discardPile) {
             thumb.setImageDrawable(art(deck(card.region).art));
         }
+        View page = pageOf(card.ID);
+        showBook(page != null && fill(page) > 0);
+    }
+
+    /** The live page showing a card, found by the id it prints. */
+    private View pageOf(String id) {
+        for (int i = 0; i < pager.getChildCount(); i++) {
+            View page = pager.getChildAt(i);
+            TextView idBox = (TextView) page.findViewById(Ui.resId(a, "id", "idBox"));
+            if (idBox != null && id.contentEquals(idBox.getText())) {
+                return page;
+            }
+        }
+        return null;
     }
 
     // ---- footer -------------------------------------------------------------------------------
@@ -442,8 +464,7 @@ public final class CardFx {
     }
 
     private void switchLang(String code) {
-        Reveal reveal = new Reveal();
-        reveal.snap(content);
+        Reveal reveal = start();
         // A switch into a localized language is a fresh start: native terms, as the design has it.
         a.getSharedPreferences("app", 0).edit().putBoolean("glossary_on", true).commit();
         DeckGallery g = (DeckGallery) a;
@@ -455,7 +476,6 @@ public final class CardFx {
             g.setLangEn(langRow);
         }
         termsMap = Ui.str(a, "rd_terms_map");
-        showBook();
         relabel();
         Ui.segmented(langRow);
         styleTerms();
@@ -466,16 +486,31 @@ public final class CardFx {
         if (!toggle.isEnabled()) {
             return;                           // English has no terms to switch
         }
-        Reveal reveal = new Reveal();
-        reveal.snap(content);
+        Reveal reveal = start();
         ((DeckGallery) a).setGlossaryToggle(toggle);
         styleTerms();
         fillGlossary();
         reveal.play(12, true);
     }
 
+    /** A reveal that takes over from the one in flight, so the older one cannot outlive it. */
+    private Reveal start() {
+        if (running != null) {
+            running.stop();
+        }
+        running = new Reveal();
+        running.snap(content);
+        return running;
+    }
+
     /** Re-read every string this screen owns, after the locale changed under it. */
     private void relabel() {
+        for (int i = 0; i < pager.getChildCount(); i++) {
+            TextView kick = (TextView) pager.getChildAt(i).findViewWithTag(KICKER_TAG);
+            if (kick != null) {
+                kick.setText(Ui.upper(a, deckTitle()));
+            }
+        }
         page(pager.getCurrentItem());
         if (shuffleBtn != null) {
             shuffleBtn.setText(Ui.str(a, "rd_shuffle"));
@@ -593,6 +628,7 @@ public final class CardFx {
         head.setGravity(Gravity.CENTER_HORIZONTAL);
         TextView kick = Ui.kicker(a, deckTitle(), INK_MUTED);
         kick.setLetterSpacing(0.14f);
+        kick.setTag(KICKER_TAG);
         head.addView(kick, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -708,10 +744,10 @@ public final class CardFx {
         }
     }
 
-    private void fill(View page) {
+    private int fill(View page) {
         LinearLayout g = (LinearLayout) page.findViewWithTag(GLOSS_TAG);
         if (g == null) {
-            return;
+            return 0;
         }
         while (g.getChildCount() > 1) {
             g.removeViewAt(1);
@@ -741,6 +777,7 @@ public final class CardFx {
         g.setVisibility(glossOpen && rows > 0 ? View.VISIBLE : View.GONE);
         ((ViewGroup.MarginLayoutParams) g.getLayoutParams()).bottomMargin =
                 g.getVisibility() == View.VISIBLE ? dp(18) : 0;
+        return rows;
     }
 
     private void toggleGlossary() {

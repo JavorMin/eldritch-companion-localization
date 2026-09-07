@@ -47,7 +47,8 @@
     "rd_discard": "Discard",
     "rd_remove": "Remove",
     "rd_glossary": "Glossary",
-    "rd_terms_map": ""
+    "rd_terms_map": "",
+    "rd_back": "Back"
   },
   "ru": {
     "rd_new_game": "Новая игра",
@@ -97,7 +98,8 @@
     "rd_discard": "Сбросить",
     "rd_remove": "Убрать",
     "rd_glossary": "Глоссарий",
-    "rd_terms_map": "OBSERVATION=ВНИМАНИЕ|LORE=ЗНАНИЯ|WILL=ВОЛЯ|INFLUENCE=ОБЩЕНИЕ|STRENGTH=СИЛА|RECKONING=РАСПЛАТА"
+    "rd_terms_map": "OBSERVATION=ВНИМАНИЕ|LORE=ЗНАНИЯ|WILL=ВОЛЯ|INFLUENCE=ОБЩЕНИЕ|STRENGTH=СИЛА|RECKONING=РАСПЛАТА",
+    "rd_back": "Назад"
   },
   "bg": {
     "rd_new_game": "Нова игра",
@@ -147,6 +149,7 @@
     "rd_discard": "Сложи",
     "rd_remove": "Махни",
     "rd_glossary": "Речник",
-    "rd_terms_map": "OBSERVATION=НАБЛЮДАТЕЛНОСТ|LORE=ЗНАНИЕ|WILL=ВОЛЯ|INFLUENCE=ВЛИЯНИЕ|STRENGTH=СИЛА|RECKONING=РАЗПЛАТА"
+    "rd_terms_map": "OBSERVATION=НАБЛЮДАТЕЛНОСТ|LORE=ЗНАНИЕ|WILL=ВОЛЯ|INFLUENCE=ВЛИЯНИЕ|STRENGTH=СИЛА|RECKONING=РАЗПЛАТА",
+    "rd_back": "Назад"
   }
 }

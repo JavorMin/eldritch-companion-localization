@@ -83,10 +83,6 @@ public final class Fx {
         return null;
     }
 
-    /** True when the deck prints three stations rather than one named card. */
-    public static boolean hasStations(String deck) {
-        return mapKey(deck, 0) != null;
-    }
 
     /** Cards left beneath the page on screen: the header's "\u00b7 n left". */
     public static int left(int count, int index) {
@@ -276,7 +272,7 @@ public final class Fx {
         assert mapKey("AMERICAS", 0).equals("arkham");
         assert mapKey("ANTARCTICA-WEST", 2).equals("plateau_of_leng");
         assert mapKey("GATE", 0) == null;
-        assert hasStations("RESEARCH") && !hasStations("EXPEDITION");
+        assert mapKey("RESEARCH", 1).equals("wilderness");
 
         assert left(14, 0) == 13 && left(14, 13) == 0 && left(1, 0) == 0;
         assert left(0, 0) == 0 : "an empty deck never reads as -1 left";

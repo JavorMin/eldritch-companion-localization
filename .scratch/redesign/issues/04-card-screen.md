@@ -54,5 +54,12 @@ Discard pile screen shares the look with a Remove action.
 - **PASS / FAIL stay English.** `CardLoader` writes those two markers as literals, not as card text
   or a resource; they are now set as the design's small tracked labels but not translated. Changing
   that is a bytecode edit outside this ticket.
+- **Review fixes.** The single-card kicker is re-read on a language switch like every other
+  string this screen owns (it lives on the page, which a switch never recreates, so it used to
+  scramble through the reveal and resolve back to the English deck name). A new switch stops the
+  reveal in flight first: a 12-frame terms reveal started during a 19-frame language reveal would
+  finish first and then be overwritten by the older one's stale target. The Book button now follows
+  the card as well as the language, so it is not offered on a card that prints no skill token. The
+  back arrow carries a content description - it replaces the ActionBar's Up button, which had one.
 - `Ui.CoverImageView` is no longer `final`: the footer art extends it to draw the design's
   `DST_IN` gradient mask over its own layer.
