@@ -823,6 +823,9 @@ public final class CardFx {
             menu("menu_card_actions", "action_discard_card");
             return;
         }
+        // flipIn() may still be hinged on the spine, and cancelling it here skips its end
+        // action, so take the centre back where the scale and rotation need it.
+        pager.setPivotX(pager.getWidth() / 2f);
         pager.animate().translationY(dp(420)).scaleX(0.35f).scaleY(0.35f).rotation(-8f).alpha(0f)
                 .setDuration(380).setInterpolator(new AccelerateInterpolator())
                 .withEndAction(new Runnable() {
@@ -860,14 +863,7 @@ public final class CardFx {
         pager.setRotationY(90f);
         pager.setAlpha(0.6f);
         pager.animate().rotationY(0f).alpha(1f).setDuration(220)
-                .setInterpolator(enter()).withLayer().withEndAction(new Runnable() {
-                    @Override
-                    public void run() {
-                        // pivotX is shared with every transform, so hand the centre back to
-                        // discardCard()'s scale and rotation once the page has landed.
-                        pager.setPivotX(pager.getWidth() / 2f);
-                    }
-                }).start();
+                .setInterpolator(enter()).withLayer().start();
     }
 
     /** Hinge the pager on its left edge, the way a page is bound at the spine. */
