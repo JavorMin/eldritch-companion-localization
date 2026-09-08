@@ -658,11 +658,11 @@
     return-object p0
 .end method
 
-.method static synthetic access$1200(Lreynier/eldritchcompanion/GUI/fx/CardFx;)Landroid/widget/FrameLayout;
+.method static synthetic access$1200(Lreynier/eldritchcompanion/GUI/fx/CardFx;)Landroid/support/v4/view/ViewPager;
     .registers 1
 
     .line 55
-    iget-object p0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
+    iget-object p0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     return-object p0
 .end method
@@ -816,100 +816,54 @@
 .end method
 
 .method private back()V
-    .registers 5
+    .registers 4
 
-    .line 837
+    .line 838
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reduced:Z
 
     if-eqz v0, :cond_a
 
-    .line 838
+    .line 839
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->finish()V
 
-    .line 839
+    .line 840
     return-void
 
-    .line 841
-    :cond_a
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->deckBack()Landroid/view/View;
-
-    move-result-object v0
-
     .line 842
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
-
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->cover()Landroid/widget/FrameLayout$LayoutParams;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v0, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :cond_a
+    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->spine()V
 
     .line 843
-    const/high16 v1, -0x3d4c0000    # -90.0f
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
-    invoke-virtual {v0, v1}, Landroid/view/View;->setRotationY(F)V
-
-    .line 844
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
-
-    invoke-virtual {v1}, Landroid/support/v4/view/ViewPager;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const/high16 v2, 0x42b40000    # 90.0f
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->rotationY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const-wide/16 v2, 0x104
-
-    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    new-instance v2, Landroid/view/animation/AccelerateInterpolator;
-
-    invoke-direct {v2}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
-
-    .line 845
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    .line 846
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {v0}, Landroid/support/v4/view/ViewPager;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    const/4 v1, 0x0
+    const/high16 v1, 0x42b40000    # 90.0f
 
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->rotationY(F)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    const-wide/16 v1, 0xf0
-
-    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setStartDelay(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v0
-
-    const-wide/16 v1, 0x118
+    const-wide/16 v1, 0xb4
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 847
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->enter()Landroid/view/animation/PathInterpolator;
+    new-instance v1, Landroid/view/animation/AccelerateInterpolator;
 
-    move-result-object v1
+    invoke-direct {v1}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
 
+    .line 844
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->withLayer()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
@@ -917,14 +871,15 @@
 
     invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$13;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
+    .line 845
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 853
+    .line 851
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 854
+    .line 852
     return-void
 .end method
 
@@ -1276,90 +1231,6 @@
     return-object p0
 .end method
 
-.method private deckBack()Landroid/view/View;
-    .registers 5
-
-    .line 875
-    new-instance v0, Landroid/widget/FrameLayout;
-
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
-
-    .line 876
-    const v1, -0xe9e7da
-
-    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
-
-    .line 877
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;
-
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    const v3, 0x3e99999a    # 0.3f
-
-    invoke-direct {v1, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;-><init>(Landroid/content/Context;F)V
-
-    .line 878
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    iget-object v2, v2, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->art:Ljava/lang/String;
-
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->art(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 879
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->cover()Landroid/widget/FrameLayout$LayoutParams;
-
-    move-result-object v2
-
-    invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 880
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    invoke-virtual {v1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v1
-
-    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
-
-    const/high16 v2, 0x44610000    # 900.0f
-
-    mul-float v1, v1, v2
-
-    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setCameraDistance(F)V
-
-    .line 881
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
-
-    iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    invoke-virtual {v3}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v3
-
-    iget v3, v3, Landroid/util/DisplayMetrics;->density:F
-
-    mul-float v3, v3, v2
-
-    invoke-virtual {v1, v3}, Landroid/support/v4/view/ViewPager;->setCameraDistance(F)V
-
-    .line 882
-    return-object v0
-.end method
-
 .method private deckTitle()Ljava/lang/String;
     .registers 4
 
@@ -1537,7 +1408,7 @@
 .method private enter()Landroid/view/animation/PathInterpolator;
     .registers 5
 
-    .line 886
+    .line 881
     new-instance v0, Landroid/view/animation/PathInterpolator;
 
     const v1, 0x3e4ccccd    # 0.2f
@@ -1910,112 +1781,91 @@
 .end method
 
 .method private flipIn()V
-    .registers 5
+    .registers 4
 
-    .line 858
+    .line 856
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reduced:Z
 
     if-eqz v0, :cond_5
 
-    .line 859
+    .line 857
     return-void
 
-    .line 861
+    .line 859
     :cond_5
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->deckBack()Landroid/view/View;
+    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->spine()V
 
-    move-result-object v0
+    .line 860
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
+
+    const/high16 v1, 0x42b40000    # 90.0f
+
+    invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setRotationY(F)V
+
+    .line 861
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
+
+    const v1, 0x3f19999a    # 0.6f
+
+    invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setAlpha(F)V
 
     .line 862
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->cover()Landroid/widget/FrameLayout$LayoutParams;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v0, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 863
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
-
-    const/high16 v2, -0x3d4c0000    # -90.0f
-
-    invoke-virtual {v1, v2}, Landroid/support/v4/view/ViewPager;->setRotationY(F)V
-
-    .line 864
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
-
-    invoke-virtual {v1}, Landroid/support/v4/view/ViewPager;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const/4 v2, 0x0
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->rotationY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const-wide/16 v2, 0x154
-
-    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->enter()Landroid/view/animation/PathInterpolator;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/view/ViewPropertyAnimator;->start()V
-
-    .line 865
-    invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const/high16 v2, 0x42b40000    # 90.0f
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->rotationY(F)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    const-wide/16 v2, 0x104
-
-    invoke-virtual {v1, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    new-instance v2, Landroid/view/animation/AccelerateInterpolator;
-
-    invoke-direct {v2}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
-
-    .line 866
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
-
-    move-result-object v1
-
-    new-instance v2, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;
-
-    invoke-direct {v2, p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/view/View;)V
-
-    invoke-virtual {v1, v2}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
+    invoke-virtual {v0}, Landroid/support/v4/view/ViewPager;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 871
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->rotationY(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->alpha(F)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    const-wide/16 v1, 0xdc
+
+    invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    .line 863
+    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->enter()Landroid/view/animation/PathInterpolator;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->withLayer()Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;
+
+    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
+
+    invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
+
+    move-result-object v0
+
+    .line 870
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 872
+    .line 871
     return-void
 .end method
 
 .method private footArt()Landroid/widget/ImageView;
     .registers 4
 
-    .line 894
+    .line 889
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/CardFx$15;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
@@ -2026,19 +1876,19 @@
 
     invoke-direct {v0, p0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx$15;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/content/Context;F)V
 
-    .line 916
+    .line 911
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
     iget-boolean v1, v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footContain:Z
 
     if-eqz v1, :cond_16
 
-    .line 917
+    .line 912
     sget-object v1, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 919
+    .line 914
     :cond_16
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
@@ -2050,7 +1900,7 @@
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 920
+    .line 915
     const/high16 v1, 0x437f0000    # 255.0f
 
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
@@ -2065,24 +1915,24 @@
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setImageAlpha(I)V
 
-    .line 921
+    .line 916
     new-instance v1, Landroid/graphics/ColorMatrix;
 
     invoke-direct {v1}, Landroid/graphics/ColorMatrix;-><init>()V
 
-    .line 922
+    .line 917
     const v2, 0x3f19999a    # 0.6f
 
     invoke-virtual {v1, v2}, Landroid/graphics/ColorMatrix;->setSaturation(F)V
 
-    .line 923
+    .line 918
     new-instance v2, Landroid/graphics/ColorMatrixColorFilter;
 
     invoke-direct {v2, v1}, Landroid/graphics/ColorMatrixColorFilter;-><init>(Landroid/graphics/ColorMatrix;)V
 
     invoke-virtual {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setColorFilter(Landroid/graphics/ColorFilter;)V
 
-    .line 924
+    .line 919
     return-object v0
 .end method
 
@@ -4251,6 +4101,41 @@
     .line 550
     :cond_171
     :goto_171
+    return-void
+.end method
+
+.method private spine()V
+    .registers 4
+
+    .line 876
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setPivotX(F)V
+
+    .line 877
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
+
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-virtual {v1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v1
+
+    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
+
+    const/high16 v2, 0x44610000    # 900.0f
+
+    mul-float v1, v1, v2
+
+    invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setCameraDistance(F)V
+
+    .line 878
     return-void
 .end method
 

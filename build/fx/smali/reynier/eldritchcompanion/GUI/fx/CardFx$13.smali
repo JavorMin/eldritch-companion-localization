@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 2
 
-    .line 847
+    .line 845
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$13;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 850
+    .line 848
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$13;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$1100(Lreynier/eldritchcompanion/GUI/fx/CardFx;)Landroid/app/Activity;
@@ -47,7 +47,7 @@
 
     invoke-virtual {v0}, Landroid/app/Activity;->finish()V
 
-    .line 851
+    .line 849
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$13;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$1100(Lreynier/eldritchcompanion/GUI/fx/CardFx;)Landroid/app/Activity;
@@ -58,6 +58,6 @@
 
     invoke-virtual {v0, v1, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
 
-    .line 852
+    .line 850
     return-void
 .end method

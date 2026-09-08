@@ -833,18 +833,16 @@ public final class CardFx {
                 }).start();
     }
 
+    /** The page swings back out around the spine, then the screen leaves. */
     private void back() {
         if (reduced) {
             a.finish();
             return;
         }
-        final View deckBack = deckBack();
-        host.addView(deckBack, cover());
-        deckBack.setRotationY(-90f);
-        pager.animate().rotationY(90f).setDuration(260)
-                .setInterpolator(new AccelerateInterpolator()).start();
-        deckBack.animate().rotationY(0f).setStartDelay(240).setDuration(280)
-                .setInterpolator(enter()).withEndAction(new Runnable() {
+        spine();
+        pager.animate().rotationY(90f).setDuration(180)
+                .setInterpolator(new AccelerateInterpolator()).withLayer()
+                .withEndAction(new Runnable() {
                     @Override
                     public void run() {
                         a.finish();
@@ -853,33 +851,30 @@ public final class CardFx {
                 }).start();
     }
 
-    /** The deck back turns away as the card's face turns in. */
+    /** The card's face swings in around its left edge, the way a book page turns. */
     private void flipIn() {
         if (reduced) {
             return;
         }
-        final View deckBack = deckBack();
-        host.addView(deckBack, cover());
-        pager.setRotationY(-90f);
-        pager.animate().rotationY(0f).setDuration(340).setInterpolator(enter()).start();
-        deckBack.animate().rotationY(90f).setDuration(260)
-                .setInterpolator(new AccelerateInterpolator()).withEndAction(new Runnable() {
+        spine();
+        pager.setRotationY(90f);
+        pager.setAlpha(0.6f);
+        pager.animate().rotationY(0f).alpha(1f).setDuration(220)
+                .setInterpolator(enter()).withLayer().withEndAction(new Runnable() {
                     @Override
                     public void run() {
-                        host.removeView(deckBack);
+                        // pivotX is shared with every transform, so hand the centre back to
+                        // discardCard()'s scale and rotation once the page has landed.
+                        pager.setPivotX(pager.getWidth() / 2f);
                     }
                 }).start();
     }
 
-    private View deckBack() {
-        FrameLayout f = new FrameLayout(a);
-        f.setBackgroundColor(Ui.BG);
-        Ui.CoverImageView back = new Ui.CoverImageView(a, 0.3f);
-        back.setImageDrawable(art(d.art));
-        f.addView(back, cover());
-        f.setCameraDistance(900 * a.getResources().getDisplayMetrics().density);
+    /** Hinge the pager on its left edge, the way a page is bound at the spine. */
+    private void spine() {
+        // Both callers run after layout -- flipIn() from post()-ed ready(), back() from a tap.
+        pager.setPivotX(0);
         pager.setCameraDistance(900 * a.getResources().getDisplayMetrics().density);
-        return f;
     }
 
     private PathInterpolator enter() {

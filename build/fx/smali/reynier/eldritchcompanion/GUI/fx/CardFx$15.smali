@@ -24,19 +24,19 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/content/Context;F)V
     .registers 4
 
-    .line 894
+    .line 889
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$15;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {p0, p2, p3}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;-><init>(Landroid/content/Context;F)V
 
-    .line 895
+    .line 890
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$15;->mask:Landroid/graphics/Paint;
 
-    .line 898
+    .line 893
     new-instance p2, Landroid/graphics/PorterDuffXfermode;
 
     sget-object p3, Landroid/graphics/PorterDuff$Mode;->DST_IN:Landroid/graphics/PorterDuff$Mode;
@@ -45,7 +45,7 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setXfermode(Landroid/graphics/Xfermode;)Landroid/graphics/Xfermode;
 
-    .line 899
+    .line 894
     return-void
 .end method
 
@@ -54,7 +54,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .registers 20
 
-    .line 903
+    .line 898
     move-object/from16 v0, p0
 
     invoke-virtual/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$15;->getWidth()I
@@ -65,14 +65,14 @@
 
     move-result v2
 
-    .line 904
+    .line 899
     if-eqz v1, :cond_4d
 
     if-nez v2, :cond_f
 
     goto :goto_4d
 
-    .line 907
+    .line 902
     :cond_f
     const/4 v4, 0x0
 
@@ -94,10 +94,10 @@
 
     move-result v2
 
-    .line 908
+    .line 903
     invoke-super/range {p0 .. p1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->onDraw(Landroid/graphics/Canvas;)V
 
-    .line 909
+    .line 904
     iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx$15;->mask:Landroid/graphics/Paint;
 
     new-instance v4, Landroid/graphics/LinearGradient;
@@ -130,7 +130,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 912
+    .line 907
     const/4 v7, 0x0
 
     const/4 v8, 0x0
@@ -143,15 +143,15 @@
 
     invoke-virtual/range {v6 .. v11}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 913
+    .line 908
     move-object/from16 v1, p1
 
     invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 914
+    .line 909
     return-void
 
-    .line 905
+    .line 900
     :cond_4d
     :goto_4d
     return-void
