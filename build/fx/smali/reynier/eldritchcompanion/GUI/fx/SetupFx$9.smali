@@ -1,14 +1,11 @@
 .class Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;
-.super Ljava/lang/Object;
+.super Landroid/animation/AnimatorListenerAdapter;
 .source "SetupFx.java"
-
-# interfaces
-.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lreynier/eldritchcompanion/GUI/fx/SetupFx;->startGame(Landroid/view/View;)V
+    value = Lreynier/eldritchcompanion/GUI/fx/SetupFx;->collapse(Landroid/view/View;Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,77 +17,102 @@
 # instance fields
 .field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-.field final synthetic val$content:Landroid/view/ViewGroup;
+.field final synthetic val$cancelled:[Z
 
-.field final synthetic val$v:Landroid/view/View;
+.field final synthetic val$full:I
+
+.field final synthetic val$lp:Landroid/view/ViewGroup$LayoutParams;
+
+.field final synthetic val$row:Landroid/view/View;
+
+.field final synthetic val$show:Z
 
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;Landroid/view/ViewGroup;)V
-    .registers 4
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;[ZZLandroid/view/View;Landroid/view/ViewGroup$LayoutParams;I)V
+    .registers 7
 
-    .line 650
+    .line 700
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$v:Landroid/view/View;
+    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$cancelled:[Z
 
-    iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$content:Landroid/view/ViewGroup;
+    iput-boolean p3, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$show:Z
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput-object p4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$row:Landroid/view/View;
+
+    iput-object p5, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$lp:Landroid/view/ViewGroup$LayoutParams;
+
+    iput p6, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$full:I
+
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public run()V
-    .registers 5
+.method public onAnimationCancel(Landroid/animation/Animator;)V
+    .registers 4
 
-    .line 653
-    const/4 v0, 0x1
+    .line 703
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$cancelled:[Z
 
-    sput-boolean v0, Lreynier/eldritchcompanion/GUI/fx/Ui;->irisPending:Z
+    const/4 v0, 0x0
 
-    .line 654
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
+    const/4 v1, 0x1
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$800(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
+    aput-boolean v1, p1, v0
 
-    move-result-object v0
+    .line 704
+    return-void
+.end method
 
-    check-cast v0, Lreynier/eldritchcompanion/GUI/Setup;
+.method public onAnimationEnd(Landroid/animation/Animator;)V
+    .registers 3
 
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$v:Landroid/view/View;
+    .line 708
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$cancelled:[Z
 
-    invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/Setup;->startGame(Landroid/view/View;)V
+    const/4 v0, 0x0
 
-    .line 655
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
+    aget-boolean p1, p1, v0
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$800(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
+    if-nez p1, :cond_21
 
-    move-result-object v0
+    iget-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$show:Z
 
-    const/4 v1, 0x0
+    if-eqz p1, :cond_c
 
-    invoke-virtual {v0, v1, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
+    goto :goto_21
 
-    .line 658
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$content:Landroid/view/ViewGroup;
+    .line 711
+    :cond_c
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$row:Landroid/view/View;
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9$1;
+    const/16 v0, 0x8
 
-    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9$1;-><init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;)V
+    invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    const-wide/16 v2, 0x258
+    .line 712
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$lp:Landroid/view/ViewGroup$LayoutParams;
 
-    invoke-virtual {v0, v1, v2, v3}, Landroid/view/ViewGroup;->postDelayed(Ljava/lang/Runnable;J)Z
+    iget v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$full:I
 
-    .line 669
+    iput v0, p1, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 713
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$row:Landroid/view/View;
+
+    const/high16 v0, 0x3f800000    # 1.0f
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
+
+    .line 714
+    return-void
+
+    .line 709
+    :cond_21
+    :goto_21
     return-void
 .end method

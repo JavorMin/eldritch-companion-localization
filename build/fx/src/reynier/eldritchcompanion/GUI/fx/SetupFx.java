@@ -5,7 +5,9 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -23,6 +25,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -94,6 +97,9 @@ public final class SetupFx {
     private final Map<String, View> rows = new HashMap<String, View>();
 
     private Spinner spinner;
+    private Switch all;
+    /** A programmatic sync is in flight: the switch and the boxes must not answer each other. */
+    private boolean syncing;
     private SkyView sky;
     private LinearLayout aoRow;
     private TextView subline;
@@ -188,14 +194,13 @@ public final class SetupFx {
         col.addView(pad(subline), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView expKicker = Ui.kicker(a, Ui.str(a, "rd_hdr_expansions"),
-                Ui.ACCENT_LIGHT);
         LinearLayout.LayoutParams klp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         klp.topMargin = dp(18);
-        klp.bottomMargin = dp(8);
-        col.addView(pad(expKicker), klp);
+        klp.bottomMargin = dp(4);
+        col.addView(expansionsHeader(), klp);
         expansionRows(col);
+        syncAll();
 
         // Kept in the tree, out of the design: the app still reads and styles them.
         hide(col, expanHeader);
@@ -475,6 +480,101 @@ public final class SetupFx {
 
     // ---- expansions ---------------------------------------------------------------------------
 
+    /** EXPANSIONS kicker on the left, the All switch on the right; the whole row is the target. */
+    private LinearLayout expansionsHeader() {
+        LinearLayout row = Ui.row(a);
+        row.setPadding(dp(16), 0, dp(16), 0);
+        row.addView(Ui.kicker(a, Ui.str(a, "rd_hdr_expansions"), Ui.ACCENT_LIGHT),
+                Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView cap = Ui.text(a, Ui.str(a, "rd_all"), 12f, Ui.MUTED);
+        LinearLayout.LayoutParams clp = Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        clp.rightMargin = dp(8);
+        row.addView(cap, clp);
+
+        all = new Switch(a);
+        all.setShowText(false);
+        all.setSplitTrack(false);
+        all.setBackground(null);
+        all.setPadding(0, 0, 0, 0);
+        all.setThumbTextPadding(0);
+        // Switch draws the track across max(switchMinWidth, 2 * thumb) - the track drawable's own
+        // width is never used - and the theme's switchMinWidth is 96 dp. Both at 36 dp give the
+        // design's track; the thumb is 18 dp, the widest that keeps the track from stretching.
+        all.setSwitchMinWidth(dp(36));
+        all.setTrackDrawable(states(
+                sized(Ui.rect(Ui.ACCENT_TINT, Ui.ACCENT, dp(1), dp(7)), dp(36), dp(14)),
+                sized(Ui.rect(0, Ui.BORDER, dp(1), dp(7)), dp(36), dp(14))));
+        all.setThumbDrawable(states(
+                sized(Ui.oval(Ui.ACCENT, 0, 0), dp(18), dp(18)),
+                sized(Ui.oval(Ui.MUTED, 0, 0), dp(18), dp(18))));
+        all.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton b, boolean on) {
+                if (syncing) {
+                    return;
+                }
+                // Only a click runs the layout's own onClick handlers, and those are what
+                // enable the add-on checkboxes and repopulate the Ancient One spinner.
+                syncing = true;
+                for (String[] e : EXPANSIONS) {
+                    if (e[2] != null || (!on && "baseBox".equals(e[0]))) {
+                        continue;       // add-ons follow their parent; Start needs Base
+                    }
+                    CheckBox cb = boxes.get(e[0]);
+                    if (cb.isEnabled() && cb.isChecked() != on) {
+                        cb.performClick();
+                    }
+                }
+                syncing = false;
+                syncAll();
+            }
+        });
+        row.addView(all, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                all.performClick();
+            }
+        });
+        return row;
+    }
+
+    /** The switch shows on only while every top-level expansion is ticked. */
+    private void syncAll() {
+        if (all == null || syncing) {
+            return;
+        }
+        boolean every = true;
+        for (String[] e : EXPANSIONS) {
+            if (e[2] == null && !boxes.get(e[0]).isChecked()) {
+                every = false;
+                break;
+            }
+        }
+        if (every == all.isChecked()) {
+            return;
+        }
+        syncing = true;
+        all.setChecked(every);
+        syncing = false;
+    }
+
+    private static GradientDrawable sized(GradientDrawable d, int w, int h) {
+        d.setSize(w, h);
+        return d;
+    }
+
+    private static StateListDrawable states(Drawable checked, Drawable unchecked) {
+        StateListDrawable d = new StateListDrawable();
+        d.addState(new int[]{android.R.attr.state_checked}, checked);
+        d.addState(new int[0], unchecked);
+        return d;
+    }
+
     private void expansionRows(LinearLayout col) {
         for (String[] e : EXPANSIONS) {
             final CheckBox cb = boxes.get(e[0]);
@@ -551,6 +651,7 @@ public final class SetupFx {
                             boxes.get(child[0]).setEnabled(checked);
                         }
                     }
+                    syncAll();      // hand taps, the app's cascades and the state restore
                 }
             });
         }

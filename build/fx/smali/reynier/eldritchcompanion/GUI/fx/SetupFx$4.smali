@@ -3,12 +3,12 @@
 .source "SetupFx.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/widget/CompoundButton$OnCheckedChangeListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lreynier/eldritchcompanion/GUI/fx/SetupFx;->expansionRows(Landroid/widget/LinearLayout;)V
+    value = Lreynier/eldritchcompanion/GUI/fx/SetupFx;->expansionsHeader()Landroid/widget/LinearLayout;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-.field final synthetic val$cb:Landroid/widget/CheckBox;
-
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/widget/CheckBox;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)V
+    .registers 2
 
-    .line 522
+    .line 512
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
-
-    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->val$cb:Landroid/widget/CheckBox;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,24 +35,117 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 2
+.method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
+    .registers 9
 
-    .line 526
-    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->val$cb:Landroid/widget/CheckBox;
+    .line 515
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    invoke-virtual {p1}, Landroid/widget/CheckBox;->isEnabled()Z
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$200(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_d
+    if-eqz p1, :cond_9
+
+    .line 516
+    return-void
+
+    .line 520
+    :cond_9
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
+
+    const/4 v0, 0x1
+
+    invoke-static {p1, v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$202(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Z)Z
+
+    .line 521
+    invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$300()[[Ljava/lang/String;
+
+    move-result-object p1
+
+    array-length v0, p1
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    :goto_16
+    if-ge v2, v0, :cond_4c
+
+    aget-object v3, p1, v2
+
+    .line 522
+    const/4 v4, 0x2
+
+    aget-object v4, v3, v4
+
+    if-nez v4, :cond_49
+
+    if-nez p2, :cond_2c
+
+    aget-object v4, v3, v1
+
+    const-string v5, "baseBox"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_2c
+
+    .line 523
+    goto :goto_49
+
+    .line 525
+    :cond_2c
+    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
+
+    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$400(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Ljava/util/Map;
+
+    move-result-object v4
+
+    aget-object v3, v3, v1
+
+    invoke-interface {v4, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/widget/CheckBox;
+
+    .line 526
+    invoke-virtual {v3}, Landroid/widget/CheckBox;->isEnabled()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_49
+
+    invoke-virtual {v3}, Landroid/widget/CheckBox;->isChecked()Z
+
+    move-result v4
+
+    if-eq v4, p2, :cond_49
 
     .line 527
-    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->val$cb:Landroid/widget/CheckBox;
+    invoke-virtual {v3}, Landroid/widget/CheckBox;->performClick()Z
 
-    invoke-virtual {p1}, Landroid/widget/CheckBox;->performClick()Z
+    .line 521
+    :cond_49
+    :goto_49
+    add-int/lit8 v2, v2, 0x1
 
-    .line 529
-    :cond_d
+    goto :goto_16
+
+    .line 530
+    :cond_4c
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
+
+    invoke-static {p1, v1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$202(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Z)Z
+
+    .line 531
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
+
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$500(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)V
+
+    .line 532
     return-void
 .end method

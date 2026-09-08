@@ -29,6 +29,9 @@ turned out to be ambiguous.
 - **Ancient One key** — the English name the app derives XML deck tags from. It must stay English:
   `org.w3c.dom` rejects non-ASCII element names. _Avoid_: AO name (ambiguous).
 - **Ancient One display name** — what the UI shows; localized in RU and BG.
+- **Add-on** — an option that exists only while its parent expansion is ticked (Antarctica
+  board, Cosmic Alignment, Egypt, Litany of Secrets, Dreamlands board).
+  _Avoid_: bonus map, sub-board, child row.
 - **Expedition Deck screen** — the screen that reorders the Expedition deck.
   _Avoid_: Remove Expedition, Customize.
 - **Active expedition** — the location of the top Expedition card. _Avoid_: current location, next.

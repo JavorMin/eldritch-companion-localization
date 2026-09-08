@@ -3,12 +3,12 @@
 .source "SetupFx.java"
 
 # interfaces
-.implements Landroid/animation/ValueAnimator$AnimatorUpdateListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lreynier/eldritchcompanion/GUI/fx/SetupFx;->collapse(Landroid/view/View;Z)V
+    value = Lreynier/eldritchcompanion/GUI/fx/SetupFx;->expansionRows(Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,30 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-.field final synthetic val$full:I
-
-.field final synthetic val$lp:Landroid/view/ViewGroup$LayoutParams;
-
-.field final synthetic val$row:Landroid/view/View;
+.field final synthetic val$cb:Landroid/widget/CheckBox;
 
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/ViewGroup$LayoutParams;Landroid/view/View;I)V
-    .registers 5
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/widget/CheckBox;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 590
+    .line 622
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
-    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$lp:Landroid/view/ViewGroup$LayoutParams;
-
-    iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$row:Landroid/view/View;
-
-    iput p4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$full:I
+    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$cb:Landroid/widget/CheckBox;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,46 +44,24 @@
 
 
 # virtual methods
-.method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
-    .registers 4
+.method public onClick(Landroid/view/View;)V
+    .registers 2
 
-    .line 593
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$lp:Landroid/view/ViewGroup$LayoutParams;
+    .line 626
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$cb:Landroid/widget/CheckBox;
 
-    invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/lang/Integer;
-
-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {p1}, Landroid/widget/CheckBox;->isEnabled()Z
 
     move-result p1
 
-    iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+    if-eqz p1, :cond_d
 
-    .line 594
-    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$row:Landroid/view/View;
+    .line 627
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$cb:Landroid/widget/CheckBox;
 
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$lp:Landroid/view/ViewGroup$LayoutParams;
+    invoke-virtual {p1}, Landroid/widget/CheckBox;->performClick()Z
 
-    iget v0, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
-
-    int-to-float v0, v0
-
-    iget v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$full:I
-
-    int-to-float v1, v1
-
-    div-float/2addr v0, v1
-
-    invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
-
-    .line 595
-    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$row:Landroid/view/View;
-
-    invoke-virtual {p1}, Landroid/view/View;->requestLayout()V
-
-    .line 596
+    .line 629
+    :cond_d
     return-void
 .end method
