@@ -551,7 +551,7 @@ public final class MainFx {
     private boolean expeditionEmpty() {
         String at = Decks.CARDS.getExpeditionLocation();
         int id = Ui.resId(a, "string", "label_empty");
-        return "EMPTY".equals(at) || (id != 0 && at.equals(a.getString(id)));
+        return "EMPTY".equals(at) || (id != 0 && a.getString(id).equals(at));
     }
 
     private void setText(View tile, String tag, CharSequence value) {
