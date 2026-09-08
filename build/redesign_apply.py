@@ -13,6 +13,7 @@ What it does:
      and of Setup.onResume)
   5. drops res/layout-large (tablets use the phone layout with the values-w820dp margins)
   6. sets minSdkVersion 21, versionCode 13, versionName 9.0
+  7. locks every activity to portrait (screenOrientation, never upside-down)
 
 The tree's language comes from its manifest package suffix: .merged carries all three in
 values/, values-ru/ and values-bg/; .ru and .bg have one language in values/.
@@ -31,6 +32,11 @@ GUI = "smali/reynier/eldritchcompanion/GUI"
 # The lang footer block in a redesign layout, stripped for the single-language apps.
 FOOTER = re.compile(
     rb"[ \t]*<!--\s*rd:lang-footer\s*-->.*?<!--\s*/rd:lang-footer\s*-->[ \t]*\r?\n?", re.S)
+
+# Every activity is portrait-only: no landscape layout, and no destroy/recreate on rotation
+# re-running the entrance animations. Skips activities that already carry the attribute.
+ACTIVITY_WITHOUT_ORIENTATION = re.compile(
+    r'<activity (?![^>]*android:screenOrientation)')
 
 SET_CONTENT_VIEW = re.compile(
     r"^[ \t]*invoke-(?:virtual|super)[^\n]*->setContentView\(I\)V[ \t]*\r?\n", re.M)
@@ -148,7 +154,12 @@ def main(tree):
     if not FX_SMALI.exists():
         sys.exit("build/fx/smali missing - run build/fx_compile.ps1 first")
 
-    manifest = (tree / "AndroidManifest.xml").read_text(encoding="utf-8")
+    manifest_path = tree / "AndroidManifest.xml"
+    manifest = read(manifest_path)
+    locked = ACTIVITY_WITHOUT_ORIENTATION.sub(
+        '<activity android:screenOrientation="portrait" ', manifest)
+    if locked != manifest:
+        write(manifest_path, locked)
     m = re.search(r'package="reynier\.eldritchcompanion\.(\w+)"', manifest)
     if not m:
         sys.exit(f"{tree}: no reynier.eldritchcompanion.<suffix> package in AndroidManifest.xml")
