@@ -13,7 +13,7 @@
 <p align="center">
   <img alt="languages" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20RU%20%C2%B7%20BG-8b5cf6">
   <img alt="cards" src="https://img.shields.io/badge/card%20units-3%20634-10b981">
-  <img alt="version" src="https://img.shields.io/badge/version-9.0-a855f7">
+  <img alt="version" src="https://img.shields.io/badge/version-9.1-a855f7">
   <img alt="android" src="https://img.shields.io/badge/android-5.0%2B-3ddc84">
   <img alt="apktool" src="https://img.shields.io/badge/apktool-2.9.3-64748b">
 </p>
@@ -33,7 +33,10 @@ This repository holds the pipeline that turns that one English APK into **four a
 | Eldritch BG | `reynier.eldritchcompanion.bg` | 🟢 green | fully Bulgarian cards and UI |
 | Eldritch Merged | `reynier.eldritchcompanion.merged` | 🟣 purple | one app, three languages, switchable mid-game |
 
-Version **9.0**, minimum **Android 5.0** (API 21). Side-load only.
+Version **9.1**, minimum **Android 5.0** (API 21), target API 30. Side-load only.
+
+The target matters: Android 15 and later refuse to install anything targeting below API 24, so
+9.0 and earlier fail with `INSTALL_FAILED_DEPRECATED_SDK_VERSION` on Android 15/16.
 
 ## The redesign
 

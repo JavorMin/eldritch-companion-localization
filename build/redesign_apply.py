@@ -12,7 +12,7 @@ What it does:
   4. inserts one hook call per screen after setContentView (plus one at the end of Main.onResume
      and of Setup.onResume)
   5. drops res/layout-large (tablets use the phone layout with the values-w820dp margins)
-  6. sets minSdkVersion 21, versionCode 13, versionName 9.0
+  6. sets minSdkVersion 21, targetSdkVersion 30, versionCode 14, versionName 9.1
   7. locks every activity to portrait (screenOrientation, never upside-down)
 
 The tree's language comes from its manifest package suffix: .merged carries all three in
@@ -188,8 +188,11 @@ def main(tree):
                           "public onResume()V", "SetupFx", "resume")
 
     set_yml(tree, "minSdkVersion", "21")
-    set_yml(tree, "versionCode", "13")
-    set_yml(tree, "versionName", "9.0")
+    # Android 15+ refuses to install anything targeting below 24
+    # (INSTALL_FAILED_DEPRECATED_SDK_VERSION); 30 leaves headroom.
+    set_yml(tree, "targetSdkVersion", "30")
+    set_yml(tree, "versionCode", "14")
+    set_yml(tree, "versionName", "9.1")
 
     print(f"{tree}: redesign shell applied ({'merged' if merged else 'single-language'})")
 

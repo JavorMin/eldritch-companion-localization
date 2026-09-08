@@ -45,27 +45,54 @@ index 735b077..eedd7d5 100644
  </manifest>
 \ No newline at end of file
 diff --git a/work_orig/apktool.yml b/work_merged/apktool.yml
-index eee76bb..d9333fb 100644
+index eee76bb..bdecf77 100644
 --- a/work_orig/apktool.yml
 +++ b/work_merged/apktool.yml
-@@ -6,14 +6,14 @@ usesFramework:
-   - 1
-   tag: null
- sdkInfo:
+@@ -1,22 +1,22 @@
+-version: 2.9.3
+-apkFileName: eldritchCompanion.apk
+-isFrameworkApk: false
+-usesFramework:
+-  ids:
+-  - 1
+-  tag: null
+-sdkInfo:
 -  minSdkVersion: 16
-+  minSdkVersion: 21
-   targetSdkVersion: 16
- packageInfo:
-   forcedPackageId: 127
-   renameManifestPackage: null
- versionInfo:
+-  targetSdkVersion: 16
+-packageInfo:
+-  forcedPackageId: 127
+-  renameManifestPackage: null
+-versionInfo:
 -  versionCode: 12
 -  versionName: 8.0
-+  versionCode: 13
-+  versionName: 9.0
- resourcesAreCompressed: false
- sharedLibrary: false
- sparseResources: false
+-resourcesAreCompressed: false
+-sharedLibrary: false
+-sparseResources: false
+-doNotCompress:
+-- resources.arsc
+-- png
++version: 2.9.3
++apkFileName: eldritchCompanion.apk
++isFrameworkApk: false
++usesFramework:
++  ids:
++  - 1
++  tag: null
++sdkInfo:
++  minSdkVersion: 21
++  targetSdkVersion: 30
++packageInfo:
++  forcedPackageId: 127
++  renameManifestPackage: null
++versionInfo:
++  versionCode: 14
++  versionName: 9.1
++resourcesAreCompressed: false
++sharedLibrary: false
++sparseResources: false
++doNotCompress:
++- resources.arsc
++- png
 diff --git a/work_merged/res/drawable/rd_check_off.xml b/work_merged/res/drawable/rd_check_off.xml
 new file mode 100644
 index 0000000..6b8f381
