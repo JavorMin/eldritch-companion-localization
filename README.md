@@ -51,6 +51,8 @@ Every screen was rebuilt: a night sky with drifting stars behind Setup and End g
   <br><sub><b>After</b> — Setup, deck table, encounter card.</sub>
 </p>
 
+On Setup each expansion carries its own printed symbol, drawn inverted so the interior detail survives against the night sky, and the EXPANSIONS header has an **All** switch: one tap ticks the whole collection and unfolds the add-on rows — Antarctica board, Cosmic Alignment, Egypt, Litany of Secrets, Dreamlands board — beneath their parents, unticked. Tapping it off leaves Base ticked so *Start* still has a game to start, and the switch flips itself off the moment an expansion is unticked by hand.
+
 <p align="center">
   <img src="docs/exp-en.png" alt="Expedition Deck screen over a sepia world map" width="200">&nbsp;
   <img src="docs/discard-en.png" alt="Discard pile screen with a Remove action" width="200">&nbsp;
@@ -159,7 +161,7 @@ build/
   snapshot_merged.py       regenerate merged.patch from work_merged/
   icon_tint.py             recolours the Elder Sign launcher icon (HSV, alpha-safe)
 CONTEXT.md                 the vocabulary these apps and tickets are written in
-SPEC-bulgarian.md          spec for the Bulgarian build
+SPEC-*.md                  the specs behind each build: Bulgarian, page turn, Setup expansions
 .scratch/*/issues/         the tickets each build was delivered against
 docs/                      screenshots
 ```
