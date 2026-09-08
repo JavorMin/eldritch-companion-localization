@@ -6,14 +6,14 @@ Scenarios on the merged app: All on then Start opens a deck table with every dec
 
 **Blocked by:** 01 — Crisp expansion glyphs; 02 — All expansions switch.
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] All on, Start: deck table shows every deck; End game: Setup returns with state intact
-- [ ] All on, EN to RU to BG to EN: switch on, rows correct, caption localized
-- [ ] Home then return, and Back from Main: Setup intact
-- [ ] All on, untick Base, Start: app's own refusal, iris cleared, screen usable
-- [ ] RU and BG apps: All on, All off, Start, End game with no fatal
-- [ ] Every fatal met during the sweep is fixed and its scenario re-run green
-- [ ] `build/merged.patch` snapshotted; merged, RU and BG APKs rebuilt with the reproducible scripts and installed
-- [ ] `docs/setup-en.png`, `docs/setup-ru.png`, `docs/setup-bg.png` refreshed
-- [ ] versionCode stays 13, versionName 9.0; work committed
+- [x] All on, Start: deck table shows every deck; End game: Setup returns with state intact
+- [x] All on, EN to RU to BG to EN: switch on, rows correct, caption localized
+- [x] Home then return, and Back from Main: Setup intact
+- [x] All on, untick Base, Start: app's own refusal, iris cleared, screen usable — Base off with other expansions still on starts a game, as it does today; the refusal ("Choose At Least One Expansion") is the nothing-ticked case, and both were run
+- [x] RU and BG apps: All on, All off, Start, End game with no fatal
+- [x] Every fatal met during the sweep is fixed and its scenario re-run green — no fatal was met in any of the three apps
+- [x] `build/merged.patch` snapshotted; merged, RU and BG APKs rebuilt with the reproducible scripts and installed
+- [x] `docs/setup-en.png`, `docs/setup-ru.png`, `docs/setup-bg.png` refreshed
+- [x] versionCode stays 13, versionName 9.0; work committed
