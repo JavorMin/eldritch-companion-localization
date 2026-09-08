@@ -498,7 +498,15 @@ public final class SetupFx {
                 ImageView glyph = new ImageView(a);
                 glyph.setImageDrawable(Ui.drawable(a, e[1]));
                 if (!"rd_elder_sign".equals(e[1])) {
-                    glyph.setColorFilter(0xe6e9e9ed, android.graphics.PorterDuff.Mode.SRC_IN);
+                    // The wiki symbols are black glyphs in a white outline; a flat tint floods
+                    // every opaque pixel and loses the interior. Invert instead, as the
+                    // prototype's invert(.9) did: channel' = 233 - 0.9*channel, alpha untouched.
+                    // Glyph black lands on Ui.TEXT, the outline lands near black in the sky.
+                    glyph.setColorFilter(new android.graphics.ColorMatrixColorFilter(new float[]{
+                            -0.9f, 0, 0, 0, 233,
+                            0, -0.9f, 0, 0, 233,
+                            0, 0, -0.9f, 0, 233,
+                            0, 0, 0, 1, 0}));
                 }
                 LinearLayout.LayoutParams glp = Ui.lp(dp(20), dp(20));
                 glp.leftMargin = dp(10);

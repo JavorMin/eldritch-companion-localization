@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 582
+    .line 590
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$lp:Landroid/view/ViewGroup$LayoutParams;
@@ -55,7 +55,7 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .registers 4
 
-    .line 585
+    .line 593
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$lp:Landroid/view/ViewGroup$LayoutParams;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
@@ -70,7 +70,7 @@
 
     iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 586
+    .line 594
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$row:Landroid/view/View;
 
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$lp:Landroid/view/ViewGroup$LayoutParams;
@@ -87,11 +87,11 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 587
+    .line 595
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$row:Landroid/view/View;
 
     invoke-virtual {p1}, Landroid/view/View;->requestLayout()V
 
-    .line 588
+    .line 596
     return-void
 .end method

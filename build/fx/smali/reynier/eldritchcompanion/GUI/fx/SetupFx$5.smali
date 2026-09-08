@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 536
+    .line 544
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->val$key:Ljava/lang/String;
@@ -47,12 +47,12 @@
 .method public onCheckedChanged(Landroid/widget/CompoundButton;Z)V
     .registers 10
 
-    .line 539
+    .line 547
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v0, p1, p2}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$200(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;Z)V
 
-    .line 540
+    .line 548
     invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$300()[[Ljava/lang/String;
 
     move-result-object p1
@@ -68,7 +68,7 @@
 
     aget-object v3, p1, v2
 
-    .line 541
+    .line 549
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->val$key:Ljava/lang/String;
 
     const/4 v5, 0x2
@@ -81,7 +81,7 @@
 
     if-eqz v4, :cond_3d
 
-    .line 542
+    .line 550
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$400(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Ljava/util/Map;
@@ -98,7 +98,7 @@
 
     invoke-static {v4, v5, p2}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$500(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;Z)V
 
-    .line 543
+    .line 551
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$600(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Ljava/util/Map;
@@ -115,13 +115,13 @@
 
     invoke-virtual {v3, p2}, Landroid/widget/CheckBox;->setEnabled(Z)V
 
-    .line 540
+    .line 548
     :cond_3d
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_c
 
-    .line 546
+    .line 554
     :cond_40
     return-void
 .end method

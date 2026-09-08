@@ -25,7 +25,7 @@
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;)V
     .registers 2
 
-    .line 650
+    .line 658
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 653
+    .line 661
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;
 
     iget-object v0, v0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$content:Landroid/view/ViewGroup;
@@ -52,7 +52,7 @@
     :goto_a
     if-ltz v0, :cond_22
 
-    .line 654
+    .line 662
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;
 
     iget-object v1, v1, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$content:Landroid/view/ViewGroup;
@@ -65,25 +65,25 @@
 
     if-eqz v1, :cond_1f
 
-    .line 655
+    .line 663
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;
 
     iget-object v1, v1, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$content:Landroid/view/ViewGroup;
 
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeViewAt(I)V
 
-    .line 653
+    .line 661
     :cond_1f
     add-int/lit8 v0, v0, -0x1
 
     goto :goto_a
 
-    .line 658
+    .line 666
     :cond_22
     const/4 v0, 0x0
 
     sput-boolean v0, Lreynier/eldritchcompanion/GUI/fx/Ui;->irisPending:Z
 
-    .line 659
+    .line 667
     return-void
 .end method

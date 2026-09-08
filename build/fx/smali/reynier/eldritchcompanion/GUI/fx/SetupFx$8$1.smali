@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 628
+    .line 636
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8$1;->val$v:Landroid/view/View;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 3
 
-    .line 631
+    .line 639
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;
 
     iget-object v0, v0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
@@ -56,6 +56,6 @@
 
     invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$700(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;)V
 
-    .line 632
+    .line 640
     return-void
 .end method

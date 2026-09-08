@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 642
+    .line 650
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$v:Landroid/view/View;
@@ -51,12 +51,12 @@
 .method public run()V
     .registers 5
 
-    .line 645
+    .line 653
     const/4 v0, 0x1
 
     sput-boolean v0, Lreynier/eldritchcompanion/GUI/fx/Ui;->irisPending:Z
 
-    .line 646
+    .line 654
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$800(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
@@ -69,7 +69,7 @@
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/Setup;->startGame(Landroid/view/View;)V
 
-    .line 647
+    .line 655
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$800(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
@@ -80,7 +80,7 @@
 
     invoke-virtual {v0, v1, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
 
-    .line 650
+    .line 658
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9;->val$content:Landroid/view/ViewGroup;
 
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/SetupFx$9$1;
@@ -91,6 +91,6 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/ViewGroup;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 661
+    .line 669
     return-void
 .end method
