@@ -40,8 +40,8 @@ Version **9.0**, minimum **Android 5.0** (API 21). Side-load only.
 Every screen was rebuilt: a night sky with drifting stars behind Setup and End game, the chosen Ancient One's art in the header, decks as tiles carrying their real encounter-back art, and the drawn card as the one light object on screen — parchment, round station thumbnails, a serif display face.
 
 <p align="center">
-  <img src="docs/game-bg.png" alt="The original 2014 interface: a column of flat coloured buttons" width="200">
-  <br><sub><b>Before</b> — the shipped interface, here already localized.</sub>
+  <img src="docs/game-en.png" alt="The original 2014 interface: a column of flat coloured buttons" width="200">
+  <br><sub><b>Before</b> — the shipped English app, untouched.</sub>
 </p>
 
 <p align="center">
