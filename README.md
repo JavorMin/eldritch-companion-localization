@@ -166,11 +166,8 @@ build/
   build_lang.ps1           reproducible RU / BG build
   snapshot_merged.py       regenerate merged.patch from work_merged/
   icon_tint.py             recolours the Elder Sign launcher icon (HSV, alpha-safe)
-docs/
-  screenshots/             every screen, in all three languages
-  specs/                   the spec behind each build: Bulgarian, page turn, Setup expansions
-  tickets/                 the tickets each build was delivered against, one folder per build
-CONTEXT.md                 the vocabulary these apps and tickets are written in
+docs/screenshots/          every screen, in all three languages
+CONTEXT.md                 the vocabulary these apps are written in
 ```
 
 Everything else in the tree is regenerable and gitignored: the `work*/` decompiles, the

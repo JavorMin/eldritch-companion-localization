@@ -1,7 +1,7 @@
 # CONTEXT
 
 Domain vocabulary for the Eldritch Companion localization and redesign work. Use these words in
-code, commits, tickets and UI copy; the *Avoid* entries are terms that were in circulation and
+code, commits and UI copy; the *Avoid* entries are terms that were in circulation and
 turned out to be ambiguous.
 
 ## The apps
