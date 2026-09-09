@@ -5,7 +5,7 @@
 **Status:** open
 
 > No project issue tracker is configured (no git remote). Published as a repo file, like
-> `SPEC-page-turn-portrait.md`.
+> `docs/specs/page-turn-portrait.md`.
 
 ## Problem Statement
 

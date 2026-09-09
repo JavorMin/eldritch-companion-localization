@@ -3,9 +3,9 @@
 
     python build/redesign/art_stage.py
 
-Sources, both outside the build:
-  design/DDesign_handoff_eldritch_companion/prototype/assets/  - the approved prototype
-  design/wiki-assets/images/                                   - eldritchhorror.fandom.com
+Sources, kept out of git (154 MB) - only the staged output in res/ is committed:
+  build/redesign/source/DDesign_handoff_eldritch_companion/prototype/assets/  - the approved prototype
+  build/redesign/source/wiki-assets/images/                                   - eldritchhorror.fandom.com
 
 The prototype ships seven of the sixteen Ancient Ones; the rest come from the wiki at the
 same dimensions (260x163 hero, 115x115 portrait), so the picker is uniform. Both sets are
@@ -19,8 +19,8 @@ import shutil
 import sys
 from pathlib import Path
 
-PROTO = Path("design/DDesign_handoff_eldritch_companion/prototype/assets")
-WIKI = Path("design/wiki-assets/images")
+PROTO = Path("build/redesign/source/DDesign_handoff_eldritch_companion/prototype/assets")
+WIKI = Path("build/redesign/source/wiki-assets/images")
 OUT = Path("build/redesign/res/drawable-nodpi")
 
 # Ancient One key -> wiki file stem (`<stem>.png` hero, `<stem>_small.png` portrait).

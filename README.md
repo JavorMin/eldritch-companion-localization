@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icons.png" alt="Four launcher icons: English (blue), Russian (red), Bulgarian (green), multi-language (purple)" width="520">
+  <img src="docs/screenshots/icons.png" alt="Four launcher icons: English (blue), Russian (red), Bulgarian (green), multi-language (purple)" width="520">
 </p>
 
 <h1 align="center">Eldritch Companion · Localization &amp; Redesign</h1>
@@ -43,30 +43,30 @@ The target matters: Android 15 and later refuse to install anything targeting be
 Every screen was rebuilt: a night sky with drifting stars behind Setup and End game, the chosen Ancient One's art in the header, decks as tiles carrying their real encounter-back art, and the drawn card as the one light object on screen — parchment, round station thumbnails, a serif display face.
 
 <p align="center">
-  <img src="docs/game-en.png" alt="The original 2014 interface: a column of flat coloured buttons" width="200">
+  <img src="docs/screenshots/game-en.png" alt="The original 2014 interface: a column of flat coloured buttons" width="200">
   <br><sub><b>Before</b> — the shipped English app, untouched.</sub>
 </p>
 
 <p align="center">
-  <img src="docs/setup-en.png" alt="Setup: Ancient One portrait picker over a night sky" width="200">&nbsp;
-  <img src="docs/main-en.png" alt="Deck table: two-column grid of art tiles" width="200">&nbsp;
-  <img src="docs/card-en.png" alt="Card screen: three stations on parchment" width="200">
+  <img src="docs/screenshots/setup-en.png" alt="Setup: Ancient One portrait picker over a night sky" width="200">&nbsp;
+  <img src="docs/screenshots/main-en.png" alt="Deck table: two-column grid of art tiles" width="200">&nbsp;
+  <img src="docs/screenshots/card-en.png" alt="Card screen: three stations on parchment" width="200">
   <br><sub><b>After</b> — Setup, deck table, encounter card.</sub>
 </p>
 
 On Setup each expansion carries its own printed symbol, drawn inverted so the interior detail survives against the night sky, and the EXPANSIONS header has an **All** switch: one tap ticks the whole collection and unfolds the add-on rows — Antarctica board, Cosmic Alignment, Egypt, Litany of Secrets, Dreamlands board — beneath their parents, unticked. Tapping it off leaves Base ticked so *Start* still has a game to start, and the switch flips itself off the moment an expansion is unticked by hand.
 
 <p align="center">
-  <img src="docs/exp-en.png" alt="Expedition Deck screen over a sepia world map" width="200">&nbsp;
-  <img src="docs/discard-en.png" alt="Discard pile screen with a Remove action" width="200">&nbsp;
-  <img src="docs/end-en.png" alt="Full-screen End game confirmation" width="200">
+  <img src="docs/screenshots/exp-en.png" alt="Expedition Deck screen over a sepia world map" width="200">&nbsp;
+  <img src="docs/screenshots/discard-en.png" alt="Discard pile screen with a Remove action" width="200">&nbsp;
+  <img src="docs/screenshots/end-en.png" alt="Full-screen End game confirmation" width="200">
   <br><sub>Expedition Deck, discard pile, End game.</sub>
 </p>
 
 The **Expedition Deck** screen (the pencil on the Expedition tile) replaces the old Remove Expedition list: pick a location and set it as the next expedition, remove its cards, or return removed cards to the deck. Single-encounter decks — Gate, Research, Expedition, Mystic Ruins, Dream-Quest, Disaster, Devastation — get a centred title-and-paragraph card instead of the three-station layout:
 
 <p align="center">
-  <img src="docs/card-single.png" alt="A Gate card: centred title, pass and fail paragraphs" width="200">
+  <img src="docs/screenshots/card-single.png" alt="A Gate card: centred title, pass and fail paragraphs" width="200">
 </p>
 
 Motion carries the same idea: tiles deal in with a stagger, a press squashes the tile and releases a pulse ring, Start closes an iris to black and opens on the deck table, cards flip in and drop away on discard.
@@ -76,29 +76,29 @@ Motion carries the same idea: tiles deal in with a stagger, a press squashes the
 The merged build adds a **language footer** to every screen. Tapping EN / RU / BG re-translates the current card and every deck in place — discard piles and draw order survive — and the screen reveals itself again through an Elder Sign glyph.
 
 <p align="center">
-  <img src="docs/setup-en.png" alt="Setup screen in English" width="200">&nbsp;
-  <img src="docs/setup-ru.png" alt="The same screen after tapping RU" width="200">&nbsp;
-  <img src="docs/setup-bg.png" alt="The same screen after tapping BG" width="200">
+  <img src="docs/screenshots/setup-en.png" alt="Setup screen in English" width="200">&nbsp;
+  <img src="docs/screenshots/setup-ru.png" alt="The same screen after tapping RU" width="200">&nbsp;
+  <img src="docs/screenshots/setup-bg.png" alt="The same screen after tapping BG" width="200">
   <br><sub>The same Setup screen, switched with the footer: EN → RU → BG.</sub>
 </p>
 
 The **Elder Sign terms toggle** next to the footer on the card screen chooses between localized and original English game terms — skill words such as LORE / WILL, card types, conditions — so you can match whichever physical edition is on the table. In Russian and Bulgarian a **Book** button appears beside them and opens a glossary panel explaining the bracket tokens on the card in front of you.
 
 <p align="center">
-  <img src="docs/card-ru.png" alt="Encounter card in Russian" width="200">&nbsp;
-  <img src="docs/card-bg.png" alt="The same card in Bulgarian with localized skill words" width="200">&nbsp;
-  <img src="docs/card-bg-off.png" alt="The same Bulgarian card keeping the English skill words" width="200">
+  <img src="docs/screenshots/card-ru.png" alt="Encounter card in Russian" width="200">&nbsp;
+  <img src="docs/screenshots/card-bg.png" alt="The same card in Bulgarian with localized skill words" width="200">&nbsp;
+  <img src="docs/screenshots/card-bg-off.png" alt="The same Bulgarian card keeping the English skill words" width="200">
   <br><sub>One encounter card re-translated in place. Right: Bulgarian prose with the terms toggle off, keeping the English <code>[LORE + 1]</code> tokens.</sub>
 </p>
 
-`docs/` holds the deck table, Expedition Deck, discard pile and End game screens in all three languages too.
+`docs/screenshots/` holds the deck table, Expedition Deck, discard pile and End game screens in all three languages too.
 
 The RU and BG apps are the same screens in one language: no footer, no terms toggle, glossary panel still there.
 
 <p align="center">
-  <img src="docs/port-ru.png" alt="The Russian app: setup, deck table, card, expedition deck, end game" width="760">
+  <img src="docs/screenshots/port-ru.png" alt="The Russian app: setup, deck table, card, expedition deck, end game" width="760">
   <br>
-  <img src="docs/port-bg.png" alt="The Bulgarian app: the same five screens" width="760">
+  <img src="docs/screenshots/port-bg.png" alt="The Bulgarian app: the same five screens" width="760">
   <br><sub>The single-language builds: Russian above, Bulgarian below.</sub>
 </p>
 
@@ -144,6 +144,8 @@ The single-language builds have no patch: the shipped RU/BG APK is the source of
 ## Repository layout
 
 ```
+eldritchCompanion*.apk     the four built apps - and the input the RU/BG builds decompile
+apktool.jar                the decompiler, not in the repo: fetch it (see Build)
 build/
   cards_pipeline.py        extract / reinject / validate card XML   (the core seam)
   validate_variants.py     builds all five card files and gates them
@@ -157,17 +159,24 @@ build/
   redesign_apply.py        drops the fx layer and its resources into any decompiled tree
   redesign/res/            the staged wiki art the redesigned screens draw
   redesign/art_stage.py    crops and tints the wiki scans into it
+  redesign/source/         the design kit and wiki scans art_stage.py crops (not in the repo)
   customize_expedition.py  Expedition Deck screen applied to any decompiled tree
   merged.patch             everything the merged app changes vs. the English decompile
   build_merged.ps1         reproducible merged build
   build_lang.ps1           reproducible RU / BG build
   snapshot_merged.py       regenerate merged.patch from work_merged/
   icon_tint.py             recolours the Elder Sign launcher icon (HSV, alpha-safe)
+docs/
+  screenshots/             every screen, in all three languages
+  specs/                   the spec behind each build: Bulgarian, page turn, Setup expansions
+  tickets/                 the tickets each build was delivered against, one folder per build
 CONTEXT.md                 the vocabulary these apps and tickets are written in
-SPEC-*.md                  the specs behind each build: Bulgarian, page turn, Setup expansions
-.scratch/*/issues/         the tickets each build was delivered against
-docs/                      screenshots
 ```
+
+Everything else in the tree is regenerable and gitignored: the `work*/` decompiles, the
+unsigned and aligned APKs under `build/`, `build/fx/out/`. Delete any of them and the next
+build makes them again. The three keystores are the exception - they are gitignored because
+they are secrets, and losing one means that app can never be updated in place again.
 
 ## Constraints worth knowing
 

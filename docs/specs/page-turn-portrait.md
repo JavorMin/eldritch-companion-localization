@@ -1,7 +1,7 @@
 # Spec: Page-turn card entrance, portrait lock, crash triage
 
 > No project issue tracker is configured (no git remote). This spec is published as
-> a repo file, like `SPEC-bulgarian.md`.
+> a repo file, like `docs/specs/bulgarian.md`.
 
 ## Problem Statement
 

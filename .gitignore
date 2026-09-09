@@ -32,4 +32,7 @@ Eldritch Companion app design.zip
 
 # Claude Design kit + fan-wiki image scrape (154 MB) - inputs to
 # build/redesign/art_stage.py only; its output in build/redesign/res/ is what the build uses.
-design/
+build/redesign/source/
+
+# Temp dump from build/fix_latin_leaks.py
+.scratch_leaks.json
