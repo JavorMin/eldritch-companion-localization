@@ -71,6 +71,27 @@ The **Expedition Deck** screen (the pencil on the Expedition tile) replaces the 
 
 Motion carries the same idea: tiles deal in with a stagger, a press squashes the tile and releases a pulse ring, Start closes an iris to black and opens on the deck table, cards flip in and drop away on discard.
 
+## Tablets
+
+Phones stay portrait; a tablet (600 dp or more on its short side) turns with the device and lays every screen out for it. On its side, the Ancient One art moves into a side panel down the left that carries the screen's title, its actions and the language footer: Setup shows every Ancient One at once in a grid with the expansions in two columns, the deck table runs four columns, a region card sets its three stations side by side, and the Expedition Deck lists its order in two columns beside the active expedition.
+
+<p align="center">
+  <img src="docs/screenshots/tablet-setup.png" alt="Tablet Setup: Ancient One art in a side panel, portrait grid and two expansion columns" width="380">&nbsp;
+  <img src="docs/screenshots/tablet-main.png" alt="Tablet deck table: four columns of deck tiles beside the Ancient One panel" width="380">
+  <br>
+  <img src="docs/screenshots/tablet-card.png" alt="Tablet card screen: three stations side by side on a parchment sheet" width="380">&nbsp;
+  <img src="docs/screenshots/tablet-exp.png" alt="Tablet Expedition Deck: active expedition beside a two-column deck order" width="380">
+  <br><sub>A tablet on its side: Setup, deck table, encounter card, Expedition Deck.</sub>
+</p>
+
+Held upright, a tablet keeps the phone's layout with room to breathe: three deck columns, and the card as a parchment sheet on the dark table with its prose held to a readable width.
+
+<p align="center">
+  <img src="docs/screenshots/tablet-port-main.png" alt="Upright tablet deck table: three columns under the Ancient One header" width="250">&nbsp;
+  <img src="docs/screenshots/tablet-port-card.png" alt="Upright tablet Gate card: centred prose on a parchment sheet" width="250">
+  <br><sub>Upright: the deck table and a Gate card.</sub>
+</p>
+
 ## Three languages, switched mid-game
 
 The merged build adds a **language footer** to every screen. Tapping EN / RU / BG re-translates the current card and every deck in place — discard piles and draw order survive — and the screen reveals itself again through an Elder Sign glyph.
