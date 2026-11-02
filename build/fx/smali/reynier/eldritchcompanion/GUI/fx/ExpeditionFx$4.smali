@@ -28,18 +28,31 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;Ljava/lang/String;Landroid/widget/Button;)V
     .registers 4
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010,
+            0x1010
+        }
+        names = {
+            null,
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 472
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
-
+    .line 566
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->val$name:Ljava/lang/String;
 
     iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->val$handler:Landroid/widget/Button;
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -51,7 +64,7 @@
 .method public run()V
     .registers 5
 
-    .line 475
+    .line 569
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$400(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/widget/TextView;
@@ -62,10 +75,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 476
+    .line 570
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$500(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/widget/ImageView;
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
+
+    invoke-static {v1}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$500(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/widget/ImageView;
 
     move-result-object v1
 
@@ -73,7 +88,7 @@
 
     invoke-static {v0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$600(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;Landroid/widget/ImageView;Ljava/lang/String;)V
 
-    .line 477
+    .line 571
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$700(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/view/View;
@@ -96,7 +111,7 @@
 
     invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->ring(Landroid/view/View;F)V
 
-    .line 478
+    .line 572
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$700(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)Landroid/view/View;
@@ -105,12 +120,14 @@
 
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4$1;
 
-    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4$1;-><init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;)V
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;->val$handler:Landroid/widget/Button;
+
+    invoke-direct {v1, p0, v2}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4$1;-><init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$4;Landroid/widget/Button;)V
 
     const-wide/16 v2, 0x208
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 484
+    .line 578
     return-void
 .end method

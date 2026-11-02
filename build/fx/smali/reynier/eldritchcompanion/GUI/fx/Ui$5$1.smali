@@ -20,12 +20,38 @@
 # instance fields
 .field final synthetic this$0:Lreynier/eldritchcompanion/GUI/fx/Ui$5;
 
+.field final synthetic val$action:Ljava/lang/Runnable;
+
+.field final synthetic val$pending:[Z
+
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/Ui$5;)V
-    .registers 2
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/Ui$5;[ZLjava/lang/Runnable;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010,
+            0x1010
+        }
+        names = {
+            null,
+            null,
+            null
+        }
+    .end annotation
 
-    .line 269
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 300
+    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5$1;->val$pending:[Z
+
+    iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5$1;->val$action:Ljava/lang/Runnable;
+
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Ui$5;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,22 +64,18 @@
 .method public run()V
     .registers 3
 
-    .line 272
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Ui$5;
-
-    iget-object v0, v0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$pending:[Z
+    .line 303
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5$1;->val$pending:[Z
 
     const/4 v1, 0x0
 
     aput-boolean v1, v0, v1
 
-    .line 273
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/Ui$5;
-
-    iget-object v0, v0, Lreynier/eldritchcompanion/GUI/fx/Ui$5;->val$action:Ljava/lang/Runnable;
+    .line 304
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$5$1;->val$action:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    .line 274
+    .line 305
     return-void
 .end method

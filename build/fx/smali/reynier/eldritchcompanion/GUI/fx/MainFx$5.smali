@@ -26,16 +26,27 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/MainFx;Landroid/widget/Button;)V
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 617
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
-
+    .line 708
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$5;->val$b:Landroid/widget/Button;
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$5;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,11 +58,11 @@
 .method public run()V
     .registers 2
 
-    .line 620
+    .line 711
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$5;->val$b:Landroid/widget/Button;
 
     invoke-virtual {v0}, Landroid/widget/Button;->performClick()Z
 
-    .line 621
+    .line 712
     return-void
 .end method

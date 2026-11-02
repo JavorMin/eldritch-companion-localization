@@ -28,18 +28,31 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/MainFx;Landroid/view/ViewGroup;Landroid/view/ViewGroup;)V
     .registers 4
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010,
+            0x1010
+        }
+        names = {
+            null,
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 216
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
-
+    .line 251
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->val$seg:Landroid/view/ViewGroup;
 
     iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->val$content:Landroid/view/ViewGroup;
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/MainFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -51,18 +64,18 @@
 .method public run()V
     .registers 3
 
-    .line 219
+    .line 254
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->val$seg:Landroid/view/ViewGroup;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->segmented(Landroid/view/ViewGroup;)V
 
-    .line 220
+    .line 255
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->val$seg:Landroid/view/ViewGroup;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$1;->val$content:Landroid/view/ViewGroup;
 
     invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->arm(Landroid/view/ViewGroup;Landroid/view/View;)V
 
-    .line 221
+    .line 256
     return-void
 .end method

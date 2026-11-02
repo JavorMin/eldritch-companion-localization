@@ -26,16 +26,27 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/widget/CheckBox;)V
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 622
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
-
+    .line 741
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$cb:Landroid/widget/CheckBox;
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 626
+    .line 745
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$cb:Landroid/widget/CheckBox;
 
     invoke-virtual {p1}, Landroid/widget/CheckBox;->isEnabled()Z
@@ -56,12 +67,12 @@
 
     if-eqz p1, :cond_d
 
-    .line 627
+    .line 746
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$6;->val$cb:Landroid/widget/CheckBox;
 
     invoke-virtual {p1}, Landroid/widget/CheckBox;->performClick()Z
 
-    .line 629
+    .line 748
     :cond_d
     return-void
 .end method

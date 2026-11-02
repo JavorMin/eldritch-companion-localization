@@ -24,6 +24,8 @@
 
 .field private static final KICKER_TAG:Ljava/lang/String; = "rd_kicker"
 
+.field private static final MEASURE_DP:I = 0x258
+
 .field private static final PANEL_BG:I = 0x148a7a5a
 
 .field private static final PANEL_INK:I = -0xb5c0d0
@@ -33,6 +35,10 @@
 .field private static final PASS:Ljava/lang/String; = "PASS"
 
 .field private static final RULE:I = -0x7585a6
+
+.field private static final SHEET_MARGIN_DP:I = 0x1c
+
+.field private static final SHEET_RADIUS_DP:I = 0xe
 
 
 # instance fields
@@ -62,11 +68,15 @@
 
 .field private pager:Landroid/support/v4/view/ViewPager;
 
+.field private final rail:Z
+
 .field private final reduced:Z
 
 .field private running:Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
 .field private shuffleBtn:Landroid/widget/TextView;
+
+.field private final tablet:Z
 
 .field private termsMap:Ljava/lang/String;
 
@@ -81,12 +91,16 @@
 .method static constructor <clinit>()V
     .registers 20
 
-    .line 95
+    .line 96
     const/16 v0, 0x15
 
     new-array v0, v0, [Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    new-instance v10, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    const/4 v9, 0x0
 
     const-string v2, "AMERICAS"
 
@@ -100,237 +114,257 @@
 
     const v7, 0x3e8f5c29    # 0.28f
 
-    const/high16 v8, 0x3f800000    # 1.0f
-
-    const/4 v9, 0x0
-
-    move-object v1, v10
-
     invoke-direct/range {v1 .. v9}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    const/4 v1, 0x0
-
-    aput-object v10, v0, v1
-
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    const-string v12, "EUROPE"
-
-    const-string v13, "rd_deck_europe"
-
-    const-string v14, "europe"
-
-    const/16 v15, -0x5bb9
-
-    const/16 v16, 0xbe
-
-    const v17, 0x3e8f5c29    # 0.28f
-
-    const/high16 v18, 0x3f800000    # 1.0f
-
-    const/16 v19, 0x0
-
-    move-object v11, v1
-
-    invoke-direct/range {v11 .. v19}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
-
-    const/4 v2, 0x1
+    const/4 v2, 0x0
 
     aput-object v1, v0, v2
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    const-string v4, "ASIA"
-
-    const-string v5, "rd_deck_asia"
-
-    const-string v6, "asia"
-
-    const v7, -0x3f8201
-
-    const/16 v8, 0xbe
-
-    const v9, 0x3e8f5c29    # 0.28f
+    new-instance v3, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
     const/high16 v10, 0x3f800000    # 1.0f
 
     const/4 v11, 0x0
 
-    move-object v3, v1
+    const-string v4, "EUROPE"
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const-string v5, "rd_deck_europe"
 
-    const/4 v2, 0x2
+    const-string v6, "europe"
 
-    aput-object v1, v0, v2
-
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    const-string v4, "GENERAL"
-
-    const-string v5, "rd_deck_general"
-
-    const-string v6, "general"
-
-    const v7, -0x161613
-
-    const/high16 v9, 0x3e800000    # 0.25f
-
-    move-object v3, v1
-
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
-
-    const/4 v2, 0x3
-
-    aput-object v1, v0, v2
-
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    const-string v4, "ANTARCTICA-WEST"
-
-    const-string v5, "rd_deck_ant_west"
-
-    const-string v6, "mountain"
-
-    const v7, -0x2b4c29
-
-    const v9, 0x3e8f5c29    # 0.28f
-
-    move-object v3, v1
-
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
-
-    const/4 v2, 0x4
-
-    aput-object v1, v0, v2
-
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    const-string v4, "ANTARCTICA-EAST"
-
-    const-string v5, "rd_deck_ant_east"
-
-    const-string v6, "outpost"
-
-    const v7, -0x2b4cd2
-
-    move-object v3, v1
-
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
-
-    const/4 v2, 0x5
-
-    aput-object v1, v0, v2
-
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    const-string v4, "ANTARCTICA-RESEARCH"
-
-    const-string v5, "rd_deck_ant_research"
-
-    const-string v6, "ant_research"
-
-    const v7, -0x1f75b6
-
-    const/16 v8, 0x118
-
-    const v9, 0x3ecccccd    # 0.4f
-
-    const v10, 0x3e99999a    # 0.3f
-
-    move-object v3, v1
-
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
-
-    const/4 v2, 0x6
-
-    aput-object v1, v0, v2
-
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    const-string v4, "AFRICA"
-
-    const-string v5, "rd_deck_africa"
-
-    const-string v6, "africa"
-
-    const v7, -0x2665c6
+    const/16 v7, -0x5bb9
 
     const/16 v8, 0xbe
 
     const v9, 0x3e8f5c29    # 0.28f
 
-    const/high16 v10, 0x3f800000    # 1.0f
-
-    move-object v3, v1
-
     invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    const/4 v2, 0x7
+    const/4 v1, 0x1
 
-    aput-object v1, v0, v2
+    aput-object v3, v0, v1
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    new-instance v4, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    const-string v4, "EGYPT"
+    const/high16 v11, 0x3f800000    # 1.0f
 
-    const-string v5, "rd_deck_egypt"
+    const/4 v12, 0x0
 
-    const-string v6, "egypt"
+    const-string v5, "ASIA"
 
-    const v7, -0xfa9b2
+    const-string v6, "rd_deck_asia"
 
-    move-object v3, v1
+    const-string v7, "asia"
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const v8, -0x3f8201
 
-    const/16 v2, 0x8
+    const/16 v9, 0xbe
 
-    aput-object v1, v0, v2
+    const v10, 0x3e8f5c29    # 0.28f
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    invoke-direct/range {v4 .. v12}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    const-string v4, "DREAMLANDS"
+    const/4 v1, 0x2
 
-    const-string v5, "rd_deck_dreamlands"
+    aput-object v4, v0, v1
 
-    const-string v6, "dreamlands"
+    new-instance v5, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    const v7, -0x4323b3
+    const/high16 v12, 0x3f800000    # 1.0f
 
-    move-object v3, v1
+    const/4 v13, 0x0
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const-string v6, "GENERAL"
 
-    const/16 v2, 0x9
+    const-string v7, "rd_deck_general"
 
-    aput-object v1, v0, v2
+    const-string v8, "general"
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const v9, -0x161613
 
-    const-string v4, "GATE"
+    const/16 v10, 0xbe
 
-    const-string v5, "rd_deck_gate"
+    const/high16 v11, 0x3e800000    # 0.25f
 
-    const-string v6, "gate"
+    invoke-direct/range {v5 .. v13}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    const v7, -0x6e7b27
+    const/4 v1, 0x3
 
-    const/16 v8, 0x12c
+    aput-object v5, v0, v1
 
-    const v9, 0x3ee66666    # 0.45f
+    new-instance v6, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    const/4 v14, 0x0
+
+    const-string v7, "ANTARCTICA-WEST"
+
+    const-string v8, "rd_deck_ant_west"
+
+    const-string v9, "mountain"
+
+    const v10, -0x2b4c29
+
+    const/16 v11, 0xbe
+
+    const v12, 0x3e8f5c29    # 0.28f
+
+    invoke-direct/range {v6 .. v14}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+
+    const/4 v1, 0x4
+
+    aput-object v6, v0, v1
+
+    new-instance v7, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const/high16 v14, 0x3f800000    # 1.0f
+
+    const/4 v15, 0x0
+
+    const-string v8, "ANTARCTICA-EAST"
+
+    const-string v9, "rd_deck_ant_east"
+
+    const-string v10, "outpost"
+
+    const v11, -0x2b4cd2
+
+    const/16 v12, 0xbe
+
+    const v13, 0x3e8f5c29    # 0.28f
+
+    invoke-direct/range {v7 .. v15}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+
+    const/4 v1, 0x5
+
+    aput-object v7, v0, v1
+
+    new-instance v8, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const v15, 0x3e99999a    # 0.3f
+
+    const/16 v16, 0x0
+
+    const-string v9, "ANTARCTICA-RESEARCH"
+
+    const-string v10, "rd_deck_ant_research"
+
+    const-string v11, "ant_research"
+
+    const v12, -0x1f75b6
+
+    const/16 v13, 0x118
+
+    const v14, 0x3ecccccd    # 0.4f
+
+    invoke-direct/range {v8 .. v16}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+
+    const/4 v1, 0x6
+
+    aput-object v8, v0, v1
+
+    new-instance v9, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const/high16 v16, 0x3f800000    # 1.0f
+
+    const/16 v17, 0x0
+
+    const-string v10, "AFRICA"
+
+    const-string v11, "rd_deck_africa"
+
+    const-string v12, "africa"
+
+    const v13, -0x2665c6
+
+    const/16 v14, 0xbe
+
+    const v15, 0x3e8f5c29    # 0.28f
+
+    invoke-direct/range {v9 .. v17}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+
+    const/4 v1, 0x7
+
+    aput-object v9, v0, v1
+
+    new-instance v10, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const/high16 v17, 0x3f800000    # 1.0f
+
+    const/16 v18, 0x0
+
+    const-string v11, "EGYPT"
+
+    const-string v12, "rd_deck_egypt"
+
+    const-string v13, "egypt"
+
+    const v14, -0xfa9b2
+
+    const/16 v15, 0xbe
+
+    const v16, 0x3e8f5c29    # 0.28f
+
+    invoke-direct/range {v10 .. v18}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+
+    const/16 v1, 0x8
+
+    aput-object v10, v0, v1
+
+    new-instance v11, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const/high16 v18, 0x3f800000    # 1.0f
+
+    const/16 v19, 0x0
+
+    const-string v12, "DREAMLANDS"
+
+    const-string v13, "rd_deck_dreamlands"
+
+    const-string v14, "dreamlands"
+
+    const v15, -0x4323b3
+
+    const/16 v16, 0xbe
+
+    const v17, 0x3e8f5c29    # 0.28f
+
+    invoke-direct/range {v11 .. v19}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+
+    const/16 v1, 0x9
+
+    aput-object v11, v0, v1
+
+    new-instance v2, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const/high16 v9, 0x3f000000    # 0.5f
+
+    const/4 v10, 0x0
+
+    const-string v3, "GATE"
+
+    const-string v4, "rd_deck_gate"
+
+    const-string v5, "gate"
+
+    const v6, -0x6e7b27
+
+    const/16 v7, 0x12c
+
+    const v8, 0x3ee66666    # 0.45f
+
+    invoke-direct/range {v2 .. v10}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+
+    const/16 v1, 0xa
+
+    aput-object v2, v0, v1
+
+    new-instance v3, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
     const/high16 v10, 0x3f000000    # 0.5f
 
-    move-object v3, v1
-
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
-
-    const/16 v2, 0xa
-
-    aput-object v1, v0, v2
-
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/4 v11, 0x1
 
     const-string v4, "EXPEDITION"
 
@@ -344,217 +378,223 @@
 
     const v9, 0x3e99999a    # 0.3f
 
-    const/4 v11, 0x1
-
-    move-object v3, v1
-
     invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    const/16 v2, 0xb
+    const/16 v1, 0xb
 
-    aput-object v1, v0, v2
+    aput-object v3, v0, v1
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    new-instance v4, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    const-string v4, "RESEARCH"
+    const v11, 0x3f19999a    # 0.6f
 
-    const-string v5, "rd_deck_research"
+    const/4 v12, 0x0
 
-    const-string v6, "research"
+    const-string v5, "RESEARCH"
 
-    const v7, -0x161613
+    const-string v6, "rd_deck_research"
 
-    const/16 v8, 0x118
+    const-string v7, "research"
 
-    const v9, 0x3ecccccd    # 0.4f
+    const v8, -0x161613
 
-    const v10, 0x3f19999a    # 0.6f
+    const/16 v9, 0x118
 
-    const/4 v11, 0x0
+    const v10, 0x3ecccccd    # 0.4f
 
-    move-object v3, v1
+    invoke-direct/range {v4 .. v12}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const/16 v1, 0xc
 
-    const/16 v2, 0xc
+    aput-object v4, v0, v1
 
-    aput-object v1, v0, v2
+    new-instance v5, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const v12, 0x3e6147ae    # 0.22f
 
-    const-string v4, "MYSTIC_RUINS"
+    const/4 v13, 0x0
 
-    const-string v5, "rd_deck_mystic"
+    const-string v6, "MYSTIC_RUINS"
 
-    const-string v6, "mystic_ruins"
+    const-string v7, "rd_deck_mystic"
 
-    const v7, -0xb07201
+    const-string v8, "mystic_ruins"
 
-    const/16 v8, 0xaa
+    const v9, -0xb07201
 
-    const v9, 0x3eb33333    # 0.35f
+    const/16 v10, 0xaa
 
-    const v10, 0x3e6147ae    # 0.22f
+    const v11, 0x3eb33333    # 0.35f
 
-    move-object v3, v1
+    invoke-direct/range {v5 .. v13}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const/16 v1, 0xd
 
-    const/16 v2, 0xd
+    aput-object v5, v0, v1
 
-    aput-object v1, v0, v2
+    new-instance v6, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/high16 v13, 0x3f000000    # 0.5f
 
-    const-string v4, "DREAM-QUEST"
+    const/4 v14, 0x1
 
-    const-string v5, "rd_deck_dreamq"
+    const-string v7, "DREAM-QUEST"
 
-    const-string v6, "dream_quest"
+    const-string v8, "rd_deck_dreamq"
 
-    const v7, -0xf8530
+    const-string v9, "dream_quest"
 
-    const/16 v8, 0x104
+    const v10, -0xf8530
 
-    const/high16 v10, 0x3f000000    # 0.5f
+    const/16 v11, 0x104
 
-    const/4 v11, 0x1
+    const v12, 0x3eb33333    # 0.35f
 
-    move-object v3, v1
+    invoke-direct/range {v6 .. v14}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const/16 v1, 0xe
 
-    const/16 v2, 0xe
+    aput-object v6, v0, v1
 
-    aput-object v1, v0, v2
+    new-instance v7, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/high16 v14, 0x3f000000    # 0.5f
 
-    const-string v4, "DISASTER"
+    const/4 v15, 0x0
 
-    const-string v5, "rd_deck_disaster"
+    const-string v8, "DISASTER"
 
-    const-string v6, "disaster"
+    const-string v9, "rd_deck_disaster"
 
-    const v7, -0x1fd7d1
+    const-string v10, "disaster"
 
-    const/16 v8, 0x140
+    const v11, -0x1fd7d1
 
-    const/high16 v9, 0x3f000000    # 0.5f
+    const/16 v12, 0x140
 
-    const/4 v11, 0x0
+    invoke-direct/range {v7 .. v15}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    move-object v3, v1
+    const/16 v1, 0xf
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    aput-object v7, v0, v1
 
-    const/16 v2, 0xf
+    new-instance v8, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    aput-object v1, v0, v2
+    const/high16 v15, 0x3f800000    # 1.0f
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/16 v16, 0x0
 
-    const-string v4, "DEVASTATION"
+    const-string v9, "DEVASTATION"
 
-    const-string v5, "rd_deck_devastation"
+    const-string v10, "rd_deck_devastation"
 
-    const-string v6, "devastation"
+    const-string v11, "devastation"
 
-    const v7, -0x175789
+    const v12, -0x175789
 
-    const/16 v8, 0x12c
+    const/16 v13, 0x12c
 
-    const v9, 0x3ecccccd    # 0.4f
+    const v14, 0x3ecccccd    # 0.4f
 
-    const/high16 v10, 0x3f800000    # 1.0f
+    invoke-direct/range {v8 .. v16}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    move-object v3, v1
+    const/16 v1, 0x10
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    aput-object v8, v0, v1
 
-    const/16 v2, 0x10
+    new-instance v9, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    aput-object v1, v0, v2
+    const/high16 v16, 0x3f800000    # 1.0f
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/16 v17, 0x0
 
-    const-string v4, "SPECIAL-1"
+    const-string v10, "SPECIAL-1"
 
-    const-string v5, "rd_deck_special"
+    const-string v11, "rd_deck_special"
 
-    const-string v6, "general"
+    const-string v12, "general"
 
-    const v7, -0x802f3a
+    const v13, -0x802f3a
 
-    const/16 v8, 0xbe
+    const/16 v14, 0xbe
 
-    const/high16 v9, 0x3e800000    # 0.25f
+    const/high16 v15, 0x3e800000    # 0.25f
 
-    move-object v3, v1
+    invoke-direct/range {v9 .. v17}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const/16 v1, 0x11
 
-    const/16 v2, 0x11
+    aput-object v9, v0, v1
 
-    aput-object v1, v0, v2
+    new-instance v10, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/high16 v17, 0x3f800000    # 1.0f
 
-    const-string v4, "SPECIAL-2"
+    const/16 v18, 0x0
 
-    const-string v5, "rd_deck_special"
+    const-string v11, "SPECIAL-2"
 
-    const-string v6, "general"
+    const-string v12, "rd_deck_special"
 
-    const v7, -0xb02e73
+    const-string v13, "general"
 
-    move-object v3, v1
+    const v14, -0xb02e73
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const/16 v15, 0xbe
 
-    const/16 v2, 0x12
+    const/high16 v16, 0x3e800000    # 0.25f
 
-    aput-object v1, v0, v2
+    invoke-direct/range {v10 .. v18}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/16 v1, 0x12
 
-    const-string v4, "SPECIAL-3"
+    aput-object v10, v0, v1
 
-    const-string v5, "rd_deck_special"
+    new-instance v11, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    const-string v6, "general"
+    const/high16 v18, 0x3f800000    # 1.0f
 
-    const v7, -0xca3b81
+    const-string v12, "SPECIAL-3"
 
-    move-object v3, v1
+    const-string v13, "rd_deck_special"
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
+    const-string v14, "general"
 
-    const/16 v2, 0x13
+    const v15, -0xca3b81
 
-    aput-object v1, v0, v2
+    const/16 v16, 0xbe
 
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/high16 v17, 0x3e800000    # 0.25f
 
-    const-string v4, "DISCARD"
+    invoke-direct/range {v11 .. v19}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    const-string v5, "rd_deck_discard"
+    const/16 v1, 0x13
 
-    const-string v6, "general"
+    aput-object v11, v0, v1
 
-    const v7, -0xa6a294
+    new-instance v2, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+
+    const/high16 v9, 0x3f800000    # 1.0f
+
+    const/4 v10, 0x0
+
+    const-string v3, "DISCARD"
+
+    const-string v4, "rd_deck_discard"
+
+    const-string v5, "general"
+
+    const v6, -0xa6a294
+
+    const/4 v7, 0x0
 
     const/4 v8, 0x0
 
-    const/4 v9, 0x0
+    invoke-direct/range {v2 .. v10}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
 
-    move-object v3, v1
+    const/16 v1, 0x14
 
-    invoke-direct/range {v3 .. v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIFFZ)V
-
-    const/16 v2, 0x14
-
-    aput-object v1, v0, v2
+    aput-object v2, v0, v1
 
     sput-object v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->DECKS:[Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
@@ -564,20 +604,34 @@
 .method private constructor <init>(Landroid/app/Activity;)V
     .registers 3
 
-    .line 161
+    .line 170
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 162
+    .line 171
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    .line 163
+    .line 172
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->reducedMotion(Landroid/content/Context;)Z
 
     move-result v0
 
     iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reduced:Z
 
-    .line 164
+    .line 173
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tablet(Landroid/content/Context;)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    .line 174
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->landscape(Landroid/content/Context;)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->rail:Z
+
+    .line 175
     invoke-virtual {p1}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
 
     move-result-object p1
@@ -588,8 +642,8 @@
 
     move-result-object p1
 
-    .line 165
-    if-nez p1, :cond_1e
+    .line 176
+    if-nez p1, :cond_2a
 
     sget-object p1, Lreynier/eldritchcompanion/GUI/fx/CardFx;->DECKS:[Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
@@ -599,33 +653,37 @@
 
     iget-object p1, p1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->key:Ljava/lang/String;
 
-    :cond_1e
+    :cond_2a
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->key:Ljava/lang/String;
 
-    .line 166
+    .line 177
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->key:Ljava/lang/String;
+
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->deck(Ljava/lang/String;)Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    move-result-object v0
+    move-result-object p1
 
-    iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    .line 167
-    const-string v0, "DISCARD"
+    .line 178
+    const-string p1, "DISCARD"
 
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->key:Ljava/lang/String;
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
     iput-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardPile:Z
 
-    .line 168
+    .line 179
     return-void
 .end method
 
 .method static synthetic access$000(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/view/View;)V
     .registers 2
 
-    .line 55
+    .line 56
     invoke-direct {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->skin(Landroid/view/View;)V
 
     return-void
@@ -634,7 +692,7 @@
 .method static synthetic access$100(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 1
 
-    .line 55
+    .line 56
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->ready()V
 
     return-void
@@ -643,7 +701,7 @@
 .method static synthetic access$1000(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 1
 
-    .line 55
+    .line 56
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reshuffle()V
 
     return-void
@@ -652,7 +710,7 @@
 .method static synthetic access$1100(Lreynier/eldritchcompanion/GUI/fx/CardFx;)Landroid/app/Activity;
     .registers 1
 
-    .line 55
+    .line 56
     iget-object p0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     return-object p0
@@ -661,7 +719,7 @@
 .method static synthetic access$200(Lreynier/eldritchcompanion/GUI/fx/CardFx;I)V
     .registers 2
 
-    .line 55
+    .line 56
     invoke-direct {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->page(I)V
 
     return-void
@@ -670,7 +728,7 @@
 .method static synthetic access$300(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 1
 
-    .line 55
+    .line 56
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->back()V
 
     return-void
@@ -679,7 +737,7 @@
 .method static synthetic access$400(Lreynier/eldritchcompanion/GUI/fx/CardFx;Ljava/lang/String;Ljava/lang/String;)V
     .registers 3
 
-    .line 55
+    .line 56
     invoke-direct {p0, p1, p2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->menu(Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
@@ -688,7 +746,7 @@
 .method static synthetic access$500(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 1
 
-    .line 55
+    .line 56
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->shuffle()V
 
     return-void
@@ -697,7 +755,7 @@
 .method static synthetic access$600(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 1
 
-    .line 55
+    .line 56
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardCard()V
 
     return-void
@@ -706,7 +764,7 @@
 .method static synthetic access$700(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 1
 
-    .line 55
+    .line 56
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggleGlossary()V
 
     return-void
@@ -715,7 +773,7 @@
 .method static synthetic access$800(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 1
 
-    .line 55
+    .line 56
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->switchTerms()V
 
     return-void
@@ -724,7 +782,7 @@
 .method static synthetic access$900(Lreynier/eldritchcompanion/GUI/fx/CardFx;Ljava/lang/String;)V
     .registers 2
 
-    .line 55
+    .line 56
     invoke-direct {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->switchLang(Ljava/lang/String;)V
 
     return-void
@@ -733,7 +791,7 @@
 .method private art(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
     .registers 5
 
-    .line 390
+    .line 419
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -764,7 +822,7 @@
 .method public static attach(Landroid/app/Activity;)V
     .registers 3
 
-    .line 157
+    .line 165
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -795,38 +853,41 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 158
+    .line 166
+    invoke-static {p0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->orient(Landroid/app/Activity;)V
+
+    .line 167
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {v0, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;-><init>(Landroid/app/Activity;)V
 
     invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->build()V
 
-    .line 159
+    .line 168
     return-void
 .end method
 
 .method private back()V
     .registers 4
 
-    .line 841
+    .line 924
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reduced:Z
 
     if-eqz v0, :cond_a
 
-    .line 842
+    .line 925
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->finish()V
 
-    .line 843
+    .line 926
     return-void
 
-    .line 845
+    .line 928
     :cond_a
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->spine()V
 
-    .line 846
+    .line 929
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-virtual {v0}, Landroid/support/v4/view/ViewPager;->animate()Landroid/view/ViewPropertyAnimator;
@@ -849,7 +910,7 @@
 
     invoke-direct {v1}, Landroid/view/animation/AccelerateInterpolator;-><init>()V
 
-    .line 847
+    .line 930
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -862,66 +923,83 @@
 
     invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$13;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
-    .line 848
+    .line 931
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 854
+    .line 937
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 855
+    .line 938
     return-void
 .end method
 
 .method private body(Landroid/widget/TextView;Z)V
     .registers 5
 
-    .line 707
-    const/4 v0, 0x2
+    .line 790
+    iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    const/high16 v1, 0x41580000    # 13.5f
+    if-eqz v0, :cond_c
 
-    invoke-virtual {p1, v0, v1}, Landroid/widget/TextView;->setTextSize(IF)V
+    if-eqz p2, :cond_9
 
-    .line 708
+    const/high16 v0, 0x41840000    # 16.5f
+
+    goto :goto_e
+
+    :cond_9
+    const/high16 v0, 0x41780000    # 15.5f
+
+    goto :goto_e
+
+    :cond_c
+    const/high16 v0, 0x41580000    # 13.5f
+
+    :goto_e
+    const/4 v1, 0x2
+
+    invoke-virtual {p1, v1, v0}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 791
     const v0, -0xd5dbe0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 709
+    .line 792
     const/4 v0, 0x0
 
     const/high16 v1, 0x3fc00000    # 1.5f
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 710
+    .line 793
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0, v0, v0, v0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 711
-    if-eqz p2, :cond_1a
+    .line 794
+    if-eqz p2, :cond_26
 
     const/4 p2, 0x1
 
-    goto :goto_1d
+    goto :goto_29
 
-    :cond_1a
+    :cond_26
     const p2, 0x800003
 
-    :goto_1d
+    :goto_29
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 712
+    .line 795
     return-void
 .end method
 
 .method private build()V
     .registers 8
 
-    .line 182
+    .line 193
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
@@ -930,7 +1008,7 @@
 
     if-eqz v0, :cond_11
 
-    .line 183
+    .line 194
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getActionBar()Landroid/app/ActionBar;
@@ -939,7 +1017,7 @@
 
     invoke-virtual {v0}, Landroid/app/ActionBar;->hide()V
 
-    .line 185
+    .line 196
     :cond_11
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
@@ -951,7 +1029,7 @@
 
     iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->termsMap:Ljava/lang/String;
 
-    .line 186
+    .line 197
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const v1, 0x1020002
@@ -964,7 +1042,7 @@
 
     iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->content:Landroid/view/ViewGroup;
 
-    .line 187
+    .line 198
     const-string v0, "viewpager"
 
     invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->find(Ljava/lang/String;)Landroid/view/View;
@@ -975,14 +1053,14 @@
 
     iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
-    .line 189
+    .line 200
     const-string v0, "zLangEn"
 
     invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->find(Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v0
 
-    .line 190
+    .line 201
     if-nez v0, :cond_3c
 
     const/4 v0, 0x0
@@ -999,7 +1077,7 @@
     :goto_42
     iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
-    .line 191
+    .line 202
     const-string v0, "zGlossaryToggle"
 
     invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->find(Ljava/lang/String;)Landroid/view/View;
@@ -1010,14 +1088,18 @@
 
     iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
-    .line 192
-    if-eqz v0, :cond_53
+    .line 203
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
-    .line 193
+    if-eqz v0, :cond_57
+
+    .line 204
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
+
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->detach(Landroid/view/View;)V
 
-    .line 196
-    :cond_53
+    .line 207
+    :cond_57
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->content:Landroid/view/ViewGroup;
 
     const/4 v1, 0x0
@@ -1028,34 +1110,36 @@
 
     check-cast v0, Landroid/widget/LinearLayout;
 
-    .line 197
+    .line 208
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-static {v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->detach(Landroid/view/View;)V
 
-    .line 198
+    .line 209
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
-    if-eqz v2, :cond_68
+    if-eqz v2, :cond_6e
 
-    .line 199
+    .line 210
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
+
     invoke-static {v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->detach(Landroid/view/View;)V
 
-    .line 201
-    :cond_68
+    .line 212
+    :cond_6e
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 202
+    .line 213
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 203
+    .line 214
     const v2, -0xe9e7da
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 205
+    .line 216
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->header()Landroid/widget/LinearLayout;
 
     move-result-object v2
@@ -1070,21 +1154,21 @@
 
     invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 208
+    .line 219
     new-instance v2, Landroid/view/View;
 
     iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v2, v5}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 209
+    .line 220
     iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
     iget v5, v5, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->hue:I
 
     invoke-virtual {v2, v5}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 210
+    .line 221
     const/high16 v5, 0x40400000    # 3.0f
 
     invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -1097,7 +1181,7 @@
 
     invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 212
+    .line 223
     new-instance v2, Landroid/widget/FrameLayout;
 
     iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
@@ -1106,7 +1190,9 @@
 
     iput-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
 
-    .line 213
+    .line 224
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
+
     iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->cover()Landroid/widget/FrameLayout$LayoutParams;
@@ -1115,23 +1201,92 @@
 
     invoke-virtual {v2, v5, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 214
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
+    .line 225
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    invoke-static {v3, v1, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {v3, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
+    .line 226
+    iget-boolean v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v2, :cond_f7
+
+    .line 228
+    const/high16 v2, 0x41a00000    # 20.0f
+
+    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 229
+    const/high16 v2, 0x41e00000    # 28.0f
+
+    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v5
+
+    iput v5, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 230
+    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v5
+
+    iput v5, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    .line 231
+    iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
+
+    if-nez v5, :cond_e1
+
+    .line 232
+    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 234
+    :cond_e1
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
+
+    const/high16 v5, 0x41600000    # 14.0f
+
+    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v6
+
+    int-to-float v6, v6
+
+    invoke-static {v2, v6}, Lreynier/eldritchcompanion/GUI/fx/Ui;->round(Landroid/view/View;F)V
+
+    .line 235
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
+
+    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v5
+
+    int-to-float v5, v5
+
+    invoke-virtual {v2, v5}, Landroid/widget/FrameLayout;->setElevation(F)V
+
+    .line 237
+    :cond_f7
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->host:Landroid/widget/FrameLayout;
+
     invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 216
+    .line 239
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
-    if-eqz v1, :cond_c9
+    if-eqz v1, :cond_10b
 
-    .line 217
+    .line 240
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->footer()Landroid/widget/LinearLayout;
 
     move-result-object v1
@@ -1142,8 +1297,8 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 223
-    :cond_c9
+    .line 246
+    :cond_10b
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$1;
@@ -1152,7 +1307,7 @@
 
     invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setOnHierarchyChangeListener(Landroid/view/ViewGroup$OnHierarchyChangeListener;)V
 
-    .line 234
+    .line 257
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->content:Landroid/view/ViewGroup;
 
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$2;
@@ -1161,14 +1316,14 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->post(Ljava/lang/Runnable;)Z
 
-    .line 240
+    .line 263
     return-void
 .end method
 
 .method private cover()Landroid/widget/FrameLayout$LayoutParams;
     .registers 3
 
-    .line 274
+    .line 297
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -1181,7 +1336,7 @@
 .method private static deck(Ljava/lang/String;)Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
     .registers 7
 
-    .line 129
+    .line 130
     sget-object v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->DECKS:[Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
     array-length v1, v0
@@ -1195,7 +1350,7 @@
 
     aget-object v4, v0, v3
 
-    .line 130
+    .line 131
     iget-object v5, v4, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->key:Ljava/lang/String;
 
     invoke-virtual {v5, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1204,16 +1359,16 @@
 
     if-eqz v5, :cond_12
 
-    .line 131
+    .line 132
     return-object v4
 
-    .line 129
+    .line 130
     :cond_12
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_5
 
-    .line 134
+    .line 135
     :cond_15
     sget-object p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->DECKS:[Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
@@ -1223,9 +1378,9 @@
 .end method
 
 .method private deckTitle()Ljava/lang/String;
-    .registers 4
+    .registers 5
 
-    .line 383
+    .line 412
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->key:Ljava/lang/String;
 
     const-string v1, "SPECIAL-"
@@ -1234,9 +1389,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_32
+    if-eqz v0, :cond_34
 
-    .line 384
+    .line 413
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1257,9 +1412,11 @@
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->key:Ljava/lang/String;
 
-    const/16 v2, 0x2d
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->key:Ljava/lang/String;
 
-    invoke-virtual {v1, v2}, Ljava/lang/String;->indexOf(I)I
+    const/16 v3, 0x2d
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->indexOf(I)I
 
     move-result v2
 
@@ -1277,8 +1434,8 @@
 
     return-object v0
 
-    .line 386
-    :cond_32
+    .line 415
+    :cond_34
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
@@ -1295,26 +1452,28 @@
 .method private discardCard()V
     .registers 4
 
-    .line 822
+    .line 905
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reduced:Z
 
     if-eqz v0, :cond_c
 
-    .line 823
+    .line 906
     const-string v0, "menu_card_actions"
 
     const-string v1, "action_discard_card"
 
     invoke-direct {p0, v0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->menu(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 824
+    .line 907
     return-void
 
-    .line 828
+    .line 911
     :cond_c
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
-    invoke-virtual {v0}, Landroid/support/v4/view/ViewPager;->getWidth()I
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
+
+    invoke-virtual {v1}, Landroid/support/v4/view/ViewPager;->getWidth()I
 
     move-result v1
 
@@ -1326,7 +1485,7 @@
 
     invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setPivotX(F)V
 
-    .line 829
+    .line 912
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-virtual {v0}, Landroid/support/v4/view/ViewPager;->animate()Landroid/view/ViewPropertyAnimator;
@@ -1367,9 +1526,9 @@
 
     move-result-object v0
 
+    .line 913
     const-wide/16 v1, 0x17c
 
-    .line 830
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -1386,22 +1545,22 @@
 
     invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$12;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
-    .line 831
+    .line 914
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 836
+    .line 919
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 837
+    .line 920
     return-void
 .end method
 
 .method private dp(F)I
     .registers 3
 
-    .line 171
+    .line 182
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-static {v0, p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->dp(Landroid/content/Context;F)I
@@ -1414,16 +1573,16 @@
 .method private enter()Landroid/view/animation/PathInterpolator;
     .registers 5
 
-    .line 877
+    .line 960
     new-instance v0, Landroid/view/animation/PathInterpolator;
 
-    const v1, 0x3e4ccccd    # 0.2f
+    const v1, 0x3f4ccccd    # 0.8f
 
-    const v2, 0x3f4ccccd    # 0.8f
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    const v3, 0x3e4ccccd    # 0.2f
 
-    invoke-direct {v0, v1, v2, v1, v3}, Landroid/view/animation/PathInterpolator;-><init>(FFFF)V
+    invoke-direct {v0, v3, v1, v3, v2}, Landroid/view/animation/PathInterpolator;-><init>(FFFF)V
 
     return-object v0
 .end method
@@ -1431,7 +1590,7 @@
 .method private fill(Landroid/view/View;)I
     .registers 11
 
-    .line 748
+    .line 831
     const-string v0, "rd_gloss"
 
     invoke-virtual {p1, v0}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -1440,15 +1599,15 @@
 
     check-cast v0, Landroid/widget/LinearLayout;
 
-    .line 749
+    .line 832
     const/4 v1, 0x0
 
     if-nez v0, :cond_c
 
-    .line 750
+    .line 833
     return v1
 
-    .line 752
+    .line 835
     :cond_c
     :goto_c
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
@@ -1459,12 +1618,12 @@
 
     if-le v2, v3, :cond_17
 
-    .line 753
+    .line 836
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->removeViewAt(I)V
 
     goto :goto_c
 
-    .line 755
+    .line 838
     :cond_17
     const-string v2, "rd_gloss_label"
 
@@ -1474,12 +1633,14 @@
 
     check-cast v2, Landroid/widget/TextView;
 
-    .line 756
+    .line 839
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    const-string v5, "rd_glossary"
+    iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    invoke-static {v4, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "rd_glossary"
+
+    invoke-static {v5, v6}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
@@ -1489,58 +1650,58 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 757
+    .line 840
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 758
-    const/4 v4, 0x3
+    .line 841
+    const-string v4, "middleEncounter"
 
-    const-string v5, "topEncounter"
+    const-string v5, "bottomEncounter"
 
-    const-string v6, "middleEncounter"
+    const-string v6, "topEncounter"
 
-    const-string v7, "bottomEncounter"
+    filled-new-array {v6, v4, v5}, [Ljava/lang/String;
 
-    filled-new-array {v5, v6, v7}, [Ljava/lang/String;
+    move-result-object v4
 
-    move-result-object v5
+    const/4 v5, 0x0
 
-    const/4 v6, 0x0
+    :goto_40
+    const/4 v6, 0x3
 
-    :goto_3f
-    if-ge v6, v4, :cond_57
+    if-ge v5, v6, :cond_59
 
-    aget-object v7, v5, v6
+    aget-object v6, v4, v5
 
-    .line 759
-    invoke-direct {p0, p1, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
+    .line 842
+    invoke-direct {p0, p1, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
 
-    move-result-object v7
+    move-result-object v6
 
-    invoke-virtual {v7}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+    invoke-virtual {v6}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
-    move-result-object v7
+    move-result-object v6
 
-    invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;)Ljava/lang/StringBuilder;
 
-    move-result-object v7
+    move-result-object v6
 
-    const/16 v8, 0x20
+    const/16 v7, 0x20
 
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 758
-    add-int/lit8 v6, v6, 0x1
+    .line 841
+    add-int/lit8 v5, v5, 0x1
 
-    goto :goto_3f
+    goto :goto_40
 
-    .line 761
-    :cond_57
+    .line 844
+    :cond_59
     nop
 
-    .line 762
+    .line 845
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
@@ -1555,12 +1716,12 @@
 
     const/4 v2, 0x0
 
-    :goto_65
+    :goto_67
     invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
-    if-eqz v4, :cond_d7
+    if-eqz v4, :cond_d9
 
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1568,21 +1729,21 @@
 
     check-cast v4, Ljava/lang/String;
 
-    .line 763
+    .line 846
     iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->termsMap:Ljava/lang/String;
 
     invoke-static {v4, v5}, Lreynier/eldritchcompanion/GUI/fx/Fx;->swapTerm(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 764
-    if-nez v5, :cond_7a
+    .line 847
+    if-nez v5, :cond_7c
 
-    .line 765
-    goto :goto_65
+    .line 848
+    goto :goto_67
 
-    .line 767
-    :cond_7a
+    .line 850
+    :cond_7c
     new-instance v6, Landroid/text/SpannableStringBuilder;
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -1611,7 +1772,7 @@
 
     invoke-direct {v6, v4}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
 
-    .line 768
+    .line 851
     new-instance v4, Landroid/text/style/StyleSpan;
 
     invoke-direct {v4, v3}, Landroid/text/style/StyleSpan;-><init>(I)V
@@ -1624,7 +1785,7 @@
 
     invoke-virtual {v6, v4, v1, v7, v8}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
-    .line 770
+    .line 853
     const-string v4, "  \u2014  ["
 
     invoke-virtual {v6, v4}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
@@ -1639,7 +1800,7 @@
 
     invoke-virtual {v4, v5}, Landroid/text/SpannableStringBuilder;->append(C)Landroid/text/SpannableStringBuilder;
 
-    .line 771
+    .line 854
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const/high16 v5, 0x41400000    # 12.0f
@@ -1652,17 +1813,17 @@
 
     move-result-object v4
 
-    .line 772
+    .line 855
     invoke-virtual {v4, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 773
+    .line 856
     const/4 v5, 0x0
 
     const v6, 0x3fb9999a    # 1.45f
 
     invoke-virtual {v4, v5, v6}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 774
+    .line 857
     const/4 v5, 0x6
 
     invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
@@ -1671,43 +1832,43 @@
 
     invoke-virtual {v0, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 775
+    .line 858
     add-int/lit8 v2, v2, 0x1
 
-    .line 776
-    goto :goto_65
+    .line 859
+    goto :goto_67
 
-    .line 777
-    :cond_d7
+    .line 860
+    :cond_d9
     iget-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->glossOpen:Z
 
-    if-eqz p1, :cond_df
+    if-eqz p1, :cond_e1
 
-    if-lez v2, :cond_df
+    if-lez v2, :cond_e1
 
     const/4 p1, 0x0
 
-    goto :goto_e1
+    goto :goto_e3
 
-    :cond_df
+    :cond_e1
     const/16 p1, 0x8
 
-    :goto_e1
+    :goto_e3
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 778
+    .line 861
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object p1
 
     check-cast p1, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 779
+    .line 862
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getVisibility()I
 
     move-result v0
 
-    if-nez v0, :cond_f6
+    if-nez v0, :cond_f8
 
     const/high16 v0, 0x41900000    # 18.0f
 
@@ -1715,17 +1876,17 @@
 
     move-result v1
 
-    :cond_f6
+    :cond_f8
     iput v1, p1, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
 
-    .line 780
+    .line 863
     return v2
 .end method
 
 .method private fillGlossary()V
     .registers 3
 
-    .line 742
+    .line 825
     const/4 v0, 0x0
 
     :goto_1
@@ -1737,7 +1898,7 @@
 
     if-ge v0, v1, :cond_15
 
-    .line 743
+    .line 826
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-virtual {v1, v0}, Landroid/support/v4/view/ViewPager;->getChildAt(I)Landroid/view/View;
@@ -1746,12 +1907,12 @@
 
     invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->fill(Landroid/view/View;)I
 
-    .line 742
+    .line 825
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 745
+    .line 828
     :cond_15
     return-void
 .end method
@@ -1759,7 +1920,7 @@
 .method private find(Ljava/lang/String;)Landroid/view/View;
     .registers 4
 
-    .line 175
+    .line 186
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const-string v1, "id"
@@ -1768,7 +1929,7 @@
 
     move-result p1
 
-    .line 176
+    .line 187
     if-nez p1, :cond_c
 
     const/4 p1, 0x0
@@ -1789,33 +1950,33 @@
 .method private flipIn()V
     .registers 4
 
-    .line 859
+    .line 942
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reduced:Z
 
     if-eqz v0, :cond_5
 
-    .line 860
+    .line 943
     return-void
 
-    .line 862
+    .line 945
     :cond_5
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->spine()V
 
-    .line 863
+    .line 946
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     const/high16 v1, 0x42b40000    # 90.0f
 
     invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setRotationY(F)V
 
-    .line 864
+    .line 947
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     const v1, 0x3f19999a    # 0.6f
 
     invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setAlpha(F)V
 
-    .line 865
+    .line 948
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-virtual {v0}, Landroid/support/v4/view/ViewPager;->animate()Landroid/view/ViewPropertyAnimator;
@@ -1840,7 +2001,7 @@
 
     move-result-object v0
 
-    .line 866
+    .line 949
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->enter()Landroid/view/animation/PathInterpolator;
 
     move-result-object v1
@@ -1855,14 +2016,14 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 867
+    .line 950
     return-void
 .end method
 
 .method private footArt()Landroid/widget/ImageView;
     .registers 4
 
-    .line 885
+    .line 968
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
@@ -1873,19 +2034,19 @@
 
     invoke-direct {v0, p0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/content/Context;F)V
 
-    .line 907
+    .line 990
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
     iget-boolean v1, v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footContain:Z
 
     if-eqz v1, :cond_16
 
-    .line 908
+    .line 991
     sget-object v1, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 910
+    .line 993
     :cond_16
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
@@ -1897,137 +2058,211 @@
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 911
-    const/high16 v1, 0x437f0000    # 255.0f
+    .line 994
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    iget v1, v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footAlpha:F
 
-    iget v2, v2, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footAlpha:F
+    const/high16 v2, 0x437f0000    # 255.0f
 
-    mul-float v2, v2, v1
+    mul-float v1, v1, v2
 
-    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+    invoke-static {v1}, Ljava/lang/Math;->round(F)I
 
     move-result v1
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setImageAlpha(I)V
 
-    .line 912
+    .line 995
     new-instance v1, Landroid/graphics/ColorMatrix;
 
     invoke-direct {v1}, Landroid/graphics/ColorMatrix;-><init>()V
 
-    .line 913
+    .line 996
     const v2, 0x3f19999a    # 0.6f
 
     invoke-virtual {v1, v2}, Landroid/graphics/ColorMatrix;->setSaturation(F)V
 
-    .line 914
+    .line 997
     new-instance v2, Landroid/graphics/ColorMatrixColorFilter;
 
     invoke-direct {v2, v1}, Landroid/graphics/ColorMatrixColorFilter;-><init>(Landroid/graphics/ColorMatrix;)V
 
     invoke-virtual {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setColorFilter(Landroid/graphics/ColorFilter;)V
 
-    .line 915
+    .line 998
     return-object v0
 .end method
 
 .method private footer()Landroid/widget/LinearLayout;
-    .registers 8
+    .registers 10
 
-    .line 428
+    .line 457
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 429
+    .line 458
     const v1, -0xe9e7da
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 430
-    const/high16 v1, 0x41800000    # 16.0f
+    .line 459
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    const/high16 v2, 0x42200000    # 40.0f
 
-    move-result v2
+    const/high16 v3, 0x42100000    # 36.0f
 
-    const/high16 v3, 0x41000000    # 8.0f
+    const/4 v4, 0x0
+
+    const/high16 v5, 0x41000000    # 8.0f
+
+    const/high16 v6, 0x41800000    # 16.0f
+
+    if-eqz v1, :cond_47
+
+    .line 461
+    const/16 v1, 0x11
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 462
+    invoke-direct {p0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v1
+
+    invoke-direct {p0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v7
+
+    invoke-direct {p0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v6
+
+    const/high16 v8, 0x41900000    # 18.0f
+
+    invoke-direct {p0, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v8
+
+    invoke-virtual {v0, v1, v7, v6, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 463
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
+
+    const/high16 v6, 0x43a50000    # 330.0f
+
+    invoke-direct {p0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v6
+
+    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v7
+
+    invoke-static {v6, v7}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v6
+
+    invoke-virtual {v0, v1, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_6b
+
+    .line 465
+    :cond_47
+    invoke-direct {p0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v1
+
+    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v7
+
+    invoke-direct {p0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v6
+
+    const/high16 v8, 0x41600000    # 14.0f
+
+    invoke-direct {p0, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v8
+
+    invoke-virtual {v0, v1, v7, v6, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 466
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
     invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    move-result v4
+    move-result v6
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    invoke-static {v4, v6, v7}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v6
+
+    invoke-virtual {v0, v1, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 468
+    :goto_6b
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
+
+    if-eqz v1, :cond_a6
+
+    .line 469
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v1, :cond_7e
+
+    const/high16 v1, 0x42600000    # 56.0f
 
     invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v1
 
-    const/high16 v5, 0x41600000    # 14.0f
-
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
-
-    move-result v5
-
-    invoke-virtual {v0, v2, v4, v1, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 431
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
-
-    const/high16 v2, 0x42100000    # 36.0f
-
     invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    move-result v4
+    move-result v2
 
-    const/4 v5, 0x0
+    goto :goto_88
 
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    invoke-static {v5, v4, v6}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v4
-
-    invoke-virtual {v0, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 432
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
-
-    if-eqz v1, :cond_63
-
-    .line 433
+    :cond_7e
     const/high16 v1, 0x42500000    # 52.0f
 
     invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v1
 
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v2
 
+    :goto_88
     invoke-static {v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
-    .line 434
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    .line 470
+    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v2
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 435
+    .line 471
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 436
+    .line 472
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v2
 
@@ -2037,38 +2272,38 @@
 
     invoke-direct {v3, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$9;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
-    invoke-static {v1, v2, v5, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
+    invoke-static {v1, v2, v4, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
 
-    .line 443
-    :cond_63
+    .line 479
+    :cond_a6
     const-string v1, "zLangEn"
 
     const-string v2, "en"
 
     invoke-direct {p0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->lang(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 444
+    .line 480
     const-string v1, "zLangRu"
 
     const-string v2, "ru"
 
     invoke-direct {p0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->lang(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 445
+    .line 481
     const-string v1, "zLangBg"
 
     const-string v2, "bg"
 
     invoke-direct {p0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->lang(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 446
+    .line 482
     return-object v0
 .end method
 
 .method private gap(I)Landroid/widget/LinearLayout$LayoutParams;
     .registers 4
 
-    .line 618
+    .line 687
     const/4 v0, -0x1
 
     const/4 v1, -0x2
@@ -2077,7 +2312,7 @@
 
     move-result-object v0
 
-    .line 620
+    .line 689
     int-to-float p1, p1
 
     invoke-direct {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -2086,50 +2321,86 @@
 
     iput p1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 621
+    .line 690
     return-object v0
 .end method
 
 .method private ghost(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
     .registers 7
 
-    .line 375
+    .line 404
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    invoke-static {v0, p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-static {v1, p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    if-eqz v1, :cond_11
+
+    const/high16 v1, 0x41700000    # 15.0f
+
+    goto :goto_13
+
+    :cond_11
     const/high16 v1, 0x41400000    # 12.0f
 
-    const v2, -0x161613
+    :goto_13
+    const v3, -0x161613
 
-    invoke-static {v0, p1, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+    invoke-static {v0, p1, v1, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
 
     move-result-object p1
 
-    .line 376
+    .line 405
     const/16 v0, 0x11
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 377
+    .line 406
+    iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    const/high16 v1, 0x41000000    # 8.0f
+
+    if-eqz v0, :cond_28
+
+    const/high16 v0, 0x41400000    # 12.0f
+
+    goto :goto_2a
+
+    :cond_28
     const/high16 v0, 0x41000000    # 8.0f
 
+    :goto_2a
     invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    move-result v1
+    move-result v0
 
-    invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    iget-boolean v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v3, :cond_33
+
+    goto :goto_35
+
+    :cond_33
+    const/high16 v2, 0x41000000    # 8.0f
+
+    :goto_35
+    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v2
 
     const/4 v3, 0x0
 
-    invoke-virtual {p1, v1, v3, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {p1, v0, v3, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 378
-    invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    .line 407
+    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v0
 
@@ -2139,31 +2410,31 @@
 
     invoke-static {p1, v0, v1, p2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
 
-    .line 379
+    .line 408
     return-object p1
 .end method
 
 .method private glossaryPanel()Landroid/widget/LinearLayout;
     .registers 8
 
-    .line 717
+    .line 800
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 718
+    .line 801
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 719
+    .line 802
     const-string v1, "rd_gloss"
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 720
+    .line 803
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -2186,7 +2457,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 721
+    .line 804
     const/high16 v1, 0x41600000    # 14.0f
 
     invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -2209,21 +2480,21 @@
 
     invoke-virtual {v0, v3, v5, v1, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 723
+    .line 806
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-static {v1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v1
 
-    .line 724
+    .line 807
     new-instance v3, Landroid/widget/ImageView;
 
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v3, v4}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 725
+    .line 808
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const-string v5, "rd_ic_book"
@@ -2236,17 +2507,17 @@
 
     move-result-object v4
 
-    .line 726
+    .line 809
     sget-object v5, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
     const v6, -0x94a0b8
 
     invoke-virtual {v4, v6, v5}, Landroid/graphics/drawable/Drawable;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
 
-    .line 727
+    .line 810
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 728
+    .line 811
     const/high16 v4, 0x41800000    # 16.0f
 
     invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -2263,12 +2534,14 @@
 
     invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 729
+    .line 812
     iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    const-string v4, "rd_glossary"
+    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    invoke-static {v3, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    const-string v5, "rd_glossary"
+
+    invoke-static {v4, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -2276,29 +2549,29 @@
 
     move-result-object v3
 
-    .line 730
+    .line 813
     const-string v4, "rd_gloss_label"
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
-    .line 731
+    .line 814
     const/4 v4, -0x2
 
     invoke-static {v4, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
-    .line 733
+    .line 816
     invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v2
 
     iput v2, v5, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 734
+    .line 817
     invoke-virtual {v1, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 735
+    .line 818
     const/4 v2, -0x1
 
     invoke-static {v2, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
@@ -2307,439 +2580,551 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 737
+    .line 820
     return-object v0
 .end method
 
 .method private header()Landroid/widget/LinearLayout;
-    .registers 15
+    .registers 17
 
-    .line 281
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+    .line 304
+    move-object/from16 v0, p0
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    iget-object v1, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    move-result-object v0
+    invoke-static {v1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    .line 282
-    const v1, -0xe9e7da
+    move-result-object v1
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+    .line 305
+    const v2, -0xe9e7da
 
-    .line 283
-    const/high16 v1, 0x41000000    # 8.0f
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    .line 306
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    const/high16 v3, 0x41400000    # 12.0f
+
+    const/high16 v4, 0x41600000    # 14.0f
+
+    const/high16 v5, 0x41000000    # 8.0f
+
+    if-eqz v2, :cond_30
+
+    .line 307
+    invoke-direct {v0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v2
 
-    const/high16 v3, 0x41600000    # 14.0f
-
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    invoke-direct {v0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v3
 
-    const/high16 v4, 0x41400000    # 12.0f
+    const/high16 v4, 0x41900000    # 18.0f
 
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    invoke-direct {v0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v4
 
-    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    const/high16 v6, 0x41200000    # 10.0f
 
-    move-result v5
+    invoke-direct {v0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    invoke-virtual {v0, v2, v3, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    move-result v6
 
-    .line 285
+    invoke-virtual {v1, v2, v3, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    goto :goto_43
+
+    .line 309
+    :cond_30
+    invoke-direct {v0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v2
+
+    invoke-direct {v0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v4
+
+    invoke-direct {v0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v3
+
+    invoke-direct {v0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v6
+
+    invoke-virtual {v1, v2, v4, v3, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 311
+    :goto_43
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    const/high16 v4, 0x42100000    # 36.0f
+
+    if-eqz v2, :cond_4c
+
+    const/high16 v2, 0x42300000    # 44.0f
+
+    goto :goto_4e
+
+    :cond_4c
     const/high16 v2, 0x42100000    # 36.0f
 
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    :goto_4e
+    invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    move-result v3
+    move-result v2
 
-    new-instance v4, Lreynier/eldritchcompanion/GUI/fx/CardFx$4;
-
-    invoke-direct {v4, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$4;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
-
-    const-string v5, "rd_ic_arrow_left"
-
-    const/16 v6, 0x18
-
-    invoke-direct {p0, v5, v6, v3, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->iconButton(Ljava/lang/String;IILjava/lang/Runnable;)Landroid/view/View;
-
-    move-result-object v3
-
-    .line 292
-    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    const-string v5, "rd_back"
-
-    invoke-static {v4, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    .line 293
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
-
-    move-result v4
-
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
-
-    move-result v5
-
-    invoke-static {v4, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v4
-
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 295
-    new-instance v3, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;
-
-    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    const/4 v5, 0x0
-
-    invoke-direct {v3, v4, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;-><init>(Landroid/content/Context;F)V
-
-    iput-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->thumb:Landroid/widget/ImageView;
-
-    .line 296
-    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
-
-    iget-object v4, v4, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->art:Ljava/lang/String;
-
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->art(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 297
-    iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->thumb:Landroid/widget/ImageView;
-
-    const/high16 v4, 0x40000000    # 2.0f
-
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
-
-    move-result v5
-
-    int-to-float v5, v5
-
-    invoke-static {v3, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->round(Landroid/view/View;F)V
-
-    .line 298
-    const/high16 v3, 0x41b00000    # 22.0f
-
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
-
-    move-result v3
-
-    const/high16 v5, 0x42000000    # 32.0f
-
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    .line 313
+    invoke-direct {v0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v6
 
-    invoke-static {v3, v6}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v7, Lreynier/eldritchcompanion/GUI/fx/CardFx$4;
 
-    move-result-object v3
+    invoke-direct {v7, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$4;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
-    .line 299
-    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    const-string v8, "rd_ic_arrow_left"
 
-    move-result v6
+    const/16 v9, 0x18
 
-    iput v6, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    invoke-direct {v0, v8, v9, v6, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->iconButton(Ljava/lang/String;IILjava/lang/Runnable;)Landroid/view/View;
 
-    .line 300
-    iget-object v6, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->thumb:Landroid/widget/ImageView;
+    move-result-object v6
 
-    invoke-virtual {v0, v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 320
+    iget-object v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    .line 302
-    new-instance v3, Landroid/widget/LinearLayout;
+    const-string v8, "rd_back"
 
-    iget-object v6, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    invoke-direct {v3, v6}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 303
-    const/4 v6, 0x1
-
-    invoke-virtual {v3, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 304
-    iget-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->deckTitle()Ljava/lang/String;
-
-    move-result-object v8
-
-    const/high16 v9, 0x41700000    # 15.0f
-
-    const v10, -0x161613
-
-    invoke-static {v7, v8, v9, v10}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+    invoke-static {v7, v8}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v7
 
-    iput-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
+    invoke-virtual {v6, v7}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 305
-    const-string v8, "sans-serif-medium"
+    .line 321
+    invoke-static {v2, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
-    const/4 v9, 0x0
+    move-result-object v7
 
-    invoke-static {v8, v9}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-virtual {v1, v6, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result-object v8
+    .line 323
+    new-instance v6, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;
 
-    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    iget-object v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    .line 306
-    iget-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
+    const/4 v8, 0x0
 
-    invoke-virtual {v7, v6}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-direct {v6, v7, v8}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;-><init>(Landroid/content/Context;F)V
 
-    .line 307
-    iget-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
+    iput-object v6, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->thumb:Landroid/widget/ImageView;
 
-    sget-object v8, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    .line 324
+    iget-object v6, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->thumb:Landroid/widget/ImageView;
 
-    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    iget-object v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    .line 308
-    iget-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
+    iget-object v7, v7, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->art:Ljava/lang/String;
 
-    const/4 v8, -0x1
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->art(Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
 
-    const/4 v10, -0x2
+    move-result-object v7
 
-    invoke-static {v8, v10}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v6, v7}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 325
+    iget-object v6, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->thumb:Landroid/widget/ImageView;
+
+    const/high16 v7, 0x40000000    # 2.0f
+
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v8
+
+    int-to-float v8, v8
+
+    invoke-static {v6, v8}, Lreynier/eldritchcompanion/GUI/fx/Ui;->round(Landroid/view/View;F)V
+
+    .line 326
+    iget-boolean v6, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    const/high16 v8, 0x42000000    # 32.0f
+
+    if-eqz v6, :cond_ab
+
+    const/high16 v6, 0x41c00000    # 24.0f
+
+    invoke-direct {v0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v6
+
+    const/high16 v9, 0x42080000    # 34.0f
+
+    invoke-direct {v0, v9}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v9
+
+    goto :goto_b5
+
+    :cond_ab
+    const/high16 v6, 0x41b00000    # 22.0f
+
+    invoke-direct {v0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v6
+
+    invoke-direct {v0, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v9
+
+    :goto_b5
+    invoke-static {v6, v9}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v6
+
+    .line 327
+    invoke-direct {v0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v9
+
+    iput v9, v6, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 328
+    iget-object v9, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->thumb:Landroid/widget/ImageView;
+
+    invoke-virtual {v1, v9, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 330
+    new-instance v6, Landroid/widget/LinearLayout;
+
+    iget-object v9, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-direct {v6, v9}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 331
+    const/4 v9, 0x1
+
+    invoke-virtual {v6, v9}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 332
+    iget-object v10, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->deckTitle()Ljava/lang/String;
 
     move-result-object v11
 
-    invoke-virtual {v3, v7, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    iget-boolean v12, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    .line 310
-    iget-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+    if-eqz v12, :cond_dc
 
-    const-string v11, ""
+    const/high16 v12, 0x41880000    # 17.0f
 
-    const/high16 v12, 0x41300000    # 11.0f
+    goto :goto_de
 
-    const v13, -0x6c6855
+    :cond_dc
+    const/high16 v12, 0x41700000    # 15.0f
 
-    invoke-static {v7, v11, v12, v13}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+    :goto_de
+    const v13, -0x161613
 
-    move-result-object v7
+    invoke-static {v10, v11, v12, v13}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
 
-    iput-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->meta:Landroid/widget/TextView;
+    move-result-object v10
 
-    .line 311
-    invoke-static {v8, v10}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    iput-object v10, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
 
-    move-result-object v7
+    .line 333
+    iget-object v10, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
 
-    .line 313
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    const-string v11, "sans-serif-medium"
 
-    move-result v4
+    const/4 v12, 0x0
 
-    iput v4, v7, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+    invoke-static {v11, v12}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
-    .line 314
-    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->meta:Landroid/widget/TextView;
+    move-result-object v11
 
-    invoke-virtual {v3, v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 315
-    const/high16 v4, 0x3f800000    # 1.0f
-
-    invoke-static {v9, v10, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v4
-
-    .line 316
-    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
-
-    move-result v1
-
-    iput v1, v4, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
-
-    .line 317
-    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 319
-    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardPile:Z
-
-    if-eqz v1, :cond_115
-
-    .line 320
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$5;
-
-    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$5;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
-
-    const-string v3, "rd_remove"
-
-    invoke-direct {p0, v3, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->ghost(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    iput-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardBtn:Landroid/widget/TextView;
-
-    .line 326
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
-
-    move-result v3
-
-    invoke-static {v10, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v3
-
-    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    goto :goto_145
-
-    .line 328
-    :cond_115
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$6;
-
-    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$6;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
-
-    const-string v3, "rd_shuffle"
-
-    invoke-direct {p0, v3, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->ghost(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    iput-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->shuffleBtn:Landroid/widget/TextView;
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 334
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    iget-object v10, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
 
-    move-result v3
-
-    invoke-static {v10, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v3
-
-    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v10, v9}, Landroid/widget/TextView;->setSingleLine(Z)V
 
     .line 335
-    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$7;
+    iget-object v10, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
 
-    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$7;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
+    sget-object v11, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
-    const-string v3, "rd_discard"
+    invoke-virtual {v10, v11}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    invoke-direct {p0, v3, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->ghost(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+    .line 336
+    iget-object v10, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
 
-    move-result-object v1
+    const/4 v11, -0x1
 
-    iput-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardBtn:Landroid/widget/TextView;
+    const/4 v13, -0x2
+
+    invoke-static {v11, v13}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v14
+
+    invoke-virtual {v6, v10, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 338
+    iget-object v10, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    iget-boolean v14, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v14, :cond_113
+
+    const/high16 v14, 0x41480000    # 12.5f
+
+    goto :goto_115
+
+    :cond_113
+    const/high16 v14, 0x41300000    # 11.0f
+
+    :goto_115
+    const v15, -0x6c6855
+
+    const-string v3, ""
+
+    invoke-static {v10, v3, v14, v15}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->meta:Landroid/widget/TextView;
+
+    .line 339
+    invoke-static {v11, v13}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
 
     .line 341
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    move-result v3
+    move-result v7
 
-    invoke-static {v10, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    iput v7, v3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 342
+    iget-object v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->meta:Landroid/widget/TextView;
+
+    invoke-virtual {v6, v7, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 343
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    invoke-static {v12, v13, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
-
-    invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 344
-    :goto_145
-    const/16 v1, 0x12
+    invoke-direct {v0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    move-result v5
+
+    iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 345
+    invoke-virtual {v1, v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 347
+    iget-boolean v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v3, :cond_145
+
+    const/high16 v3, 0x42300000    # 44.0f
+
+    goto :goto_147
+
+    :cond_145
+    const/high16 v3, 0x42000000    # 32.0f
+
+    :goto_147
+    invoke-direct {v0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v3
 
-    new-instance v4, Lreynier/eldritchcompanion/GUI/fx/CardFx$8;
+    .line 348
+    iget-boolean v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardPile:Z
 
-    invoke-direct {v4, p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$8;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
+    if-eqz v5, :cond_166
 
-    const-string v7, "rd_ic_book"
+    .line 349
+    new-instance v5, Lreynier/eldritchcompanion/GUI/fx/CardFx$5;
 
-    invoke-direct {p0, v7, v1, v3, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->iconButton(Ljava/lang/String;IILjava/lang/Runnable;)Landroid/view/View;
+    invoke-direct {v5, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$5;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
-    move-result-object v1
+    const-string v6, "rd_remove"
 
-    iput-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
+    invoke-direct {v0, v6, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->ghost(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 350
-    check-cast v1, Landroid/view/ViewGroup;
+    move-result-object v5
 
-    invoke-virtual {v1, v9}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+    iput-object v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardBtn:Landroid/widget/TextView;
 
-    move-result-object v1
+    .line 355
+    iget-object v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardBtn:Landroid/widget/TextView;
 
-    check-cast v1, Landroid/widget/ImageView;
-
-    iput-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookIcon:Landroid/widget/ImageView;
-
-    .line 351
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
-
-    iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    const-string v4, "rd_glossary"
-
-    invoke-static {v3, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v13, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v3
 
-    invoke-virtual {v1, v3}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
+    invoke-virtual {v1, v5, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 352
-    invoke-direct {p0, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->showBook(Z)V
+    goto :goto_192
 
-    .line 353
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
+    .line 357
+    :cond_166
+    new-instance v5, Lreynier/eldritchcompanion/GUI/fx/CardFx$6;
 
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    invoke-direct {v5, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$6;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
-    move-result v2
+    const-string v6, "rd_shuffle"
 
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    invoke-direct {v0, v6, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->ghost(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    move-result-object v5
+
+    iput-object v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->shuffleBtn:Landroid/widget/TextView;
+
+    .line 363
+    iget-object v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->shuffleBtn:Landroid/widget/TextView;
+
+    invoke-static {v13, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v6
+
+    invoke-virtual {v1, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 364
+    new-instance v5, Lreynier/eldritchcompanion/GUI/fx/CardFx$7;
+
+    invoke-direct {v5, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$7;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
+
+    const-string v6, "rd_discard"
+
+    invoke-direct {v0, v6, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->ghost(Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    move-result-object v5
+
+    iput-object v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardBtn:Landroid/widget/TextView;
+
+    .line 370
+    iget-object v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardBtn:Landroid/widget/TextView;
+
+    invoke-static {v13, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v5, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 373
+    :goto_192
+    invoke-direct {v0, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v3
 
-    invoke-static {v2, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v5, Lreynier/eldritchcompanion/GUI/fx/CardFx$8;
+
+    invoke-direct {v5, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$8;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
+
+    const-string v6, "rd_ic_book"
+
+    const/16 v7, 0x12
+
+    invoke-direct {v0, v6, v7, v3, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->iconButton(Ljava/lang/String;IILjava/lang/Runnable;)Landroid/view/View;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
+
+    .line 379
+    iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    invoke-virtual {v3, v12}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/widget/ImageView;
+
+    iput-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookIcon:Landroid/widget/ImageView;
+
+    .line 380
+    iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
+
+    iget-object v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    const-string v6, "rd_glossary"
+
+    invoke-static {v5, v6}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v3, v5}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 381
+    invoke-direct {v0, v9}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->showBook(Z)V
+
+    .line 382
+    iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
+
+    iget-boolean v5, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v5, :cond_1cc
+
+    invoke-static {v2, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    goto :goto_1d8
 
-    .line 354
-    return-object v0
+    :cond_1cc
+    invoke-direct {v0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v2
+
+    invoke-direct {v0, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v4
+
+    invoke-static {v2, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    :goto_1d8
+    invoke-virtual {v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 383
+    return-object v1
 .end method
 
 .method private iconButton(Ljava/lang/String;IILjava/lang/Runnable;)Landroid/view/View;
     .registers 8
 
-    .line 366
+    .line 395
     new-instance p3, Landroid/widget/FrameLayout;
 
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {p3, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 367
+    .line 396
     new-instance v0, Landroid/widget/ImageView;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 368
+    .line 397
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-static {v1, p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->drawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
@@ -2748,7 +3133,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 369
+    .line 398
     new-instance p1, Landroid/widget/FrameLayout$LayoutParams;
 
     int-to-float p2, p2
@@ -2767,7 +3152,7 @@
 
     invoke-virtual {p3, v0, p1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 370
+    .line 399
     const/high16 p1, 0x41000000    # 8.0f
 
     invoke-direct {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -2780,48 +3165,58 @@
 
     invoke-static {p3, p1, p2, p4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
 
-    .line 371
+    .line 400
     return-object p3
 .end method
 
 .method private kicker(Landroid/widget/TextView;)Landroid/widget/TextView;
     .registers 4
 
-    .line 653
-    const/4 v0, 0x2
+    .line 722
+    iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    const/high16 v1, 0x41200000    # 10.0f
+    if-eqz v0, :cond_7
 
-    invoke-virtual {p1, v0, v1}, Landroid/widget/TextView;->setTextSize(IF)V
+    const/high16 v0, 0x41300000    # 11.0f
 
-    .line 654
+    goto :goto_9
+
+    :cond_7
+    const/high16 v0, 0x41200000    # 10.0f
+
+    :goto_9
+    const/4 v1, 0x2
+
+    invoke-virtual {p1, v1, v0}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 723
     const v0, -0x94a0b8
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 655
+    .line 724
     const v0, 0x3dcccccd    # 0.1f
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 656
+    .line 725
     sget-object v0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 657
+    .line 726
     const/16 v0, 0x11
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 658
+    .line 727
     return-object p1
 .end method
 
 .method private lang(Ljava/lang/String;Ljava/lang/String;)V
     .registers 6
 
-    .line 455
+    .line 491
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
@@ -2836,10 +3231,10 @@
 
     move-result-object p1
 
-    .line 456
+    .line 492
     if-eqz p1, :cond_20
 
-    .line 457
+    .line 493
     const/high16 v0, 0x40c00000    # 6.0f
 
     invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -2848,23 +3243,59 @@
 
     int-to-float v0, v0
 
-    const/4 v1, 0x0
+    new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;
 
-    new-instance v2, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;
+    invoke-direct {v1, p0, p2}, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Ljava/lang/String;)V
 
-    invoke-direct {v2, p0, p2}, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;-><init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Ljava/lang/String;)V
+    const/4 p2, 0x0
 
-    invoke-static {p1, v0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
+    invoke-static {p1, v0, p2, v1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
 
-    .line 464
+    .line 500
     :cond_20
     return-void
+.end method
+
+.method private measure()I
+    .registers 3
+
+    .line 681
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-virtual {v0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+
+    move-result-object v0
+
+    iget v0, v0, Landroid/content/res/Configuration;->screenWidthDp:I
+
+    add-int/lit8 v0, v0, -0x38
+
+    add-int/lit8 v0, v0, -0x44
+
+    .line 683
+    const/16 v1, 0x258
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v0
+
+    return v0
 .end method
 
 .method private menu(Ljava/lang/String;Ljava/lang/String;)V
     .registers 7
 
-    .line 792
+    .line 875
     new-instance v0, Landroid/widget/PopupMenu;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
@@ -2877,7 +3308,7 @@
 
     move-result-object v0
 
-    .line 793
+    .line 876
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->getMenuInflater()Landroid/view/MenuInflater;
@@ -2894,12 +3325,14 @@
 
     invoke-virtual {v1, p1, v0}, Landroid/view/MenuInflater;->inflate(ILandroid/view/Menu;)V
 
-    .line 794
+    .line 877
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    const-string v1, "id"
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    invoke-static {p1, v1, p2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    const-string v2, "id"
+
+    invoke-static {v1, v2, p2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p2
 
@@ -2909,14 +3342,14 @@
 
     invoke-virtual {p1, p2}, Landroid/app/Activity;->onOptionsItemSelected(Landroid/view/MenuItem;)Z
 
-    .line 795
+    .line 878
     return-void
 .end method
 
 .method private page(I)V
     .registers 9
 
-    .line 395
+    .line 424
     sget-object v0, Lreynier/eldritchcompanion/Decks;->CARDS:Lreynier/eldritchcompanion/Decks;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->key:Ljava/lang/String;
@@ -2925,7 +3358,7 @@
 
     move-result-object v0
 
-    .line 396
+    .line 425
     if-eqz v0, :cond_9e
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -2936,7 +3369,7 @@
 
     goto/16 :goto_9e
 
-    .line 399
+    .line 428
     :cond_12
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -2946,14 +3379,14 @@
 
     if-lt p1, v1, :cond_1e
 
-    .line 400
+    .line 429
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result p1
 
     sub-int/2addr p1, v2
 
-    .line 402
+    .line 431
     :cond_1e
     invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -2961,7 +3394,7 @@
 
     check-cast v1, Lreynier/eldritchcompanion/Card;
 
-    .line 403
+    .line 432
     iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->title:Landroid/widget/TextView;
 
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->deckTitle()Ljava/lang/String;
@@ -2970,7 +3403,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 404
+    .line 433
     iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->meta:Landroid/widget/TextView;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -3007,7 +3440,7 @@
 
     move-result-object v4
 
-    .line 405
+    .line 434
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v0
@@ -3040,15 +3473,15 @@
 
     move-result-object p1
 
-    .line 404
+    .line 433
     invoke-virtual {v3, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 406
+    .line 435
     iget-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardPile:Z
 
     if-eqz p1, :cond_8a
 
-    .line 407
+    .line 436
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->thumb:Landroid/widget/ImageView;
 
     iget-object v0, v1, Lreynier/eldritchcompanion/Card;->region:Ljava/lang/String;
@@ -3065,7 +3498,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 409
+    .line 438
     :cond_8a
     iget-object p1, v1, Lreynier/eldritchcompanion/Card;->ID:Ljava/lang/String;
 
@@ -3073,7 +3506,7 @@
 
     move-result-object p1
 
-    .line 410
+    .line 439
     if-eqz p1, :cond_99
 
     invoke-direct {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->fill(Landroid/view/View;)I
@@ -3090,10 +3523,10 @@
     :goto_9a
     invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->showBook(Z)V
 
-    .line 411
+    .line 440
     return-void
 
-    .line 397
+    .line 426
     :cond_9e
     :goto_9e
     return-void
@@ -3102,7 +3535,7 @@
 .method private pageOf(Ljava/lang/String;)Landroid/view/View;
     .registers 7
 
-    .line 415
+    .line 444
     const/4 v0, 0x0
 
     :goto_1
@@ -3114,14 +3547,14 @@
 
     if-ge v0, v1, :cond_2f
 
-    .line 416
+    .line 445
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-virtual {v1, v0}, Landroid/support/v4/view/ViewPager;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 417
+    .line 446
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const-string v3, "id"
@@ -3138,7 +3571,7 @@
 
     check-cast v2, Landroid/widget/TextView;
 
-    .line 418
+    .line 447
     if-eqz v2, :cond_2c
 
     invoke-virtual {v2}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
@@ -3151,16 +3584,16 @@
 
     if-eqz v2, :cond_2c
 
-    .line 419
+    .line 448
     return-object v1
 
-    .line 415
+    .line 444
     :cond_2c
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 422
+    .line 451
     :cond_2f
     const/4 p1, 0x0
 
@@ -3170,7 +3603,7 @@
 .method private ready()V
     .registers 4
 
-    .line 244
+    .line 267
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
@@ -3179,16 +3612,16 @@
 
     if-eqz v0, :cond_9
 
-    .line 245
+    .line 268
     return-void
 
-    .line 247
+    .line 270
     :cond_9
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     check-cast v0, Landroid/support/v4/view/ViewPager$OnPageChangeListener;
 
-    .line 248
+    .line 271
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     new-instance v2, Lreynier/eldritchcompanion/GUI/fx/CardFx$3;
@@ -3197,7 +3630,7 @@
 
     invoke-virtual {v1, v2}, Landroid/support/v4/view/ViewPager;->setOnPageChangeListener(Landroid/support/v4/view/ViewPager$OnPageChangeListener;)V
 
-    .line 265
+    .line 288
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-virtual {v0}, Landroid/support/v4/view/ViewPager;->getCurrentItem()I
@@ -3206,29 +3639,31 @@
 
     invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->page(I)V
 
-    .line 266
+    .line 289
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_2a
+    if-eqz v0, :cond_2c
 
-    .line 267
+    .line 290
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
+
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->segmented(Landroid/view/ViewGroup;)V
 
-    .line 268
+    .line 291
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->styleTerms()V
 
-    .line 270
-    :cond_2a
+    .line 293
+    :cond_2c
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->flipIn()V
 
-    .line 271
+    .line 294
     return-void
 .end method
 
 .method private relabel()V
     .registers 5
 
-    .line 508
+    .line 544
     const/4 v0, 0x0
 
     :goto_1
@@ -3240,7 +3675,7 @@
 
     if-ge v0, v1, :cond_29
 
-    .line 509
+    .line 545
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     invoke-virtual {v1, v0}, Landroid/support/v4/view/ViewPager;->getChildAt(I)Landroid/view/View;
@@ -3255,10 +3690,10 @@
 
     check-cast v1, Landroid/widget/TextView;
 
-    .line 510
+    .line 546
     if-eqz v1, :cond_26
 
-    .line 511
+    .line 547
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->deckTitle()Ljava/lang/String;
@@ -3271,13 +3706,13 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 508
+    .line 544
     :cond_26
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 514
+    .line 550
     :cond_29
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
@@ -3287,12 +3722,14 @@
 
     invoke-direct {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->page(I)V
 
-    .line 515
+    .line 551
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->shuffleBtn:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_41
+    if-eqz v0, :cond_43
 
-    .line 516
+    .line 552
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->shuffleBtn:Landroid/widget/TextView;
+
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const-string v2, "rd_shuffle"
@@ -3303,31 +3740,31 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 518
-    :cond_41
+    .line 554
+    :cond_43
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardBtn:Landroid/widget/TextView;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     iget-boolean v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardPile:Z
 
-    if-eqz v2, :cond_4c
+    if-eqz v2, :cond_4e
 
     const-string v2, "rd_remove"
 
-    goto :goto_4e
+    goto :goto_50
 
-    :cond_4c
+    :cond_4e
     const-string v2, "rd_discard"
 
-    :goto_4e
+    :goto_50
     invoke-static {v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 519
+    .line 555
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
@@ -3340,24 +3777,24 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 520
+    .line 556
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->fillGlossary()V
 
-    .line 521
+    .line 557
     return-void
 .end method
 
 .method private reshuffle()V
     .registers 3
 
-    .line 814
+    .line 897
     const-string v0, "menu_card_actions"
 
     const-string v1, "action_shuffle_deck"
 
     invoke-direct {p0, v0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->menu(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 815
+    .line 898
     new-instance v0, Landroid/content/Intent;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
@@ -3368,31 +3805,31 @@
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Intent;)V
 
-    .line 816
+    .line 899
     const/high16 v1, 0x10000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 817
+    .line 900
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-virtual {v1, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 818
+    .line 901
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
 
-    .line 819
+    .line 902
     return-void
 .end method
 
 .method private showBook(Z)V
     .registers 4
 
-    .line 362
+    .line 391
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookBtn:Landroid/view/View;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->termsMap:Ljava/lang/String;
@@ -3415,108 +3852,108 @@
     :goto_10
     invoke-virtual {v0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    .line 363
+    .line 392
     return-void
 .end method
 
 .method private shuffle()V
-    .registers 7
+    .registers 9
 
-    .line 799
+    .line 882
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reduced:Z
 
     if-eqz v0, :cond_8
 
-    .line 800
+    .line 883
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->reshuffle()V
 
-    .line 801
+    .line 884
     return-void
 
-    .line 803
+    .line 886
     :cond_8
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
-    const/4 v1, 0x6
+    .line 887
+    const/high16 v1, 0x41000000    # 8.0f
 
-    new-array v1, v1, [F
+    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    const/4 v2, 0x0
+    move-result v2
 
-    const/4 v3, 0x0
+    neg-int v2, v2
 
-    aput v3, v1, v2
+    int-to-float v2, v2
 
-    const/4 v2, 0x1
+    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    .line 804
-    const/high16 v4, 0x41000000    # 8.0f
+    move-result v1
 
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    int-to-float v1, v1
 
-    move-result v5
+    const/high16 v3, 0x40a00000    # 5.0f
 
-    neg-int v5, v5
+    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    int-to-float v5, v5
+    move-result v4
 
-    aput v5, v1, v2
+    neg-int v4, v4
+
+    int-to-float v4, v4
+
+    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    const/4 v5, 0x6
+
+    new-array v5, v5, [F
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    aput v7, v5, v6
+
+    const/4 v6, 0x1
+
+    aput v2, v5, v6
 
     const/4 v2, 0x2
 
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    aput v1, v5, v2
 
-    move-result v4
+    const/4 v1, 0x3
 
-    int-to-float v4, v4
+    aput v4, v5, v1
 
-    aput v4, v1, v2
+    const/4 v1, 0x4
 
-    const/4 v2, 0x3
+    aput v3, v5, v1
 
-    const/high16 v4, 0x40a00000    # 5.0f
+    const/4 v1, 0x5
 
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    aput v7, v5, v1
 
-    move-result v5
+    .line 886
+    const-string v1, "translationX"
 
-    neg-int v5, v5
-
-    int-to-float v5, v5
-
-    aput v5, v1, v2
-
-    const/4 v2, 0x4
-
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    aput v4, v1, v2
-
-    const/4 v2, 0x5
-
-    aput v3, v1, v2
-
-    .line 803
-    const-string v2, "translationX"
-
-    invoke-static {v0, v2, v1}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Ljava/lang/String;[F)Landroid/animation/ObjectAnimator;
+    invoke-static {v0, v1, v5}, Landroid/animation/ObjectAnimator;->ofFloat(Ljava/lang/Object;Ljava/lang/String;[F)Landroid/animation/ObjectAnimator;
 
     move-result-object v0
 
+    .line 887
     const-wide/16 v1, 0x1c2
 
-    .line 804
     invoke-virtual {v0, v1, v2}, Landroid/animation/ObjectAnimator;->setDuration(J)Landroid/animation/ObjectAnimator;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/animation/ObjectAnimator;->start()V
 
-    .line 805
+    .line 888
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/CardFx$11;
@@ -3527,29 +3964,29 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/support/v4/view/ViewPager;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 811
+    .line 894
     return-void
 .end method
 
 .method private singleHead(Landroid/widget/TextView;)Landroid/widget/LinearLayout;
     .registers 6
 
-    .line 626
+    .line 695
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 627
+    .line 696
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 628
+    .line 697
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 629
+    .line 698
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->deckTitle()Ljava/lang/String;
@@ -3562,17 +3999,17 @@
 
     move-result-object v1
 
-    .line 630
+    .line 699
     const v2, 0x3e0f5c29    # 0.14f
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 631
+    .line 700
     const-string v2, "rd_kicker"
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
 
-    .line 632
+    .line 701
     const/4 v2, -0x2
 
     invoke-static {v2, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
@@ -3581,19 +4018,29 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 635
-    const/4 v1, 0x2
+    .line 704
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    const/high16 v2, 0x41e00000    # 28.0f
+    if-eqz v1, :cond_35
 
-    invoke-virtual {p1, v1, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+    const/high16 v1, 0x42200000    # 40.0f
 
-    .line 636
+    goto :goto_37
+
+    :cond_35
+    const/high16 v1, 0x41e00000    # 28.0f
+
+    :goto_37
+    const/4 v2, 0x2
+
+    invoke-virtual {p1, v2, v1}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 705
     const v1, -0xd5dbe0
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 637
+    .line 706
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-static {v1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->caslon(Landroid/content/Context;)Landroid/graphics/Typeface;
@@ -3602,44 +4049,56 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 638
+    .line 707
     const/16 v1, 0x11
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 639
+    .line 708
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v1, :cond_56
+
+    const/16 v1, 0x8
+
+    goto :goto_57
+
+    :cond_56
     const/4 v1, 0x6
 
+    :goto_57
     invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
     invoke-virtual {v0, p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 641
+    .line 710
     new-instance p1, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v1, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
 
-    const/4 v2, 0x3
+    const v2, -0x7585a6
 
-    new-array v2, v2, [I
+    const v3, 0x8a7a5a
 
-    fill-array-data v2, :array_84
+    filled-new-array {v3, v2, v3}, [I
+
+    move-result-object v2
 
     invoke-direct {p1, v1, v2}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 643
+    .line 712
     new-instance v1, Landroid/view/View;
 
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 644
+    .line 713
     invoke-virtual {v1, p1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 645
+    .line 714
     const/high16 p1, 0x430c0000    # 140.0f
 
     invoke-direct {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -3656,7 +4115,7 @@
 
     move-result-object p1
 
-    .line 646
+    .line 715
     const/high16 v2, 0x41200000    # 10.0f
 
     invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -3665,37 +4124,28 @@
 
     iput v2, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 647
+    .line 716
     invoke-virtual {v0, v1, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 648
+    .line 717
     return-object v0
-
-    nop
-
-    :array_84
-    .array-data 4
-        0x8a7a5a
-        -0x7585a6
-        0x8a7a5a
-    .end array-data
 .end method
 
 .method private skin(Landroid/view/View;)V
-    .registers 18
+    .registers 19
 
-    .line 548
+    .line 584
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
 
     iget-object v2, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    const-string v3, "id"
+    const-string v3, "cardScroll"
 
-    const-string v4, "cardScroll"
+    const-string v4, "id"
 
-    invoke-static {v2, v3, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v2, v4, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v2
 
@@ -3705,20 +4155,20 @@
 
     check-cast v2, Landroid/widget/ScrollView;
 
-    .line 549
-    if-eqz v2, :cond_171
+    .line 585
+    if-eqz v2, :cond_22e
 
-    const-string v4, "rd_gloss"
+    const-string v3, "rd_gloss"
 
-    invoke-virtual {v1, v4}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+    invoke-virtual {v1, v3}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v1
 
     if-eqz v1, :cond_20
 
-    goto/16 :goto_171
+    goto/16 :goto_22e
 
-    .line 552
+    .line 588
     :cond_20
     invoke-virtual {v2}, Landroid/widget/ScrollView;->getParent()Landroid/view/ViewParent;
 
@@ -3726,52 +4176,42 @@
 
     check-cast v1, Landroid/widget/RelativeLayout;
 
-    .line 553
-    const/4 v4, 0x0
+    .line 589
+    const/4 v3, 0x0
 
-    invoke-virtual {v2, v4}, Landroid/widget/ScrollView;->getChildAt(I)Landroid/view/View;
+    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->getChildAt(I)Landroid/view/View;
 
     move-result-object v5
 
     check-cast v5, Landroid/widget/LinearLayout;
 
-    .line 554
+    .line 590
     iget-object v6, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const-string v7, "idBox"
 
-    invoke-static {v6, v3, v7}, Lreynier/eldritchcompanion/GUI/fx/Ui;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v6, v4, v7}, Lreynier/eldritchcompanion/GUI/fx/Ui;->resId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 
-    move-result v3
+    move-result v4
 
-    invoke-virtual {v1, v3}, Landroid/widget/RelativeLayout;->findViewById(I)Landroid/view/View;
+    invoke-virtual {v1, v4}, Landroid/widget/RelativeLayout;->findViewById(I)Landroid/view/View;
 
-    move-result-object v3
+    move-result-object v4
 
-    check-cast v3, Landroid/widget/TextView;
+    check-cast v4, Landroid/widget/TextView;
 
-    .line 555
-    const/4 v6, 0x3
+    .line 591
+    const-string v6, "topName"
 
-    new-array v7, v6, [Landroid/widget/TextView;
+    invoke-direct {v0, v1, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
 
-    const-string v8, "topName"
+    move-result-object v6
 
-    invoke-direct {v0, v1, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
+    const-string v7, "middleName"
 
-    move-result-object v8
+    invoke-direct {v0, v1, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
 
-    aput-object v8, v7, v4
-
-    const-string v8, "middleName"
-
-    invoke-direct {v0, v1, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v8
-
-    const/4 v9, 0x1
-
-    aput-object v8, v7, v9
+    move-result-object v7
 
     const-string v8, "bottomName"
 
@@ -3779,20 +4219,26 @@
 
     move-result-object v8
 
-    const/4 v10, 0x2
+    const/4 v9, 0x3
 
-    aput-object v8, v7, v10
+    new-array v10, v9, [Landroid/widget/TextView;
 
-    .line 556
-    new-array v8, v6, [Landroid/widget/TextView;
+    aput-object v6, v10, v3
 
-    const-string v11, "topEncounter"
+    const/4 v6, 0x1
 
-    invoke-direct {v0, v1, v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
+    aput-object v7, v10, v6
 
-    move-result-object v11
+    const/4 v7, 0x2
 
-    aput-object v11, v8, v4
+    aput-object v8, v10, v7
+
+    .line 592
+    const-string v8, "topEncounter"
+
+    invoke-direct {v0, v1, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v8
 
     const-string v11, "middleEncounter"
 
@@ -3800,318 +4246,558 @@
 
     move-result-object v11
 
-    aput-object v11, v8, v9
+    .line 593
+    const-string v12, "bottomEncounter"
 
-    .line 557
-    const-string v11, "bottomEncounter"
-
-    invoke-direct {v0, v1, v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v11
-
-    aput-object v11, v8, v10
-
-    .line 559
-    invoke-virtual {v1, v4, v4, v4, v4}, Landroid/widget/RelativeLayout;->setPadding(IIII)V
-
-    .line 560
-    const v11, -0x10192d
-
-    invoke-virtual {v1, v11}, Landroid/widget/RelativeLayout;->setBackgroundColor(I)V
-
-    .line 561
-    new-instance v11, Landroid/widget/ImageView;
-
-    iget-object v12, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    invoke-direct {v11, v12}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-
-    .line 562
-    iget-object v12, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
-
-    const-string v13, "rd_paper"
-
-    invoke-static {v12, v13}, Lreynier/eldritchcompanion/GUI/fx/Ui;->drawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+    invoke-direct {v0, v1, v12}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v12
 
-    invoke-virtual {v11, v12}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+    new-array v13, v9, [Landroid/widget/TextView;
 
-    .line 563
-    sget-object v12, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+    aput-object v8, v13, v3
 
-    invoke-virtual {v11, v12}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    aput-object v11, v13, v6
 
-    .line 564
-    new-instance v12, Landroid/widget/RelativeLayout$LayoutParams;
+    aput-object v12, v13, v7
 
-    const/4 v13, -0x1
+    .line 595
+    invoke-virtual {v1, v3, v3, v3, v3}, Landroid/widget/RelativeLayout;->setPadding(IIII)V
 
-    invoke-direct {v12, v13, v13}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    .line 596
+    const v8, -0x10192d
 
-    invoke-virtual {v1, v11, v4, v12}, Landroid/widget/RelativeLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v8}, Landroid/widget/RelativeLayout;->setBackgroundColor(I)V
 
-    .line 566
-    iget-boolean v11, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardPile:Z
+    .line 597
+    new-instance v8, Landroid/widget/ImageView;
 
-    const/16 v12, 0xc
+    iget-object v11, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    if-nez v11, :cond_bf
+    invoke-direct {v8, v11}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    iget-object v11, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    .line 598
+    iget-object v11, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    iget v11, v11, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footHeight:I
+    const-string v12, "rd_paper"
 
-    if-lez v11, :cond_bf
+    invoke-static {v11, v12}, Lreynier/eldritchcompanion/GUI/fx/Ui;->drawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
 
-    .line 567
+    move-result-object v11
+
+    invoke-virtual {v8, v11}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 599
+    sget-object v11, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {v8, v11}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    .line 600
     new-instance v11, Landroid/widget/RelativeLayout$LayoutParams;
 
-    iget-object v14, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
+    const/4 v12, -0x1
 
-    iget v14, v14, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footHeight:I
+    invoke-direct {v11, v12, v12}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
 
-    int-to-float v14, v14
+    invoke-virtual {v1, v8, v3, v11}, Landroid/widget/RelativeLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 568
-    invoke-direct {v0, v14}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    .line 602
+    iget-boolean v8, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardPile:Z
 
-    move-result v14
+    const/16 v11, 0xc
 
-    invoke-direct {v11, v13, v14}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    const/high16 v14, 0x3f800000    # 1.0f
 
-    .line 569
-    invoke-virtual {v11, v12}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
+    if-nez v8, :cond_cd
 
-    .line 570
-    invoke-direct/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->footArt()Landroid/widget/ImageView;
+    iget-object v8, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    move-result-object v14
+    iget v8, v8, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footHeight:I
 
-    invoke-virtual {v1, v14, v9, v11}, Landroid/widget/RelativeLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    if-lez v8, :cond_cd
 
-    .line 573
-    :cond_bf
-    new-instance v11, Landroid/widget/RelativeLayout$LayoutParams;
+    .line 603
+    new-instance v8, Landroid/widget/RelativeLayout$LayoutParams;
 
-    invoke-direct {v11, v13, v13}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+    iget-object v15, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->d:Lreynier/eldritchcompanion/GUI/fx/CardFx$D;
 
-    .line 575
-    invoke-virtual {v2, v11}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    iget v15, v15, Lreynier/eldritchcompanion/GUI/fx/CardFx$D;->footHeight:I
 
-    .line 576
-    const/high16 v11, 0x41b00000    # 22.0f
+    int-to-float v15, v15
 
-    invoke-direct {v0, v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    .line 604
+    iget-boolean v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    move-result v14
+    if-eqz v7, :cond_b8
 
-    invoke-direct {v0, v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    const v7, 0x3fcccccd    # 1.6f
+
+    goto :goto_ba
+
+    :cond_b8
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    :goto_ba
+    mul-float v15, v15, v7
+
+    invoke-direct {v0, v15}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v7
+
+    invoke-direct {v8, v12, v7}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+
+    .line 605
+    invoke-virtual {v8, v11}, Landroid/widget/RelativeLayout$LayoutParams;->addRule(I)V
+
+    .line 606
+    invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->footArt()Landroid/widget/ImageView;
+
+    move-result-object v7
+
+    invoke-virtual {v1, v7, v6, v8}, Landroid/widget/RelativeLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    .line 609
+    :cond_cd
+    new-instance v7, Landroid/widget/RelativeLayout$LayoutParams;
+
+    invoke-direct {v7, v12, v12}, Landroid/widget/RelativeLayout$LayoutParams;-><init>(II)V
+
+    .line 611
+    invoke-virtual {v2, v7}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 612
+    iget-boolean v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    const/high16 v8, 0x42f00000    # 120.0f
+
+    if-eqz v7, :cond_f3
+
+    .line 613
+    const/high16 v7, 0x42080000    # 34.0f
+
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v15
+
+    const/high16 v11, 0x41f00000    # 30.0f
 
     invoke-direct {v0, v11}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v11
 
-    const/high16 v12, 0x42f00000    # 120.0f
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    invoke-direct {v0, v12}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+    move-result v7
 
-    move-result v12
+    invoke-direct {v0, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
-    invoke-virtual {v2, v14, v15, v11, v12}, Landroid/widget/ScrollView;->setPadding(IIII)V
+    move-result v8
 
-    .line 577
-    invoke-virtual {v2, v4}, Landroid/widget/ScrollView;->setClipToPadding(Z)V
+    invoke-virtual {v2, v15, v11, v7, v8}, Landroid/widget/ScrollView;->setPadding(IIII)V
 
-    .line 579
-    invoke-static {v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->detach(Landroid/view/View;)V
+    goto :goto_108
 
-    .line 580
+    .line 615
+    :cond_f3
+    const/high16 v7, 0x41b00000    # 22.0f
+
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v11
+
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v15
+
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v7
+
+    invoke-direct {v0, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v8
+
+    invoke-virtual {v2, v11, v15, v7, v8}, Landroid/widget/ScrollView;->setPadding(IIII)V
+
+    .line 617
+    :goto_108
+    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->setClipToPadding(Z)V
+
+    .line 619
+    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->detach(Landroid/view/View;)V
+
+    .line 620
     invoke-virtual {v5}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 584
-    aget-object v2, v7, v9
+    .line 624
+    aget-object v2, v10, v6
 
     invoke-virtual {v2}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
     move-result-object v2
 
-    const-string v11, "PASS"
+    const-string v7, "PASS"
 
-    invoke-virtual {v11, v2}, Ljava/lang/String;->contentEquals(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v7, v2}, Ljava/lang/String;->contentEquals(Ljava/lang/CharSequence;)Z
 
     move-result v2
 
-    .line 586
-    invoke-direct/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->glossaryPanel()Landroid/widget/LinearLayout;
+    .line 627
+    iget-boolean v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->rail:Z
 
-    move-result-object v11
+    if-eqz v7, :cond_125
 
-    const/4 v12, -0x2
+    if-nez v2, :cond_125
 
-    invoke-static {v13, v12}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v7, 0x1
 
-    move-result-object v14
+    goto :goto_126
 
-    invoke-virtual {v5, v11, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :cond_125
+    const/4 v7, 0x0
 
-    .line 589
-    const/4 v11, 0x4
+    .line 628
+    :goto_126
+    iget-boolean v8, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    const/16 v14, 0x12
+    const/4 v11, -0x2
 
-    if-eqz v2, :cond_13a
+    if-eqz v8, :cond_139
 
-    .line 590
-    aget-object v2, v7, v4
+    if-nez v7, :cond_139
+
+    .line 629
+    new-instance v8, Landroid/widget/FrameLayout$LayoutParams;
+
+    invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->measure()I
+
+    move-result v15
+
+    invoke-direct {v8, v15, v11, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    invoke-virtual {v5, v8}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 633
+    :cond_139
+    invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->glossaryPanel()Landroid/widget/LinearLayout;
+
+    move-result-object v8
+
+    invoke-static {v12, v11}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v15
+
+    invoke-virtual {v5, v8, v15}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 636
+    const/4 v8, 0x4
+
+    if-eqz v2, :cond_192
+
+    .line 637
+    aget-object v2, v10, v3
 
     invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->singleHead(Landroid/widget/TextView;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    invoke-static {v13, v12}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {v12, v11}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v12
+    move-result-object v7
 
-    invoke-virtual {v5, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 592
+    .line 639
     nop
 
-    :goto_112
-    if-ge v4, v6, :cond_155
+    :goto_155
+    if-ge v3, v9, :cond_20f
 
-    .line 593
-    if-lez v4, :cond_123
+    .line 640
+    if-lez v3, :cond_16f
 
-    .line 594
-    aget-object v2, v7, v4
+    .line 641
+    aget-object v2, v10, v3
 
     invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->kicker(Landroid/widget/TextView;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-direct {v0, v14}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
+    iget-boolean v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    move-result-object v12
+    if-eqz v7, :cond_166
 
-    invoke-virtual {v5, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/16 v7, 0x1a
 
-    .line 596
-    :cond_123
-    aget-object v2, v8, v4
+    goto :goto_168
 
-    invoke-direct {v0, v2, v9}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->body(Landroid/widget/TextView;Z)V
+    :cond_166
+    const/16 v7, 0x12
 
-    .line 597
-    aget-object v2, v8, v4
+    :goto_168
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
 
-    if-nez v4, :cond_12f
+    move-result-object v7
 
-    const/16 v12, 0xc
+    invoke-virtual {v5, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    goto :goto_130
+    .line 643
+    :cond_16f
+    aget-object v2, v13, v3
 
-    :cond_12f
-    const/4 v12, 0x4
+    invoke-direct {v0, v2, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->body(Landroid/widget/TextView;Z)V
 
-    :goto_130
-    invoke-direct {v0, v12}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
+    .line 644
+    aget-object v2, v13, v3
 
-    move-result-object v12
+    iget-boolean v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    invoke-virtual {v5, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    if-nez v3, :cond_182
 
-    .line 592
-    add-int/lit8 v4, v4, 0x1
+    if-eqz v7, :cond_17f
 
-    goto :goto_112
+    const/16 v7, 0x16
 
-    .line 600
-    :cond_13a
-    nop
+    goto :goto_188
 
-    :goto_13b
-    if-ge v4, v6, :cond_155
+    :cond_17f
+    const/16 v7, 0xc
 
-    .line 601
-    aget-object v2, v7, v4
+    goto :goto_188
 
-    aget-object v9, v8, v4
+    :cond_182
+    if-eqz v7, :cond_187
 
-    invoke-direct {v0, v2, v9, v4}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->station(Landroid/widget/TextView;Landroid/widget/TextView;I)Landroid/widget/LinearLayout;
+    const/16 v7, 0x8
 
-    move-result-object v2
+    goto :goto_188
 
-    if-nez v4, :cond_149
+    :cond_187
+    const/4 v7, 0x4
+
+    :goto_188
+    invoke-direct {v0, v7}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v7
+
+    invoke-virtual {v5, v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 639
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_155
+
+    .line 646
+    :cond_192
+    if-eqz v7, :cond_1f3
+
+    .line 647
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    iget-object v7, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-direct {v2, v7}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 648
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 649
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setBaselineAligned(Z)V
+
+    .line 650
+    const/4 v7, 0x0
+
+    :goto_1a2
+    if-ge v7, v9, :cond_1eb
+
+    .line 651
+    if-lez v7, :cond_1be
+
+    .line 652
+    new-instance v15, Landroid/view/View;
+
+    iget-object v9, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-direct {v15, v9}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 653
+    const v9, 0x478a7a5a
+
+    invoke-virtual {v15, v9}, Landroid/view/View;->setBackgroundColor(I)V
+
+    .line 654
+    invoke-direct {v0, v14}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v9
+
+    invoke-static {v9, v12}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v9
+
+    invoke-virtual {v2, v15, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 656
+    :cond_1be
+    aget-object v9, v10, v7
+
+    aget-object v15, v13, v7
+
+    invoke-direct {v0, v9, v15, v7, v6}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->station(Landroid/widget/TextView;Landroid/widget/TextView;IZ)Landroid/widget/LinearLayout;
+
+    move-result-object v9
+
+    .line 657
+    const/high16 v15, 0x41e00000    # 28.0f
+
+    if-nez v7, :cond_1cc
+
+    const/4 v6, 0x0
+
+    goto :goto_1d2
+
+    :cond_1cc
+    invoke-direct {v0, v15}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v16
+
+    move/from16 v6, v16
+
+    :goto_1d2
+    const/4 v12, 0x2
+
+    if-ne v7, v12, :cond_1d7
+
+    const/4 v12, 0x0
+
+    goto :goto_1db
+
+    :cond_1d7
+    invoke-direct {v0, v15}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
+
+    move-result v12
+
+    :goto_1db
+    invoke-virtual {v9, v6, v3, v12, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 658
+    invoke-static {v3, v11, v14}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v6
+
+    invoke-virtual {v2, v9, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 650
+    add-int/lit8 v7, v7, 0x1
+
+    const/4 v6, 0x1
+
+    const/4 v9, 0x3
+
+    const/4 v12, -0x1
+
+    goto :goto_1a2
+
+    .line 660
+    :cond_1eb
+    invoke-direct {v0, v8}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v5, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 661
+    goto :goto_20f
+
+    .line 662
+    :cond_1f3
+    const/4 v2, 0x0
+
+    :goto_1f4
+    const/4 v6, 0x3
+
+    if-ge v2, v6, :cond_20f
+
+    .line 663
+    aget-object v7, v10, v2
+
+    aget-object v9, v13, v2
+
+    invoke-direct {v0, v7, v9, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->station(Landroid/widget/TextView;Landroid/widget/TextView;IZ)Landroid/widget/LinearLayout;
+
+    move-result-object v7
+
+    if-nez v2, :cond_203
 
     const/4 v9, 0x4
 
-    goto :goto_14b
+    goto :goto_205
 
-    :cond_149
+    :cond_203
     const/16 v9, 0x12
 
-    :goto_14b
+    :goto_205
     invoke-direct {v0, v9}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v9
 
-    invoke-virtual {v5, v2, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v7, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 600
-    add-int/lit8 v4, v4, 0x1
+    .line 662
+    add-int/lit8 v2, v2, 0x1
 
-    goto :goto_13b
+    goto :goto_1f4
 
-    .line 605
-    :cond_155
+    .line 667
+    :cond_20f
+    :goto_20f
     const/high16 v2, 0x41300000    # 11.0f
 
-    invoke-virtual {v3, v10, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+    const/4 v12, 0x2
 
-    .line 606
+    invoke-virtual {v4, v12, v2}, Landroid/widget/TextView;->setTextSize(IF)V
+
+    .line 668
     const v2, -0x94a0b8
 
-    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 607
+    .line 669
     const v2, 0x800005
 
-    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 608
-    invoke-direct {v0, v14}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
+    .line 670
+    const/16 v2, 0x12
+
+    invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    invoke-virtual {v5, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v4, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 610
+    .line 672
     invoke-direct {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->fill(Landroid/view/View;)I
 
-    .line 611
+    .line 673
     return-void
 
-    .line 550
-    :cond_171
-    :goto_171
+    .line 586
+    :cond_22e
+    :goto_22e
     return-void
 .end method
 
 .method private spine()V
     .registers 4
 
-    .line 872
+    .line 955
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setPivotX(F)V
 
-    .line 873
+    .line 956
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->pager:Landroid/support/v4/view/ViewPager;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
@@ -4132,56 +4818,60 @@
 
     invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setCameraDistance(F)V
 
-    .line 874
+    .line 957
     return-void
 .end method
 
 .method private start()Lreynier/eldritchcompanion/GUI/fx/Reveal;
     .registers 3
 
-    .line 498
+    .line 534
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->running:Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
-    if-eqz v0, :cond_7
+    if-eqz v0, :cond_9
 
-    .line 499
+    .line 535
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->running:Lreynier/eldritchcompanion/GUI/fx/Reveal;
+
     invoke-virtual {v0}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->stop()V
 
-    .line 501
-    :cond_7
+    .line 537
+    :cond_9
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
     invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/Reveal;-><init>()V
 
     iput-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->running:Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
-    .line 502
+    .line 538
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->running:Lreynier/eldritchcompanion/GUI/fx/Reveal;
+
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->content:Landroid/view/ViewGroup;
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->snap(Landroid/view/View;)V
 
-    .line 503
+    .line 539
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->running:Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
     return-object v0
 .end method
 
-.method private station(Landroid/widget/TextView;Landroid/widget/TextView;I)Landroid/widget/LinearLayout;
-    .registers 11
+.method private station(Landroid/widget/TextView;Landroid/widget/TextView;IZ)Landroid/widget/LinearLayout;
+    .registers 12
 
-    .line 663
+    .line 735
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 664
+    .line 736
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 666
+    .line 738
     iget-boolean v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->discardPile:Z
 
     const/4 v3, 0x0
@@ -4199,7 +4889,7 @@
 
     move-result-object p3
 
-    .line 667
+    .line 739
     :goto_18
     if-nez p3, :cond_1b
 
@@ -4230,54 +4920,54 @@
 
     move-result-object v3
 
-    .line 668
+    .line 740
     :goto_34
     const/high16 p3, 0x3f800000    # 1.0f
 
     const/4 v2, -0x1
 
-    if-eqz v3, :cond_90
+    if-eqz v3, :cond_9e
 
-    .line 669
+    .line 741
     new-instance v4, Landroid/widget/FrameLayout;
 
     iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v4, v5}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 670
+    .line 742
     new-instance v5, Landroid/widget/ImageView;
 
     iget-object v6, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v5, v6}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 671
+    .line 743
     invoke-virtual {v5, v3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 672
+    .line 744
     sget-object v3, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v5, v3}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 673
+    .line 745
     invoke-static {v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->circle(Landroid/view/View;)V
 
-    .line 674
+    .line 746
     new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v3, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v4, v5, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 676
+    .line 748
     new-instance v3, Landroid/view/View;
 
     iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     invoke-direct {v3, v5}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 677
+    .line 749
     const v5, -0x7585a6
 
     invoke-direct {p0, p3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -4290,16 +4980,26 @@
 
     invoke-virtual {v3, v5}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 678
+    .line 750
     new-instance v5, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v5, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v4, v3, v5}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 680
+    .line 752
+    iget-boolean v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v3, :cond_7e
+
+    const/high16 v3, 0x42700000    # 60.0f
+
+    goto :goto_80
+
+    :cond_7e
     const/high16 v3, 0x42600000    # 56.0f
 
+    :goto_80
     invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v5
@@ -4312,75 +5012,140 @@
 
     move-result-object v3
 
-    .line 681
+    .line 753
+    iget-boolean v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
+
+    if-eqz v5, :cond_93
+
+    const/high16 v5, 0x41800000    # 16.0f
+
+    goto :goto_95
+
+    :cond_93
     const/high16 v5, 0x41400000    # 12.0f
 
+    :goto_95
     invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
 
     move-result v5
 
     iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 682
+    .line 754
     invoke-virtual {v0, v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 685
-    :cond_90
-    new-instance v3, Landroid/widget/LinearLayout;
+    .line 757
+    :cond_9e
+    iget-boolean v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->tablet:Z
 
-    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+    if-eqz v3, :cond_a5
 
-    invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    const/high16 v3, 0x41e00000    # 28.0f
 
-    .line 686
-    const/4 v4, 0x1
+    goto :goto_a7
 
-    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    :cond_a5
+    const/high16 v3, 0x41c00000    # 24.0f
 
-    .line 687
+    :goto_a7
     const/4 v4, 0x2
 
-    const/high16 v5, 0x41c00000    # 24.0f
+    invoke-virtual {p1, v4, v3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    invoke-virtual {p1, v4, v5}, Landroid/widget/TextView;->setTextSize(IF)V
+    .line 758
+    const v3, -0xd5dbe0
 
-    .line 688
-    const v4, -0xd5dbe0
+    invoke-virtual {p1, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    invoke-virtual {p1, v4}, Landroid/widget/TextView;->setTextColor(I)V
+    .line 759
+    iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
-    .line 689
-    iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+    invoke-static {v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->caslon(Landroid/content/Context;)Landroid/graphics/Typeface;
 
-    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->caslon(Landroid/content/Context;)Landroid/graphics/Typeface;
+    move-result-object v3
 
-    move-result-object v4
+    invoke-virtual {p1, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    invoke-virtual {p1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    .line 760
+    const v3, 0x800003
 
-    .line 690
-    const v4, 0x800003
+    invoke-virtual {p1, v3}, Landroid/widget/TextView;->setGravity(I)V
 
-    invoke-virtual {p1, v4}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 691
-    const/4 v4, -0x2
-
-    invoke-static {v2, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v3, p1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 693
+    .line 761
     invoke-direct {p0, p2, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->body(Landroid/widget/TextView;Z)V
 
-    .line 694
+    .line 762
+    const/4 v3, 0x1
+
+    const/4 v4, -0x2
+
+    if-eqz p4, :cond_ee
+
+    .line 763
+    const/16 p4, 0x10
+
+    invoke-virtual {v0, p4}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 764
+    invoke-static {v1, v4, p3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object p3
+
+    invoke-virtual {v0, p1, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 765
+    new-instance p1, Landroid/widget/LinearLayout;
+
+    iget-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-direct {p1, p3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 766
+    invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 767
+    invoke-static {v2, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object p3
+
+    invoke-virtual {p1, v0, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 769
+    const/16 p3, 0xe
+
+    invoke-direct {p0, p3}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->gap(I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object p3
+
+    invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 770
+    return-object p1
+
+    .line 773
+    :cond_ee
+    new-instance p4, Landroid/widget/LinearLayout;
+
+    iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
+
+    invoke-direct {p4, v5}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 774
+    invoke-virtual {p4, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 775
+    invoke-static {v2, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {p4, p1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 777
     invoke-static {v2, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object p1
 
-    .line 696
+    .line 779
     const/high16 v2, 0x40800000    # 4.0f
 
     invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -4389,32 +5154,32 @@
 
     iput v2, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 697
-    invoke-virtual {v3, p2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 780
+    invoke-virtual {p4, p2, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 698
+    .line 781
     invoke-static {v1, v4, p3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object p1
 
-    invoke-virtual {v0, v3, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v0, p4, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 699
+    .line 782
     return-object v0
 .end method
 
 .method private styleTerms()V
     .registers 15
 
-    .line 528
+    .line 564
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
     if-nez v0, :cond_5
 
-    .line 529
+    .line 565
     return-void
 
-    .line 531
+    .line 567
     :cond_5
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
@@ -4434,14 +5199,14 @@
 
     move-result v0
 
-    .line 532
+    .line 568
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
     invoke-virtual {v1}, Landroid/widget/Button;->isEnabled()Z
 
     move-result v1
 
-    .line 533
+    .line 569
     iget-object v4, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const-string v5, "rd_elder_sign"
@@ -4454,7 +5219,7 @@
 
     move-result-object v4
 
-    .line 534
+    .line 570
     const v5, -0x6e7b27
 
     if-eqz v0, :cond_30
@@ -4471,22 +5236,22 @@
 
     invoke-virtual {v4, v6, v7}, Landroid/graphics/drawable/Drawable;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
 
-    .line 535
-    new-instance v6, Landroid/graphics/drawable/LayerDrawable;
+    .line 571
+    new-instance v8, Landroid/graphics/drawable/LayerDrawable;
 
-    const/4 v7, 0x2
+    const/4 v6, 0x2
 
-    new-array v7, v7, [Landroid/graphics/drawable/Drawable;
+    new-array v6, v6, [Landroid/graphics/drawable/Drawable;
 
-    .line 536
+    .line 572
     if-eqz v0, :cond_43
 
-    const v8, -0x6e7b27
+    const v7, -0x6e7b27
 
     goto :goto_44
 
     :cond_43
-    const/4 v8, 0x0
+    const/4 v7, 0x0
 
     :goto_44
     if-eqz v0, :cond_47
@@ -4509,19 +5274,17 @@
 
     move-result v10
 
-    invoke-static {v8, v5, v9, v10}, Lreynier/eldritchcompanion/GUI/fx/Ui;->rect(IIII)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v7, v5, v9, v10}, Lreynier/eldritchcompanion/GUI/fx/Ui;->rect(IIII)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v5
 
-    aput-object v5, v7, v2
+    aput-object v5, v6, v2
 
-    aput-object v4, v7, v3
+    aput-object v4, v6, v3
 
-    invoke-direct {v6, v7}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
+    invoke-direct {v8, v6}, Landroid/graphics/drawable/LayerDrawable;-><init>([Landroid/graphics/drawable/Drawable;)V
 
-    .line 537
-    const/4 v9, 0x1
-
+    .line 573
     const/high16 v2, 0x41700000    # 15.0f
 
     invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->dp(F)I
@@ -4542,48 +5305,48 @@
 
     move-result v13
 
-    move-object v8, v6
+    const/4 v9, 0x1
 
     invoke-virtual/range {v8 .. v13}, Landroid/graphics/drawable/LayerDrawable;->setLayerInset(IIIII)V
 
-    .line 538
+    .line 574
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
     const-string v3, ""
 
     invoke-virtual {v2, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 539
+    .line 575
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
-    invoke-virtual {v2, v6}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v2, v8}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 540
+    .line 576
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
-    if-eqz v1, :cond_8b
+    if-eqz v1, :cond_8a
 
-    goto :goto_8e
+    goto :goto_8d
 
-    :cond_8b
+    :cond_8a
     const v0, 0x3ee66666    # 0.45f
 
-    :goto_8e
+    :goto_8d
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setAlpha(F)V
 
-    .line 541
+    .line 577
     return-void
 .end method
 
 .method private switchLang(Ljava/lang/String;)V
     .registers 7
 
-    .line 467
+    .line 503
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->start()Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
     move-result-object v0
 
-    .line 469
+    .line 505
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const-string v2, "app"
@@ -4608,12 +5371,12 @@
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 470
+    .line 506
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     check-cast v1, Lreynier/eldritchcompanion/GUI/DeckGallery;
 
-    .line 471
+    .line 507
     const-string v2, "ru"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4622,14 +5385,14 @@
 
     if-eqz v2, :cond_2d
 
-    .line 472
+    .line 508
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
     invoke-virtual {v1, p1}, Lreynier/eldritchcompanion/GUI/DeckGallery;->setLangRu(Landroid/view/View;)V
 
     goto :goto_40
 
-    .line 473
+    .line 509
     :cond_2d
     const-string v2, "bg"
 
@@ -4639,20 +5402,20 @@
 
     if-eqz p1, :cond_3b
 
-    .line 474
+    .line 510
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
     invoke-virtual {v1, p1}, Lreynier/eldritchcompanion/GUI/DeckGallery;->setLangBg(Landroid/view/View;)V
 
     goto :goto_40
 
-    .line 476
+    .line 512
     :cond_3b
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
     invoke-virtual {v1, p1}, Lreynier/eldritchcompanion/GUI/DeckGallery;->setLangEn(Landroid/view/View;)V
 
-    .line 478
+    .line 514
     :goto_40
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
@@ -4664,30 +5427,30 @@
 
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->termsMap:Ljava/lang/String;
 
-    .line 479
+    .line 515
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->relabel()V
 
-    .line 480
+    .line 516
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->langRow:Landroid/view/ViewGroup;
 
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->segmented(Landroid/view/ViewGroup;)V
 
-    .line 481
+    .line 517
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->styleTerms()V
 
-    .line 482
+    .line 518
     const/16 p1, 0x13
 
     invoke-virtual {v0, p1, v3}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->play(IZ)V
 
-    .line 483
+    .line 519
     return-void
 .end method
 
 .method private switchTerms()V
     .registers 4
 
-    .line 486
+    .line 522
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->toggle:Landroid/widget/Button;
 
     invoke-virtual {v0}, Landroid/widget/Button;->isEnabled()Z
@@ -4696,16 +5459,16 @@
 
     if-nez v0, :cond_9
 
-    .line 487
+    .line 523
     return-void
 
-    .line 489
+    .line 525
     :cond_9
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->start()Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
     move-result-object v0
 
-    .line 490
+    .line 526
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     check-cast v1, Lreynier/eldritchcompanion/GUI/DeckGallery;
@@ -4714,27 +5477,27 @@
 
     invoke-virtual {v1, v2}, Lreynier/eldritchcompanion/GUI/DeckGallery;->setGlossaryToggle(Landroid/view/View;)V
 
-    .line 491
+    .line 527
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->styleTerms()V
 
-    .line 492
+    .line 528
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->fillGlossary()V
 
-    .line 493
+    .line 529
     const/16 v1, 0xc
 
     const/4 v2, 0x1
 
     invoke-virtual {v0, v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->play(IZ)V
 
-    .line 494
+    .line 530
     return-void
 .end method
 
 .method private text(Landroid/view/View;Ljava/lang/String;)Landroid/widget/TextView;
     .registers 5
 
-    .line 614
+    .line 676
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->a:Landroid/app/Activity;
 
     const-string v1, "id"
@@ -4755,33 +5518,35 @@
 .method private toggleGlossary()V
     .registers 4
 
-    .line 784
+    .line 867
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->glossOpen:Z
 
     xor-int/lit8 v0, v0, 0x1
 
     iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->glossOpen:Z
 
-    .line 785
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookIcon:Landroid/widget/ImageView;
+    .line 868
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->bookIcon:Landroid/widget/ImageView;
 
-    if-eqz v0, :cond_e
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx;->glossOpen:Z
 
-    const v0, -0x6e7b27
+    if-eqz v1, :cond_10
 
-    goto :goto_11
+    const v1, -0x6e7b27
 
-    :cond_e
-    const v0, -0x161613
+    goto :goto_13
 
-    :goto_11
+    :cond_10
+    const v1, -0x161613
+
+    :goto_13
     sget-object v2, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
 
-    invoke-virtual {v1, v0, v2}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
+    invoke-virtual {v0, v1, v2}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
 
-    .line 786
+    .line 869
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->fillGlossary()V
 
-    .line 787
+    .line 870
     return-void
 .end method

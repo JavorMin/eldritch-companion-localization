@@ -24,8 +24,16 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 2
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
-    .line 328
+    .line 357
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +46,11 @@
 .method public run()V
     .registers 2
 
-    .line 331
+    .line 360
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$500(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
 
-    .line 332
+    .line 361
     return-void
 .end method

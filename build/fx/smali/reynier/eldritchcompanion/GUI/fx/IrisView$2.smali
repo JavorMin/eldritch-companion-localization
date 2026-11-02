@@ -34,6 +34,25 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/IrisView;FFILandroid/view/animation/PathInterpolator;Ljava/lang/Runnable;)V
     .registers 7
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010,
+            0x1010,
+            0x1010,
+            0x1010,
+            0x1010
+        }
+        names = {
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -41,8 +60,6 @@
     .end annotation
 
     .line 74
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/IrisView;
-
     iput p2, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->val$from:F
 
     iput p3, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->val$to:F
@@ -53,6 +70,8 @@
 
     iput-object p6, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->val$then:Ljava/lang/Runnable;
 
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/IrisView;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -61,26 +80,26 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 5
 
     .line 77
-    const/4 v0, 0x2
-
-    new-array v0, v0, [F
-
-    iget v1, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->val$from:F
-
-    const/4 v2, 0x0
-
-    aput v1, v0, v2
+    iget v0, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->val$from:F
 
     iget v1, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->val$to:F
 
-    const/4 v2, 0x1
+    const/4 v2, 0x2
 
-    aput v1, v0, v2
+    new-array v2, v2, [F
 
-    invoke-static {v0}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
+    const/4 v3, 0x0
+
+    aput v0, v2, v3
+
+    const/4 v0, 0x1
+
+    aput v1, v2, v0
+
+    invoke-static {v2}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
 
     move-result-object v0
 
@@ -106,7 +125,9 @@
     .line 87
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/IrisView$2$2;
 
-    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/IrisView$2$2;-><init>(Lreynier/eldritchcompanion/GUI/fx/IrisView$2;)V
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->val$then:Ljava/lang/Runnable;
+
+    invoke-direct {v1, p0, v2}, Lreynier/eldritchcompanion/GUI/fx/IrisView$2$2;-><init>(Lreynier/eldritchcompanion/GUI/fx/IrisView$2;Ljava/lang/Runnable;)V
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 

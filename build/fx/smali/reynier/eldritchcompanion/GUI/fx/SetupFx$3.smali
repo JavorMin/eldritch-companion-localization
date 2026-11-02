@@ -26,16 +26,27 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;I)V
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 459
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
-
+    .line 555
     iput p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$3;->val$index:I
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,7 +58,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 462
+    .line 558
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$100(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/widget/Spinner;
@@ -58,6 +69,6 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/Spinner;->setSelection(I)V
 
-    .line 463
+    .line 559
     return-void
 .end method

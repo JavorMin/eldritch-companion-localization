@@ -48,6 +48,24 @@ public final class Fx {
         return buttonText.replace(" \u2014 ", " \u00b7 ").replace(" - ", " \u00b7 ");
     }
 
+    /**
+     * The deck table's rows: the row each tile lands in, in order, a row closing when the next
+     * tile's span would overflow it. Two columns on a phone, three or four on a tablet.
+     */
+    public static int[] rows(int[] spans, int cols) {
+        int[] out = new int[spans.length];
+        int row = 0, used = 0;
+        for (int i = 0; i < spans.length; i++) {
+            if (used > 0 && used + spans[i] > cols) {
+                row++;
+                used = 0;
+            }
+            out[i] = row;
+            used += spans[i];
+        }
+        return out;
+    }
+
     // ---- card screen --------------------------------------------------------------------------
 
     /**
@@ -293,6 +311,16 @@ public final class Fx {
         assert mapKey("ANTARCTICA-WEST", 2).equals("plateau_of_leng");
         assert mapKey("GATE", 0) == null;
         assert mapKey("RESEARCH", 1).equals("wilderness");
+
+        // Phone pairs: a lone tile before the Gate's full row keeps its own half-empty row.
+        assert java.util.Arrays.equals(rows(new int[]{1, 1, 1, 2, 1, 1}, 2),
+                new int[]{0, 0, 1, 2, 3, 3});
+        // On its side: four regions a row, then the Gate's two columns beside two tiles.
+        assert java.util.Arrays.equals(rows(new int[]{1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1}, 4),
+                new int[]{0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3});
+        // Upright tablet: a span that would overflow a row starts the next one.
+        assert java.util.Arrays.equals(rows(new int[]{1, 1, 2, 1}, 3), new int[]{0, 0, 1, 1});
+        assert rows(new int[0], 4).length == 0;
 
         assert left(14, 0) == 13 && left(14, 13) == 0 && left(1, 0) == 0;
         assert left(0, 0) == 0 : "an empty deck never reads as -1 left";

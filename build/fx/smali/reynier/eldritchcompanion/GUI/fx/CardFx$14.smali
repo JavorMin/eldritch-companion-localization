@@ -23,20 +23,34 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/content/Context;F)V
     .registers 4
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x0,
+            0x0
+        }
+        names = {
+            null,
+            null,
+            null
+        }
+    .end annotation
 
-    .line 885
+    .line 968
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {p0, p2, p3}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;-><init>(Landroid/content/Context;F)V
 
-    .line 886
+    .line 969
     new-instance p1, Landroid/graphics/Paint;
 
     invoke-direct {p1}, Landroid/graphics/Paint;-><init>()V
 
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->mask:Landroid/graphics/Paint;
 
-    .line 889
+    .line 972
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->mask:Landroid/graphics/Paint;
+
     new-instance p2, Landroid/graphics/PorterDuffXfermode;
 
     sget-object p3, Landroid/graphics/PorterDuff$Mode;->DST_IN:Landroid/graphics/PorterDuff$Mode;
@@ -45,125 +59,114 @@
 
     invoke-virtual {p1, p2}, Landroid/graphics/Paint;->setXfermode(Landroid/graphics/Xfermode;)Landroid/graphics/Xfermode;
 
-    .line 890
+    .line 968
     return-void
 .end method
 
 
 # virtual methods
 .method protected onDraw(Landroid/graphics/Canvas;)V
-    .registers 20
+    .registers 16
 
-    .line 894
-    move-object/from16 v0, p0
+    .line 977
+    invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->getWidth()I
 
-    invoke-virtual/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->getWidth()I
+    move-result v0
+
+    invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->getHeight()I
 
     move-result v1
 
-    invoke-virtual/range {p0 .. p0}, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->getHeight()I
+    .line 978
+    if-eqz v0, :cond_46
 
-    move-result v2
+    if-nez v1, :cond_d
 
-    .line 895
-    if-eqz v1, :cond_4d
+    goto :goto_46
 
-    if-nez v2, :cond_f
+    .line 981
+    :cond_d
+    int-to-float v5, v0
 
-    goto :goto_4d
+    int-to-float v6, v1
 
-    .line 898
-    :cond_f
+    const/4 v7, 0x0
+
+    const/4 v3, 0x0
+
     const/4 v4, 0x0
 
-    const/4 v5, 0x0
+    move-object v2, p1
 
-    int-to-float v9, v1
+    invoke-virtual/range {v2 .. v7}, Landroid/graphics/Canvas;->saveLayer(FFFFLandroid/graphics/Paint;)I
 
-    int-to-float v1, v2
+    move-result p1
 
-    const/4 v8, 0x0
+    .line 982
+    invoke-super {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->onDraw(Landroid/graphics/Canvas;)V
 
-    move-object/from16 v3, p1
+    .line 983
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->mask:Landroid/graphics/Paint;
 
-    move v6, v9
+    move v10, v6
 
-    move v7, v1
+    new-instance v6, Landroid/graphics/LinearGradient;
 
-    invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->saveLayer(FFFFLandroid/graphics/Paint;)I
+    const/high16 v1, -0x4d000000
 
-    move-result v2
+    const/high16 v3, -0x1000000
 
-    .line 899
-    invoke-super/range {p0 .. p1}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->onDraw(Landroid/graphics/Canvas;)V
+    const/4 v4, 0x0
 
-    .line 900
-    iget-object v3, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->mask:Landroid/graphics/Paint;
+    filled-new-array {v4, v1, v3}, [I
 
-    new-instance v4, Landroid/graphics/LinearGradient;
+    move-result-object v11
 
-    const/4 v11, 0x0
+    const/4 v1, 0x3
 
-    const/4 v12, 0x0
+    new-array v12, v1, [F
 
-    const/4 v13, 0x0
+    fill-array-data v12, :array_48
 
-    const/4 v5, 0x3
+    sget-object v13, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    new-array v15, v5, [I
-
-    fill-array-data v15, :array_4e
-
-    new-array v5, v5, [F
-
-    fill-array-data v5, :array_58
-
-    sget-object v17, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    move-object v10, v4
-
-    move v14, v1
-
-    move-object/from16 v16, v5
-
-    invoke-direct/range {v10 .. v17}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
-
-    invoke-virtual {v3, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
-
-    .line 903
     const/4 v7, 0x0
 
     const/4 v8, 0x0
 
-    iget-object v11, v0, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->mask:Landroid/graphics/Paint;
+    const/4 v9, 0x0
 
-    move-object/from16 v6, p1
+    invoke-direct/range {v6 .. v13}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    move v10, v1
+    move-object v1, v6
 
-    invoke-virtual/range {v6 .. v11}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+    move v6, v10
 
-    .line 904
-    move-object/from16 v1, p1
+    invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    invoke-virtual {v1, v2}, Landroid/graphics/Canvas;->restoreToCount(I)V
+    .line 986
+    const/4 v4, 0x0
 
-    .line 905
+    iget-object v7, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$14;->mask:Landroid/graphics/Paint;
+
+    const/4 v3, 0x0
+
+    invoke-virtual/range {v2 .. v7}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+
+    .line 987
+    invoke-virtual {v2, p1}, Landroid/graphics/Canvas;->restoreToCount(I)V
+
+    .line 988
     return-void
 
-    .line 896
-    :cond_4d
-    :goto_4d
+    .line 979
+    :cond_46
+    :goto_46
     return-void
 
-    :array_4e
-    .array-data 4
-        0x0
-        -0x4d000000
-        -0x1000000
-    .end array-data
+    nop
 
-    :array_58
+    :array_48
     .array-data 4
         0x0
         0x3f0ccccd    # 0.55f

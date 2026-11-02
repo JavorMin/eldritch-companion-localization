@@ -18,7 +18,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 228
+    .line 272
     invoke-direct {p0}, Landroid/graphics/drawable/ShapeDrawable$ShaderFactory;-><init>()V
 
     return-void
@@ -27,20 +27,20 @@
 
 # virtual methods
 .method public resize(II)Landroid/graphics/Shader;
-    .registers 11
+    .registers 10
 
-    .line 231
-    new-instance v7, Landroid/graphics/RadialGradient;
+    .line 275
+    new-instance v0, Landroid/graphics/RadialGradient;
 
-    int-to-float v0, p1
+    int-to-float v1, p1
 
-    const/high16 v1, 0x40000000    # 2.0f
+    const/high16 v2, 0x40000000    # 2.0f
 
-    div-float v2, v0, v1
+    div-float/2addr v1, v2
 
-    int-to-float v0, p2
+    int-to-float v3, p2
 
-    div-float v3, v0, v1
+    div-float/2addr v3, v2
 
     invoke-static {p1, p2}, Ljava/lang/Math;->min(II)I
 
@@ -48,7 +48,7 @@
 
     int-to-float p1, p1
 
-    div-float/2addr p1, v1
+    div-float/2addr p1, v2
 
     const/high16 p2, 0x3f800000    # 1.0f
 
@@ -56,21 +56,23 @@
 
     move-result p1
 
+    const p2, 0x1a9184d9
+
+    const v2, 0x9184d9
+
+    const v4, 0x669184d9
+
+    filled-new-array {v4, p2, v2}, [I
+
+    move-result-object v4
+
     const/4 p2, 0x3
-
-    new-array v4, p2, [I
-
-    fill-array-data v4, :array_2c
 
     new-array v5, p2, [F
 
-    fill-array-data v5, :array_36
+    fill-array-data v5, :array_30
 
     sget-object v6, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
-
-    move-object v0, v7
-
-    move v1, v2
 
     move v2, v3
 
@@ -78,18 +80,11 @@
 
     invoke-direct/range {v0 .. v6}, Landroid/graphics/RadialGradient;-><init>(FFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    return-object v7
+    return-object v0
 
     nop
 
-    :array_2c
-    .array-data 4
-        0x669184d9
-        0x1a9184d9
-        0x9184d9
-    .end array-data
-
-    :array_36
+    :array_30
     .array-data 4
         0x0
         0x3f19999a    # 0.6f

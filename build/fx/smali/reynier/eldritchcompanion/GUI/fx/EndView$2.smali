@@ -24,8 +24,16 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
     .registers 2
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
-    .line 128
+    .line 160
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +46,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 131
+    .line 163
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->access$000(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
 
-    .line 132
+    .line 164
     return-void
 .end method

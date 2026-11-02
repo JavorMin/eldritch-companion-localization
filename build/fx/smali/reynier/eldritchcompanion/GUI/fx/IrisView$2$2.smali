@@ -17,12 +17,26 @@
 # instance fields
 .field final synthetic this$1:Lreynier/eldritchcompanion/GUI/fx/IrisView$2;
 
+.field final synthetic val$then:Ljava/lang/Runnable;
+
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/IrisView$2;)V
-    .registers 2
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/IrisView$2;Ljava/lang/Runnable;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
 
     .line 87
+    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2$2;->val$then:Ljava/lang/Runnable;
+
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2$2;->this$1:Lreynier/eldritchcompanion/GUI/fx/IrisView$2;
 
     invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
@@ -36,9 +50,7 @@
     .registers 2
 
     .line 90
-    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2$2;->this$1:Lreynier/eldritchcompanion/GUI/fx/IrisView$2;
-
-    iget-object p1, p1, Lreynier/eldritchcompanion/GUI/fx/IrisView$2;->val$then:Ljava/lang/Runnable;
+    iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2$2;->val$then:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 

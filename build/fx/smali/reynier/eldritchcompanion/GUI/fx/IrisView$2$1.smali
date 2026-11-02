@@ -24,6 +24,14 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/IrisView$2;)V
     .registers 2
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
     .line 80
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/IrisView$2$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/IrisView$2;

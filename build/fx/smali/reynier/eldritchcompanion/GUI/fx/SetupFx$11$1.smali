@@ -20,12 +20,32 @@
 # instance fields
 .field final synthetic this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;
 
+.field final synthetic val$content:Landroid/view/ViewGroup;
+
 
 # direct methods
-.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;)V
-    .registers 2
+.method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;Landroid/view/ViewGroup;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
 
-    .line 759
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 880
+    iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;->val$content:Landroid/view/ViewGroup;
+
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,10 +58,8 @@
 .method public run()V
     .registers 3
 
-    .line 762
-    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;
-
-    iget-object v0, v0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->val$content:Landroid/view/ViewGroup;
+    .line 883
+    iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;->val$content:Landroid/view/ViewGroup;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -49,13 +67,11 @@
 
     add-int/lit8 v0, v0, -0x1
 
-    :goto_a
-    if-ltz v0, :cond_22
+    :goto_8
+    if-ltz v0, :cond_1c
 
-    .line 763
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;
-
-    iget-object v1, v1, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->val$content:Landroid/view/ViewGroup;
+    .line 884
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;->val$content:Landroid/view/ViewGroup;
 
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
@@ -63,27 +79,25 @@
 
     instance-of v1, v1, Lreynier/eldritchcompanion/GUI/fx/IrisView;
 
-    if-eqz v1, :cond_1f
+    if-eqz v1, :cond_19
 
-    .line 764
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;->this$1:Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;
-
-    iget-object v1, v1, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->val$content:Landroid/view/ViewGroup;
+    .line 885
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;->val$content:Landroid/view/ViewGroup;
 
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeViewAt(I)V
 
-    .line 762
-    :cond_1f
+    .line 883
+    :cond_19
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_a
+    goto :goto_8
 
-    .line 767
-    :cond_22
+    .line 888
+    :cond_1c
     const/4 v0, 0x0
 
     sput-boolean v0, Lreynier/eldritchcompanion/GUI/fx/Ui;->irisPending:Z
 
-    .line 768
+    .line 889
     return-void
 .end method

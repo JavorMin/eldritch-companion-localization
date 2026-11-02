@@ -24,179 +24,179 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 7
+    .registers 6
 
     .line 13
     nop
 
-    .line 61
+    .line 79
     const/16 v0, 0xb
 
     new-array v0, v0, [[Ljava/lang/String;
 
-    const/4 v1, 0x0
+    const-string v1, "san_francisco"
 
-    const-string v2, "AMERICAS"
+    const-string v2, "buenos_aires"
 
-    const-string v3, "arkham"
+    const-string v3, "AMERICAS"
 
-    const-string v4, "san_francisco"
+    const-string v4, "arkham"
 
-    const-string v5, "buenos_aires"
+    filled-new-array {v3, v4, v1, v2}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/4 v2, 0x0
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/4 v1, 0x1
+    const-string v1, "rome"
 
-    const-string v2, "EUROPE"
+    const-string v2, "istanbul"
 
-    const-string v3, "london"
+    const-string v3, "EUROPE"
 
-    const-string v4, "rome"
+    const-string v4, "london"
 
-    const-string v5, "istanbul"
+    filled-new-array {v3, v4, v1, v2}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/4 v2, 0x1
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/4 v1, 0x2
+    const-string v1, "tokyo"
 
-    const-string v2, "ASIA"
+    const-string v2, "sydney"
 
-    const-string v3, "shanghai"
+    const-string v3, "ASIA"
 
-    const-string v4, "tokyo"
+    const-string v4, "shanghai"
 
-    const-string v5, "sydney"
+    filled-new-array {v3, v4, v1, v2}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/4 v2, 0x2
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/4 v1, 0x3
+    const-string v1, "GENERAL"
 
-    const-string v2, "GENERAL"
+    const-string v2, "city"
 
-    const-string v3, "city"
+    const-string v3, "wilderness"
 
-    const-string v4, "wilderness"
+    const-string v4, "sea"
 
-    const-string v5, "sea"
+    filled-new-array {v1, v2, v3, v4}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/4 v5, 0x3
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v5
 
-    const/4 v1, 0x4
+    const-string v1, "RESEARCH"
 
-    const-string v2, "RESEARCH"
+    filled-new-array {v1, v2, v3, v4}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/4 v2, 0x4
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/4 v1, 0x5
+    const-string v1, "snowy_mountains"
 
-    const-string v2, "ANTARCTICA-WEST"
+    const-string v2, "plateau_of_leng"
 
-    const-string v3, "snowy_mountains"
+    const-string v3, "ANTARCTICA-WEST"
 
     const-string v4, "city_of_the_elder_things"
 
-    const-string v5, "plateau_of_leng"
+    filled-new-array {v3, v1, v4, v2}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/4 v2, 0x5
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/4 v1, 0x6
+    const-string v1, "ANTARCTICA-EAST"
 
-    const-string v2, "ANTARCTICA-EAST"
+    const-string v2, "lake_camp"
 
     const-string v3, "miskatonic_outpost"
 
-    const-string v5, "lake_camp"
+    const-string v5, "frozen_waste"
 
-    const-string v6, "frozen_waste"
+    filled-new-array {v1, v3, v2, v5}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v5, v6}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/4 v2, 0x6
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/4 v1, 0x7
+    const-string v1, "ANTARCTICA-RESEARCH"
 
-    const-string v2, "ANTARCTICA-RESEARCH"
+    filled-new-array {v1, v3, v5, v4}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v6, v4}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/4 v2, 0x7
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/16 v1, 0x8
+    const-string v1, "tel_el_amarna"
 
-    const-string v2, "AFRICA"
+    const-string v2, "the_nile_river"
 
-    const-string v3, "the_sahara_desert"
+    const-string v3, "AFRICA"
 
-    const-string v4, "tel_el_amarna"
+    const-string v4, "the_sahara_desert"
 
-    const-string v5, "the_nile_river"
+    filled-new-array {v3, v4, v1, v2}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/16 v2, 0x8
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/16 v1, 0x9
+    const-string v1, "the_bent_pyramid"
 
-    const-string v2, "EGYPT"
+    const-string v2, "cairo"
 
-    const-string v3, "alexandria"
+    const-string v3, "EGYPT"
 
-    const-string v4, "the_bent_pyramid"
+    const-string v4, "alexandria"
 
-    const-string v5, "cairo"
+    filled-new-array {v3, v4, v1, v2}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/16 v2, 0x9
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
-    const/16 v1, 0xa
+    const-string v1, "ulthar"
 
-    const-string v2, "DREAMLANDS"
+    const-string v2, "dylath_leen"
 
-    const-string v3, "celephais"
+    const-string v3, "DREAMLANDS"
 
-    const-string v4, "ulthar"
+    const-string v4, "celephais"
 
-    const-string v5, "dylath_leen"
+    filled-new-array {v3, v4, v1, v2}, [Ljava/lang/String;
 
-    filled-new-array {v2, v3, v4, v5}, [Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    const/16 v2, 0xa
 
-    aput-object v2, v0, v1
+    aput-object v1, v0, v2
 
     sput-object v0, Lreynier/eldritchcompanion/GUI/fx/Fx;->MAPS:[[Ljava/lang/String;
 
@@ -216,17 +216,17 @@
 .method private static checkMorph()V
     .registers 9
 
-    .line 324
+    .line 352
     new-instance v0, Ljava/util/Random;
 
     const-wide/16 v1, 0x4
 
     invoke-direct {v0, v1, v2}, Ljava/util/Random;-><init>(J)V
 
-    .line 325
+    .line 353
     nop
 
-    .line 327
+    .line 355
     const-string v1, "Americas"
 
     const-string v2, "\u0410\u043c\u0435\u0440\u0438\u043a\u0430"
@@ -237,16 +237,16 @@
 
     invoke-static {v1, v2, v3, v4, v0}, Lreynier/eldritchcompanion/GUI/fx/Fx;->morph(Ljava/lang/String;Ljava/lang/String;FZLjava/util/Random;)Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;
 
-    .line 328
+    .line 356
     nop
 
-    .line 330
+    .line 358
     nop
 
-    .line 331
+    .line 359
     nop
 
-    .line 333
+    .line 361
     const/4 v3, 0x0
 
     :goto_16
@@ -254,7 +254,7 @@
 
     if-gt v3, v5, :cond_33
 
-    .line 334
+    .line 362
     int-to-float v5, v3
 
     const/high16 v6, 0x41980000    # 19.0f
@@ -265,10 +265,10 @@
 
     move-result-object v5
 
-    .line 335
+    .line 363
     nop
 
-    .line 336
+    .line 364
     const/4 v6, 0x0
 
     :goto_24
@@ -280,86 +280,88 @@
 
     if-ge v7, v8, :cond_30
 
-    .line 337
+    .line 365
     nop
 
-    .line 338
+    .line 366
     nop
 
-    .line 336
+    .line 364
     add-int/lit8 v6, v6, 0x2
 
     goto :goto_24
 
-    .line 333
+    .line 361
     :cond_30
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_16
 
-    .line 342
+    .line 370
     :cond_33
-    const-string v1, "a b \u00b7 c-d"
+    nop
 
-    .line 343
+    .line 371
+    const/4 v1, 0x0
+
+    :goto_35
+    const/16 v2, 0xc
+
+    if-gt v1, v2, :cond_55
+
+    .line 372
+    int-to-float v2, v1
+
+    const/high16 v3, 0x41400000    # 12.0f
+
+    div-float/2addr v2, v3
+
+    const-string v3, "x y \u00b7 z-w"
+
+    const-string v5, "a b \u00b7 c-d"
+
+    invoke-static {v3, v5, v2, v4, v0}, Lreynier/eldritchcompanion/GUI/fx/Fx;->morph(Ljava/lang/String;Ljava/lang/String;FZLjava/util/Random;)Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;
+
+    move-result-object v2
+
+    iget-object v2, v2, Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;->text:Ljava/lang/String;
+
+    .line 373
     const/4 v2, 0x0
 
-    :goto_36
-    const/16 v3, 0xc
+    :goto_48
+    invoke-virtual {v5}, Ljava/lang/String;->length()I
 
-    if-gt v2, v3, :cond_54
+    move-result v3
 
-    .line 344
-    int-to-float v3, v2
+    if-ge v2, v3, :cond_52
 
-    const/high16 v5, 0x41400000    # 12.0f
-
-    div-float/2addr v3, v5
-
-    const-string v5, "x y \u00b7 z-w"
-
-    invoke-static {v5, v1, v3, v4, v0}, Lreynier/eldritchcompanion/GUI/fx/Fx;->morph(Ljava/lang/String;Ljava/lang/String;FZLjava/util/Random;)Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;
-
-    move-result-object v3
-
-    iget-object v3, v3, Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;->text:Ljava/lang/String;
-
-    .line 345
-    const/4 v3, 0x0
-
-    :goto_47
-    invoke-virtual {v1}, Ljava/lang/String;->length()I
-
-    move-result v5
-
-    if-ge v3, v5, :cond_51
-
-    .line 346
+    .line 374
     nop
 
-    .line 345
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_47
-
-    .line 343
-    :cond_51
+    .line 373
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_36
+    goto :goto_48
 
-    .line 350
-    :cond_54
+    .line 371
+    :cond_52
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_35
+
+    .line 378
+    :cond_55
     nop
 
-    .line 351
+    .line 379
     return-void
 .end method
 
 .method public static expMap(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 9
 
-    .line 150
+    .line 168
     const/4 v0, 0x0
 
     if-eqz p0, :cond_30
@@ -368,7 +370,7 @@
 
     goto :goto_30
 
-    .line 153
+    .line 171
     :cond_6
     const-string v1, "\\|"
 
@@ -387,14 +389,14 @@
 
     aget-object v4, p1, v3
 
-    .line 154
+    .line 172
     const/16 v5, 0x3d
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->indexOf(I)I
 
     move-result v5
 
-    .line 155
+    .line 173
     if-lez v5, :cond_2c
 
     invoke-virtual {v4, v2, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -407,7 +409,7 @@
 
     if-eqz v6, :cond_2c
 
-    .line 156
+    .line 174
     add-int/lit8 v5, v5, 0x1
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
@@ -416,17 +418,17 @@
 
     return-object p0
 
-    .line 153
+    .line 171
     :cond_2c
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_f
 
-    .line 159
+    .line 177
     :cond_2f
     return-object v0
 
-    .line 151
+    .line 169
     :cond_30
     :goto_30
     return-object v0
@@ -435,7 +437,7 @@
 .method private static glyph(Ljava/util/Random;)C
     .registers 3
 
-    .line 244
+    .line 262
     const-string v0, "\u0394\u0398\u039b\u039e\u03a0\u03a3\u03a6\u03a8\u03a9\u2020\u2021\u2727\u2609\u263d\u26b9\u2234\u2235\u00a7\u00b6\u16df\u16a6\u16c9"
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -456,7 +458,7 @@
 .method public static left(II)I
     .registers 2
 
-    .line 89
+    .line 107
     add-int/lit8 p0, p0, -0x1
 
     sub-int/2addr p0, p1
@@ -473,37 +475,37 @@
 .method public static main([Ljava/lang/String;)V
     .registers 4
 
-    .line 269
+    .line 287
     nop
 
-    .line 270
+    .line 288
     nop
 
-    .line 271
+    .line 289
     nop
 
-    .line 272
+    .line 290
     nop
 
-    .line 273
+    .line 291
     nop
 
-    .line 274
+    .line 292
     nop
 
-    .line 276
+    .line 294
     nop
 
-    .line 278
+    .line 296
     nop
 
-    .line 281
+    .line 299
     nop
 
-    .line 284
+    .line 302
     nop
 
-    .line 285
+    .line 303
     new-instance p0, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;
 
     const-wide/16 v0, 0x539
@@ -514,7 +516,7 @@
 
     invoke-direct {v2, v0, v1}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;-><init>(J)V
 
-    .line 286
+    .line 304
     const/4 v0, 0x0
 
     :goto_17
@@ -522,58 +524,22 @@
 
     if-ge v0, v1, :cond_22
 
-    .line 287
+    .line 305
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/Fx$Rnd;->next()D
 
-    .line 288
+    .line 306
     nop
 
-    .line 286
+    .line 304
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_17
 
-    .line 292
+    .line 310
     :cond_22
     nop
 
-    .line 293
-    nop
-
-    .line 294
-    nop
-
-    .line 295
-    nop
-
-    .line 297
-    nop
-
-    .line 298
-    nop
-
-    .line 300
-    nop
-
-    .line 302
-    nop
-
-    .line 303
-    nop
-
-    .line 305
-    nop
-
-    .line 307
-    nop
-
-    .line 308
-    nop
-
-    .line 309
-    nop
-
-    .line 310
+    .line 311
     nop
 
     .line 312
@@ -582,36 +548,84 @@
     .line 313
     nop
 
-    .line 314
-    nop
-
-    .line 315
-    nop
-
     .line 316
     nop
 
-    .line 317
+    .line 319
     nop
 
-    .line 319
+    .line 322
+    nop
+
+    .line 323
+    nop
+
+    .line 325
+    nop
+
+    .line 326
+    nop
+
+    .line 328
+    nop
+
+    .line 330
+    nop
+
+    .line 331
+    nop
+
+    .line 333
+    nop
+
+    .line 335
+    nop
+
+    .line 336
+    nop
+
+    .line 337
+    nop
+
+    .line 338
+    nop
+
+    .line 340
+    nop
+
+    .line 341
+    nop
+
+    .line 342
+    nop
+
+    .line 343
+    nop
+
+    .line 344
+    nop
+
+    .line 345
+    nop
+
+    .line 347
     invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/Fx;->checkMorph()V
 
-    .line 320
+    .line 348
     sget-object p0, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
     const-string v0, "Fx: ok"
 
     invoke-virtual {p0, v0}, Ljava/io/PrintStream;->println(Ljava/lang/String;)V
 
-    .line 321
+    .line 349
     return-void
 .end method
 
 .method public static mapKey(Ljava/lang/String;I)Ljava/lang/String;
     .registers 8
 
-    .line 78
+    .line 96
     sget-object v0, Lreynier/eldritchcompanion/GUI/fx/Fx;->MAPS:[[Ljava/lang/String;
 
     array-length v1, v0
@@ -625,7 +639,7 @@
 
     aget-object v4, v0, v3
 
-    .line 79
+    .line 97
     aget-object v5, v4, v2
 
     invoke-virtual {v5, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -634,20 +648,20 @@
 
     if-eqz v5, :cond_16
 
-    .line 80
+    .line 98
     add-int/lit8 p1, p1, 0x1
 
     aget-object p0, v4, p1
 
     return-object p0
 
-    .line 78
+    .line 96
     :cond_16
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_5
 
-    .line 83
+    .line 101
     :cond_19
     const/4 p0, 0x0
 
@@ -655,9 +669,9 @@
 .end method
 
 .method public static morph(Ljava/lang/String;Ljava/lang/String;FZLjava/util/Random;)Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;
-    .registers 22
+    .registers 21
 
-    .line 189
+    .line 207
     move-object/from16 v0, p1
 
     const-string v1, ""
@@ -671,7 +685,7 @@
     :cond_8
     move-object/from16 v2, p0
 
-    .line 190
+    .line 208
     :goto_a
     const/4 v3, 0x0
 
@@ -682,15 +696,15 @@
     goto :goto_13
 
     :cond_f
-    invoke-virtual/range {p1 .. p1}, Ljava/lang/String;->length()I
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v4
 
-    .line 191
+    .line 209
     :goto_13
     if-nez v4, :cond_20
 
-    .line 192
+    .line 210
     new-instance v2, Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;
 
     if-nez v0, :cond_1a
@@ -704,18 +718,18 @@
 
     return-object v2
 
-    .line 194
+    .line 212
     :cond_20
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
 
-    .line 195
+    .line 213
     if-eqz v1, :cond_30
 
     if-eqz p3, :cond_30
 
-    .line 196
+    .line 214
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;
 
     new-array v2, v3, [I
@@ -724,17 +738,19 @@
 
     return-object v1
 
-    .line 198
+    .line 216
     :cond_30
+    nop
+
+    .line 217
     const-wide/16 v5, 0x7
 
-    .line 199
     const/4 v7, 0x0
 
-    :goto_33
-    if-ge v7, v4, :cond_48
+    :goto_34
+    if-ge v7, v4, :cond_49
 
-    .line 200
+    .line 218
     const-wide/16 v8, 0x1f
 
     mul-long v5, v5, v8
@@ -751,20 +767,20 @@
 
     and-long/2addr v5, v8
 
-    .line 199
+    .line 217
     add-int/lit8 v7, v7, 0x1
 
-    goto :goto_33
+    goto :goto_34
 
-    .line 202
-    :cond_48
+    .line 220
+    :cond_49
     int-to-long v7, v4
 
     rem-long/2addr v5, v7
 
     long-to-int v6, v5
 
-    .line 203
+    .line 221
     sub-int v5, v4, v6
 
     invoke-static {v6, v5}, Ljava/lang/Math;->max(II)I
@@ -775,205 +791,205 @@
 
     int-to-float v5, v5
 
-    .line 204
+    .line 222
     mul-float v5, v5, p2
 
-    .line 206
+    .line 224
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7, v4}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 207
+    .line 225
     new-instance v8, Ljava/util/ArrayList;
 
     invoke-direct {v8}, Ljava/util/ArrayList;-><init>()V
 
-    .line 208
+    .line 226
     nop
 
-    .line 209
+    .line 227
     const/4 v9, -0x1
 
     const/4 v10, 0x0
 
     const/4 v11, -0x1
 
-    :goto_64
-    if-ge v10, v4, :cond_cb
+    :goto_65
+    if-ge v10, v4, :cond_cc
 
-    .line 210
+    .line 228
     invoke-virtual {v0, v10}, Ljava/lang/String;->charAt(I)C
 
     move-result v12
 
-    .line 211
+    .line 229
     sub-int v13, v10, v6
 
     invoke-static {v13}, Ljava/lang/Math;->abs(I)I
 
     move-result v13
 
-    .line 213
+    .line 231
     int-to-float v13, v13
 
-    const/4 v14, 0x1
+    cmpg-float v14, v13, v5
 
-    cmpg-float v15, v13, v5
+    if-ltz v14, :cond_ac
 
-    if-ltz v15, :cond_ab
+    const/16 v14, 0x20
 
-    const/16 v15, 0x20
-
-    if-eq v12, v15, :cond_ab
+    if-eq v12, v14, :cond_ac
 
     invoke-static {v12}, Ljava/lang/Character;->isLetter(C)Z
 
-    move-result v16
+    move-result v15
 
-    if-nez v16, :cond_81
+    if-nez v15, :cond_81
 
-    goto :goto_ab
+    goto :goto_ac
 
-    .line 216
+    .line 234
     :cond_81
     const/high16 v12, 0x40c00000    # 6.0f
 
     add-float/2addr v12, v5
 
+    const/4 v15, 0x1
+
     cmpg-float v12, v13, v12
 
-    if-gez v12, :cond_90
+    if-gez v12, :cond_91
 
-    .line 217
+    .line 235
     invoke-static/range {p4 .. p4}, Lreynier/eldritchcompanion/GUI/fx/Fx;->glyph(Ljava/util/Random;)C
 
     move-result v12
 
     invoke-virtual {v7, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 218
-    goto :goto_af
+    .line 236
+    goto :goto_b0
 
-    .line 220
-    :cond_90
+    .line 238
+    :cond_91
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v12
 
-    if-ge v10, v12, :cond_9b
+    if-ge v10, v12, :cond_9c
 
     invoke-virtual {v2, v10}, Ljava/lang/String;->charAt(I)C
 
     move-result v12
 
-    goto :goto_9c
+    goto :goto_9d
 
-    :cond_9b
+    :cond_9c
     const/4 v12, 0x0
 
-    .line 221
-    :goto_9c
-    if-nez v1, :cond_a3
+    .line 239
+    :goto_9d
+    if-nez v1, :cond_a4
 
-    if-eqz v12, :cond_a3
+    if-eqz v12, :cond_a4
 
-    if-eq v12, v15, :cond_a3
+    if-eq v12, v14, :cond_a4
 
-    goto :goto_a7
+    goto :goto_a8
 
-    :cond_a3
+    :cond_a4
     invoke-static/range {p4 .. p4}, Lreynier/eldritchcompanion/GUI/fx/Fx;->glyph(Ljava/util/Random;)C
 
     move-result v12
 
-    :goto_a7
+    :goto_a8
     invoke-virtual {v7, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 222
-    goto :goto_af
+    .line 240
+    goto :goto_b0
 
-    .line 214
-    :cond_ab
-    :goto_ab
+    .line 232
+    :cond_ac
+    :goto_ac
     invoke-virtual {v7, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 215
-    const/4 v14, 0x0
+    .line 233
+    const/4 v15, 0x0
 
-    .line 224
-    :goto_af
-    if-eqz v14, :cond_b5
+    .line 242
+    :goto_b0
+    if-eqz v15, :cond_b6
 
-    if-gez v11, :cond_b5
+    if-gez v11, :cond_b6
 
-    .line 225
+    .line 243
     move v11, v10
 
-    goto :goto_c8
+    goto :goto_c9
 
-    .line 226
-    :cond_b5
-    if-nez v14, :cond_c8
+    .line 244
+    :cond_b6
+    if-nez v15, :cond_c9
 
-    if-ltz v11, :cond_c8
+    if-ltz v11, :cond_c9
 
-    .line 227
+    .line 245
     invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v11
 
     invoke-interface {v8, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 228
+    .line 246
     invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v11
 
     invoke-interface {v8, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 229
+    .line 247
     const/4 v11, -0x1
 
-    .line 209
-    :cond_c8
-    :goto_c8
+    .line 227
+    :cond_c9
+    :goto_c9
     add-int/lit8 v10, v10, 0x1
 
-    goto :goto_64
+    goto :goto_65
 
-    .line 232
-    :cond_cb
-    if-ltz v11, :cond_db
+    .line 250
+    :cond_cc
+    if-ltz v11, :cond_dc
 
-    .line 233
+    .line 251
     invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
 
     invoke-interface {v8, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 234
+    .line 252
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v0
 
     invoke-interface {v8, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 236
-    :cond_db
+    .line 254
+    :cond_dc
     invoke-interface {v8}, Ljava/util/List;->size()I
 
     move-result v0
 
     new-array v1, v0, [I
 
-    .line 237
+    .line 255
     nop
 
-    :goto_e2
-    if-ge v3, v0, :cond_f3
+    :goto_e3
+    if-ge v3, v0, :cond_f4
 
-    .line 238
+    .line 256
     invoke-interface {v8, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v2
@@ -986,13 +1002,13 @@
 
     aput v2, v1, v3
 
-    .line 237
+    .line 255
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_e2
+    goto :goto_e3
 
-    .line 240
-    :cond_f3
+    .line 258
+    :cond_f4
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;
 
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -1001,6 +1017,65 @@
 
     invoke-direct {v0, v2, v1}, Lreynier/eldritchcompanion/GUI/fx/Fx$Frame;-><init>(Ljava/lang/String;[I)V
 
+    return-object v0
+.end method
+
+.method public static rows([II)[I
+    .registers 8
+
+    .line 56
+    array-length v0, p0
+
+    new-array v0, v0, [I
+
+    .line 57
+    nop
+
+    .line 58
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    :goto_8
+    array-length v5, p0
+
+    if-ge v2, v5, :cond_1d
+
+    .line 59
+    if-lez v3, :cond_15
+
+    aget v5, p0, v2
+
+    add-int/2addr v5, v3
+
+    if-le v5, p1, :cond_15
+
+    .line 60
+    add-int/lit8 v4, v4, 0x1
+
+    .line 61
+    const/4 v3, 0x0
+
+    .line 63
+    :cond_15
+    aput v4, v0, v2
+
+    .line 64
+    aget v5, p0, v2
+
+    add-int/2addr v3, v5
+
+    .line 58
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_8
+
+    .line 66
+    :cond_1d
     return-object v0
 .end method
 
@@ -1149,7 +1224,7 @@
 .method public static swapTerm(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 9
 
-    .line 123
+    .line 141
     const/4 v0, 0x0
 
     if-eqz p0, :cond_70
@@ -1164,7 +1239,7 @@
 
     goto :goto_70
 
-    .line 126
+    .line 144
     :cond_c
     const-string v1, "\\|"
 
@@ -1183,20 +1258,20 @@
 
     aget-object v4, p1, v3
 
-    .line 127
+    .line 145
     const/16 v5, 0x3d
 
     invoke-virtual {v4, v5}, Ljava/lang/String;->indexOf(I)I
 
     move-result v5
 
-    .line 128
+    .line 146
     if-gez v5, :cond_22
 
-    .line 129
+    .line 147
     goto :goto_6c
 
-    .line 131
+    .line 149
     :cond_22
     invoke-virtual {v4, v2, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
@@ -1208,14 +1283,14 @@
 
     move-result-object v4
 
-    .line 132
+    .line 150
     invoke-virtual {p0, v6}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v5
 
     if-eqz v5, :cond_4c
 
-    .line 133
+    .line 151
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1242,7 +1317,7 @@
 
     return-object p0
 
-    .line 135
+    .line 153
     :cond_4c
     invoke-virtual {p0, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
@@ -1250,7 +1325,7 @@
 
     if-eqz v5, :cond_6c
 
-    .line 136
+    .line 154
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1277,18 +1352,18 @@
 
     return-object p0
 
-    .line 126
+    .line 144
     :cond_6c
     :goto_6c
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_15
 
-    .line 139
+    .line 157
     :cond_6f
     return-object v0
 
-    .line 124
+    .line 142
     :cond_70
     :goto_70
     return-object v0
@@ -1307,22 +1382,22 @@
         }
     .end annotation
 
-    .line 94
+    .line 112
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 95
+    .line 113
     if-nez p0, :cond_8
 
-    .line 96
+    .line 114
     return-object v0
 
-    .line 98
+    .line 116
     :cond_8
     const/4 v1, 0x0
 
-    .line 100
+    .line 118
     :goto_9
     const/16 v2, 0x5b
 
@@ -1330,13 +1405,13 @@
 
     move-result v1
 
-    .line 101
+    .line 119
     if-gez v1, :cond_12
 
-    .line 102
+    .line 120
     goto :goto_1b
 
-    .line 104
+    .line 122
     :cond_12
     const/16 v2, 0x5d
 
@@ -1344,17 +1419,17 @@
 
     move-result v2
 
-    .line 105
+    .line 123
     if-gez v2, :cond_1c
 
-    .line 106
+    .line 124
     nop
 
-    .line 114
+    .line 132
     :goto_1b
     return-object v0
 
-    .line 108
+    .line 126
     :cond_1c
     add-int/lit8 v1, v1, 0x1
 
@@ -1366,7 +1441,7 @@
 
     move-result-object v1
 
-    .line 109
+    .line 127
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
     move-result v3
@@ -1379,13 +1454,13 @@
 
     if-nez v3, :cond_35
 
-    .line 110
+    .line 128
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 112
+    .line 130
     :cond_35
     add-int/lit8 v1, v2, 0x1
 
-    .line 113
+    .line 131
     goto :goto_9
 .end method

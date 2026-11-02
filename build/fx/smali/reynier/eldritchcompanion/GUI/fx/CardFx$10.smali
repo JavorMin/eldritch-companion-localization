@@ -26,16 +26,27 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;Ljava/lang/String;)V
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 457
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
-
+    .line 493
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;->val$code:Ljava/lang/String;
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,13 +58,13 @@
 .method public run()V
     .registers 3
 
-    .line 460
+    .line 496
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$10;->val$code:Ljava/lang/String;
 
     invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$900(Lreynier/eldritchcompanion/GUI/fx/CardFx;Ljava/lang/String;)V
 
-    .line 461
+    .line 497
     return-void
 .end method

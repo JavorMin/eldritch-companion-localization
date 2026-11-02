@@ -24,8 +24,16 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/CardFx;)V
     .registers 2
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
-    .line 223
+    .line 246
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,18 +46,18 @@
 .method public onChildViewAdded(Landroid/view/View;Landroid/view/View;)V
     .registers 3
 
-    .line 226
+    .line 249
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/CardFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/CardFx;
 
     invoke-static {p1, p2}, Lreynier/eldritchcompanion/GUI/fx/CardFx;->access$000(Lreynier/eldritchcompanion/GUI/fx/CardFx;Landroid/view/View;)V
 
-    .line 227
+    .line 250
     return-void
 .end method
 
 .method public onChildViewRemoved(Landroid/view/View;Landroid/view/View;)V
     .registers 3
 
-    .line 231
+    .line 254
     return-void
 .end method

@@ -30,20 +30,35 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/ViewGroup$LayoutParams;Landroid/view/View;I)V
     .registers 5
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010,
+            0x1010,
+            0x1010
+        }
+        names = {
+            null,
+            null,
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 691
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
-
+    .line 811
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->val$lp:Landroid/view/ViewGroup$LayoutParams;
 
     iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->val$row:Landroid/view/View;
 
     iput p4, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->val$full:I
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -55,7 +70,7 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .registers 4
 
-    .line 694
+    .line 814
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->val$lp:Landroid/view/ViewGroup$LayoutParams;
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
@@ -70,7 +85,7 @@
 
     iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 695
+    .line 815
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->val$row:Landroid/view/View;
 
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->val$lp:Landroid/view/ViewGroup$LayoutParams;
@@ -87,11 +102,11 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
 
-    .line 696
+    .line 816
     iget-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$8;->val$row:Landroid/view/View;
 
     invoke-virtual {p1}, Landroid/view/View;->requestLayout()V
 
-    .line 697
+    .line 817
     return-void
 .end method

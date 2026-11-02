@@ -32,6 +32,21 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/Reveal;IZLandroid/os/Handler;)V
     .registers 5
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010,
+            0x1010,
+            0x1010
+        }
+        names = {
+            null,
+            null,
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -39,13 +54,13 @@
     .end annotation
 
     .line 145
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
-
     iput p2, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->val$total:I
 
     iput-boolean p3, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->val$keepSame:Z
 
     iput-object p4, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->val$handler:Landroid/os/Handler;
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -100,7 +115,7 @@
 
     move-result v1
 
-    if-ge v0, v1, :cond_59
+    if-ge v0, v1, :cond_5b
 
     .line 158
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
@@ -117,7 +132,9 @@
 
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
 
-    invoke-static {v2}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$100(Lreynier/eldritchcompanion/GUI/fx/Reveal;)Ljava/util/List;
+    iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->this$0:Lreynier/eldritchcompanion/GUI/fx/Reveal;
+
+    invoke-static {v3}, Lreynier/eldritchcompanion/GUI/fx/Reveal;->access$100(Lreynier/eldritchcompanion/GUI/fx/Reveal;)Ljava/util/List;
 
     move-result-object v3
 
@@ -163,7 +180,7 @@
     goto :goto_16
 
     .line 161
-    :cond_59
+    :cond_5b
     iget v0, p0, Lreynier/eldritchcompanion/GUI/fx/Reveal$2;->frame:I
 
     add-int/lit8 v0, v0, 0x1

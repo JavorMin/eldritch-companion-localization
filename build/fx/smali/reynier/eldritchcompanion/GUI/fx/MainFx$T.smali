@@ -46,10 +46,10 @@
 .method constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
     .registers 7
 
-    .line 58
+    .line 60
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 54
+    .line 56
     const/16 v0, 0x6c
 
     iput v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->height:I
@@ -58,7 +58,7 @@
 
     iput v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->washAlpha:I
 
-    .line 55
+    .line 57
     const v0, 0x3e8f5c29    # 0.28f
 
     iput v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->focusY:F
@@ -67,25 +67,25 @@
 
     iput v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->artAlpha:F
 
-    .line 59
+    .line 61
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->id:Ljava/lang/String;
 
-    .line 60
+    .line 62
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->title:Ljava/lang/String;
 
-    .line 61
+    .line 63
     iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->sub:Ljava/lang/String;
 
-    .line 62
+    .line 64
     iput-object p4, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->art:Ljava/lang/String;
 
-    .line 63
+    .line 65
     iput p5, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->hue:I
 
-    .line 64
+    .line 66
     iput p5, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->titleColor:I
 
-    .line 65
+    .line 67
     return-void
 .end method
 
@@ -94,7 +94,7 @@
 .method crop(F)Lreynier/eldritchcompanion/GUI/fx/MainFx$T;
     .registers 2
 
-    .line 68
+    .line 70
     iput p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->focusY:F
 
     return-object p0
@@ -103,7 +103,7 @@
 .method h(I)Lreynier/eldritchcompanion/GUI/fx/MainFx$T;
     .registers 2
 
-    .line 67
+    .line 69
     iput p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->height:I
 
     return-object p0
@@ -112,7 +112,7 @@
 .method op(F)Lreynier/eldritchcompanion/GUI/fx/MainFx$T;
     .registers 2
 
-    .line 69
+    .line 71
     iput p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->artAlpha:F
 
     return-object p0
@@ -121,7 +121,7 @@
 .method pencil()Lreynier/eldritchcompanion/GUI/fx/MainFx$T;
     .registers 2
 
-    .line 74
+    .line 76
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->pencil:Z
@@ -132,7 +132,7 @@
 .method span()Lreynier/eldritchcompanion/GUI/fx/MainFx$T;
     .registers 2
 
-    .line 72
+    .line 74
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->span:Z
@@ -143,7 +143,7 @@
 .method title(I)Lreynier/eldritchcompanion/GUI/fx/MainFx$T;
     .registers 2
 
-    .line 70
+    .line 72
     iput p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->titleColor:I
 
     return-object p0
@@ -152,7 +152,7 @@
 .method token()Lreynier/eldritchcompanion/GUI/fx/MainFx$T;
     .registers 2
 
-    .line 73
+    .line 75
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->token:Z
@@ -163,7 +163,7 @@
 .method wash(I)Lreynier/eldritchcompanion/GUI/fx/MainFx$T;
     .registers 2
 
-    .line 71
+    .line 73
     iput p1, p0, Lreynier/eldritchcompanion/GUI/fx/MainFx$T;->washAlpha:I
 
     return-object p0

@@ -23,6 +23,8 @@ import reynier.eldritchcompanion.Decks;
 
 /**
  * The deck table: Ancient One header, a two-column grid of art tiles and the Discard row.
+ * A tablet takes three columns, and four on its side, where the header becomes a side panel
+ * carrying the Discard row and the language footer.
  *
  * <p>Hooked from GUI.EldritchCompanion.onCreate (shell) and the end of .onResume (grid). Every
  * deck keeps its own Button - id, {@code android:onClick="drawCard"} handler and all - parked in a
@@ -111,6 +113,10 @@ public final class MainFx {
     private static final int HEADER_DP = 132;
     private static final int RADIUS_DP = 10;
     private static final int GAP_DP = 8;
+    // Tablets: a taller header band in portrait, a side panel in landscape, taller tiles.
+    private static final int TABLET_HEADER_DP = 240;
+    private static final int RAIL_DP = 340;
+    private static final float TABLET_TILE_SCALE = 1.5f;
 
     /** The instance the resume hook talks to; there is only ever one Main on screen. A weak
      * reference so an ended game does not pin its activity and every tile bitmap in it. */
@@ -118,16 +124,22 @@ public final class MainFx {
 
     private final Activity a;
     private final boolean reduced;
+    /** Tablet; tablet on its side (Ancient One in a side panel); tiles per grid row. */
+    private final boolean tablet, rail;
+    private final int cols;
     private final List<View> tiles = new ArrayList<View>();
     private final List<T> shown = new ArrayList<T>();
 
     private LinearLayout grid;
+    /** The side panel's bottom column: Ancient One name, Discard row, language footer. */
+    private LinearLayout railCol;
     private View discardRow;
     private TextView discardCount;
     private int lastDiscard = -1;
 
     public static void attach(Activity a) {
         Log.i(Fx.TAG, "MainFx.attach");
+        Ui.orient(a);
         MainFx fx = new MainFx(a);
         current = new java.lang.ref.WeakReference<MainFx>(fx);
         fx.build();
@@ -148,6 +160,9 @@ public final class MainFx {
     private MainFx(Activity a) {
         this.a = a;
         this.reduced = Ui.reducedMotion(a);
+        this.tablet = Ui.tablet(a);
+        this.rail = Ui.landscape(a);
+        this.cols = rail ? 4 : tablet ? 3 : 2;
     }
 
     private int dp(float v) {
@@ -190,7 +205,13 @@ public final class MainFx {
         col.addView(holder, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0));
 
         scroll.setClipChildren(false);
-        scroll.setPadding(dp(16), dp(6), dp(16), dp(12));
+        if (rail) {
+            scroll.setPadding(dp(8), dp(24), dp(28), dp(24));
+        } else if (tablet) {
+            scroll.setPadding(dp(24), dp(14), dp(24), dp(16));
+        } else {
+            scroll.setPadding(dp(16), dp(6), dp(16), dp(12));
+        }
         scroll.setClipToPadding(false);
 
         Ui.detach(scroll);
@@ -199,18 +220,32 @@ public final class MainFx {
         }
         content.removeAllViews();
         LinearLayout outer = new LinearLayout(a);
-        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setOrientation(rail ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         content.addView(outer, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        outer.addView(header(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(HEADER_DP)));
-        outer.addView(scroll, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        if (rail) {
+            outer.addView(header(), Ui.lp(dp(RAIL_DP), ViewGroup.LayoutParams.MATCH_PARENT));
+            outer.addView(scroll, Ui.lp(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        } else {
+            outer.addView(header(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(tablet ? TABLET_HEADER_DP : HEADER_DP)));
+            outer.addView(scroll, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        }
         if (footer != null) {
-            LinearLayout.LayoutParams flp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(34));
-            flp.leftMargin = dp(16);
-            flp.rightMargin = dp(16);
-            flp.bottomMargin = dp(14);
-            flp.topMargin = dp(8);
-            outer.addView(footer, flp);
+            LinearLayout.LayoutParams flp = Ui.lp(
+                    tablet && !rail ? dp(360) : ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(tablet ? 40 : 34));
+            if (rail) {
+                flp.topMargin = dp(12);
+                railCol.addView(footer, flp);
+            } else {
+                flp.gravity = Gravity.CENTER_HORIZONTAL;
+                flp.leftMargin = dp(16);
+                flp.rightMargin = dp(16);
+                flp.bottomMargin = dp(14);
+                flp.topMargin = dp(8);
+                outer.addView(footer, flp);
+            }
             // onCreate styles the footer after this hook; style it back on the next pass.
             final ViewGroup seg = footer;
             content.post(new Runnable() {
@@ -233,39 +268,70 @@ public final class MainFx {
         h.addView(SkyView.band(a), cover());
 
         View grad = new View(a);
-        grad.setBackground(Ui.vGradient(
-                new int[]{0x0d161826, 0x99161826, 0xff161826}, new float[]{0f, 0.6f, 1f}));
+        grad.setBackground(Ui.vGradient(new int[]{0x0d161826, 0x99161826, 0xff161826},
+                rail ? new float[]{0f, 0.5f, 0.8f} : new float[]{0f, 0.6f, 1f}));
         h.addView(grad, cover());
-
-        LinearLayout bar = new LinearLayout(a);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.BOTTOM);
 
         LinearLayout names = new LinearLayout(a);
         names.setOrientation(LinearLayout.VERTICAL);
         names.addView(Ui.kicker(a, Ui.str(a, "rd_hdr_ancient_one"), Ui.ACCENT),
                 Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView name = Ui.text(a, Ui.str(a, "rd_ao_" + Fx.slug(Config.ANCIENT_ONE)), 30f, Ui.TEXT);
+        TextView name = Ui.text(a, Ui.str(a, "rd_ao_" + Fx.slug(Config.ANCIENT_ONE)),
+                rail ? 44f : tablet ? 40f : 30f, Ui.TEXT);
         name.setTypeface(Ui.caslon(a));
         LinearLayout.LayoutParams nlp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.topMargin = dp(2);
         names.addView(name, nlp);
+
+        if (rail) {
+            // The header band turned on its side: art down the left, fading into the grid.
+            View fade = new View(a);
+            fade.setBackground(Ui.hFade());
+            h.addView(fade, cover());
+
+            TextView end = endGameButton();
+            end.setBackground(Ui.rect(0x99161826, Ui.BORDER, dp(1), dp(8)));
+            end.setPadding(dp(14), 0, dp(14), 0);
+            FrameLayout.LayoutParams elp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(40), Gravity.TOP | Gravity.START);
+            elp.leftMargin = dp(28);
+            elp.topMargin = dp(22);
+            h.addView(end, elp);
+
+            railCol = new LinearLayout(a);
+            railCol.setOrientation(LinearLayout.VERTICAL);
+            railCol.addView(names, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+            FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.BOTTOM);
+            clp.leftMargin = dp(28);
+            clp.rightMargin = dp(24);
+            clp.bottomMargin = dp(24);
+            h.addView(railCol, clp);
+            return h;
+        }
+
+        LinearLayout bar = new LinearLayout(a);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.BOTTOM);
         bar.addView(names, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        bar.addView(endGameButton(), Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)));
+        bar.addView(endGameButton(), Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
+                dp(tablet ? 44 : 32)));
 
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM);
-        blp.leftMargin = dp(16);
-        blp.rightMargin = dp(16);
-        blp.bottomMargin = dp(10);
+        blp.leftMargin = dp(tablet ? 24 : 16);
+        blp.rightMargin = dp(tablet ? 24 : 16);
+        blp.bottomMargin = dp(tablet ? 16 : 10);
         h.addView(bar, blp);
         return h;
     }
 
     private TextView endGameButton() {
-        TextView b = Ui.text(a, Ui.str(a, "main_menu_end_game"), 12f, Ui.TEXT);
+        TextView b = Ui.text(a, Ui.str(a, "main_menu_end_game"), tablet ? 14f : 12f, Ui.TEXT);
         b.setGravity(Gravity.CENTER);
         b.setPadding(dp(10), 0, dp(10), 0);
         Ui.tap(b, dp(8), 170, new Runnable() {
@@ -319,62 +385,80 @@ public final class MainFx {
     }
 
     private void buildGrid() {
-        List<View> pending = new ArrayList<View>();
-        int pendingHeight = 0;
         for (T t : TILES) {
             Button b = (Button) find(t.id);
-            if (b == null || b.getVisibility() != View.VISIBLE) {
-                continue;
-            }
-            View tile = tile(t, b);
-            tiles.add(tile);
-            shown.add(t);
-            if (t.span) {
-                flush(pending, pendingHeight);
-                pendingHeight = 0;
-                addRow(tile, dp(t.height), ViewGroup.LayoutParams.MATCH_PARENT, 0);
-            } else {
-                pending.add(tile);
-                pendingHeight = Math.max(pendingHeight, dp(t.height));
-                if (pending.size() == 2) {
-                    flush(pending, pendingHeight);
-                    pendingHeight = 0;
-                }
+            if (b != null && b.getVisibility() == View.VISIBLE) {
+                tiles.add(tile(t, b));
+                shown.add(t);
             }
         }
-        flush(pending, pendingHeight);
-        grid.addView(discardRow(), rowParams(dp(44)));
+        // A span tile takes two columns: the whole row on a phone, half of it on its side.
+        int[] spans = new int[shown.size()];
+        for (int i = 0; i < spans.length; i++) {
+            spans[i] = Math.min(shown.get(i).span ? 2 : 1, cols);
+        }
+        int[] rowOf = Fx.rows(spans, cols);
+        List<View> pending = new ArrayList<View>();
+        List<Integer> pendingSpans = new ArrayList<Integer>();
+        int pendingHeight = 0;
+        for (int i = 0; i < spans.length; i++) {
+            if (i > 0 && rowOf[i] != rowOf[i - 1]) {
+                flush(pending, pendingSpans, pendingHeight);
+                pendingHeight = 0;
+            }
+            pending.add(tiles.get(i));
+            pendingSpans.add(spans[i]);
+            pendingHeight = Math.max(pendingHeight,
+                    dp(shown.get(i).height * (tablet ? TABLET_TILE_SCALE : 1f)));
+        }
+        flush(pending, pendingSpans, pendingHeight);
+        View discard = discardRow();
+        if (rail) {
+            LinearLayout.LayoutParams lp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
+            lp.topMargin = dp(24);
+            railCol.addView(discard, 1, lp);        // under the name, over the footer
+        } else {
+            grid.addView(discard, rowParams(dp(tablet ? 52 : 44)));
+        }
     }
 
-    /** Lay out what is waiting: a pair side by side, or a lone tile at half width. */
-    private void flush(List<View> pending, int height) {
+    /**
+     * Lay out what is waiting, columns kept true across rows: each tile sits in a cell padded by
+     * half the gap and the row hangs half a gap past the grid, so a span tile is exactly two
+     * columns and their gap. (Margins would not do: LinearLayout takes them off before sharing
+     * out the weights, so the columns would drift with the tile count.) A short row keeps its
+     * tiles at column width.
+     */
+    private void flush(List<View> pending, List<Integer> spans, int height) {
         if (pending.isEmpty()) {
             return;
         }
         LinearLayout row = row(height);
+        int used = 0;
         for (int i = 0; i < pending.size(); i++) {
-            LinearLayout.LayoutParams lp = Ui.lp(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-            lp.leftMargin = i == 0 ? 0 : dp(GAP_DP);
-            row.addView(pending.get(i), lp);
+            FrameLayout cell = new FrameLayout(a);
+            cell.setClipChildren(false);
+            cell.setClipToPadding(false);
+            cell.setPadding(dp(GAP_DP) / 2, 0, dp(GAP_DP) / 2, 0);
+            cell.addView(pending.get(i), cover());
+            row.addView(cell, Ui.lp(0, ViewGroup.LayoutParams.MATCH_PARENT, spans.get(i)));
+            used += spans.get(i);
         }
-        if (pending.size() == 1) {
-            row.addView(new View(a), Ui.lp(0, 1, 1f));       // keep the lone tile half width
+        if (used < cols) {
+            row.addView(new View(a), Ui.lp(0, 1, cols - used));
         }
         pending.clear();
-    }
-
-    private void addRow(View v, int height, int width, int leftMargin) {
-        LinearLayout row = row(height);
-        LinearLayout.LayoutParams lp = Ui.lp(width, ViewGroup.LayoutParams.MATCH_PARENT);
-        lp.leftMargin = leftMargin;
-        row.addView(v, lp);
+        spans.clear();
     }
 
     private LinearLayout row(int height) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setClipChildren(false);
-        grid.addView(row, rowParams(height));
+        LinearLayout.LayoutParams lp = rowParams(height);
+        lp.leftMargin = -dp(GAP_DP) / 2;
+        lp.rightMargin = -dp(GAP_DP) / 2;
+        grid.addView(row, lp);
         return row;
     }
 
@@ -449,34 +533,40 @@ public final class MainFx {
 
         LinearLayout caption = new LinearLayout(a);
         caption.setOrientation(LinearLayout.VERTICAL);
-        TextView title = Ui.text(a, "", 15f, t.titleColor);
+        TextView title = Ui.text(a, "", tablet ? 17f : 15f, t.titleColor);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         title.setTag("title");
         caption.addView(title, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         if (t.sub != null) {
-            TextView sub = Ui.text(a, "", 11f, Ui.TEXT2);
+            TextView sub = Ui.text(a, "", tablet ? 12.5f : 11f, Ui.TEXT2);
             sub.setTag("sub");
+            if (tablet) {
+                sub.setLineSpacing(0f, 1.1f);
+            }
             LinearLayout.LayoutParams slp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
-            slp.topMargin = dp(2);
+            slp.topMargin = dp(tablet ? 3 : 2);
             caption.addView(sub, slp);
         }
+        int token = dp(tablet ? 80 : 60);
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM);
-        clp.leftMargin = dp(12);
-        clp.rightMargin = dp(t.pencil ? 52 : 10);
-        clp.bottomMargin = dp(10);
+        clp.leftMargin = dp(tablet ? 16 : 12);
+        // Clear of the pencil, and of the Gate token on a tablet, where the tile is narrower.
+        clp.rightMargin = t.pencil ? dp(tablet ? 60 : 52)
+                : t.token && tablet ? token + dp(28) : dp(10);
+        clp.bottomMargin = dp(tablet ? 14 : 10);
         f.addView(caption, clp);
 
         if (t.token) {
-            ImageView token = new ImageView(a);
-            token.setImageDrawable(Ui.drawable(a, "rd_token_gate"));
-            FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(dp(60), dp(60),
+            ImageView art = new ImageView(a);
+            art.setImageDrawable(Ui.drawable(a, "rd_token_gate"));
+            FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(token, token,
                     Gravity.END | Gravity.CENTER_VERTICAL);
-            tlp.rightMargin = dp(14);
-            f.addView(token, tlp);
+            tlp.rightMargin = dp(tablet ? 20 : 14);
+            f.addView(art, tlp);
         }
         if (t.pencil) {
             f.addView(pencil(), pencilParams());
@@ -524,10 +614,11 @@ public final class MainFx {
     }
 
     private FrameLayout.LayoutParams pencilParams() {
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(40), dp(40),
+        int size = dp(tablet ? 44 : 40), inset = dp(tablet ? 10 : 8);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(size, size,
                 Gravity.TOP | Gravity.END);
-        lp.topMargin = dp(8);
-        lp.rightMargin = dp(8);
+        lp.topMargin = inset;
+        lp.rightMargin = inset;
         return lp;
     }
 

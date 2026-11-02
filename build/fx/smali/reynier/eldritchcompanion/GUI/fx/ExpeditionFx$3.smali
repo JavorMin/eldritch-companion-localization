@@ -26,16 +26,27 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;I)V
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 378
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
-
+    .line 470
     iput p2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->val$index:I
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,22 +58,29 @@
 .method public run()V
     .registers 4
 
-    .line 381
+    .line 473
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
-    invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$300(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)I
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
+
+    invoke-static {v1}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$300(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)I
 
     move-result v1
 
     iget v2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->val$index:I
 
-    if-ne v1, v2, :cond_b
+    if-ne v1, v2, :cond_e
 
-    const/4 v2, -0x1
+    const/4 v1, -0x1
 
-    :cond_b
-    invoke-static {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$100(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;I)V
+    goto :goto_10
 
-    .line 382
+    :cond_e
+    iget v1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$3;->val$index:I
+
+    :goto_10
+    invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$100(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;I)V
+
+    .line 474
     return-void
 .end method

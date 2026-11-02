@@ -31,7 +31,8 @@ import reynier.eldritchcompanion.Decks;
 
 /**
  * The Expedition Deck screen: the active expedition in a gold slot over a sepia world map, then
- * the deck's locations as rows carrying their map token.
+ * the deck's locations as rows carrying their map token. On a tablet on its side the slot, the
+ * help and the actions take a side column, and the deck order runs down two columns beside it.
  *
  * <p>Hooked from GUI.RemoveExpedition.onCreate. The activity's own widgets stay in the tree,
  * hidden: the RadioGroup still carries the selection (a row tap checks its radio) and the three
@@ -50,8 +51,13 @@ public final class ExpeditionFx {
     /** The design's enter easing, {@code cubic-bezier(.2,.8,.2,1)}. */
     private static final PathInterpolator ENTER = new PathInterpolator(.2f, .8f, .2f, 1f);
 
+    /** On its side a tablet puts the active expedition and the actions in a column this wide. */
+    private static final int SIDE_DP = 380;
+
     private final Activity a;
     private final boolean reduced;
+    /** Tablet; tablet on its side (side column, deck order in two columns). */
+    private final boolean tablet, rail;
     private final String maps;
     private final Set removed;
     private final String active;
@@ -72,12 +78,15 @@ public final class ExpeditionFx {
 
     public static void attach(Activity a) {
         Log.i(Fx.TAG, "ExpeditionFx.attach");
+        Ui.orient(a);
         new ExpeditionFx(a).build();
     }
 
     private ExpeditionFx(Activity a) {
         this.a = a;
         this.reduced = Ui.reducedMotion(a);
+        this.tablet = Ui.tablet(a);
+        this.rail = Ui.landscape(a);
         this.maps = Ui.str(a, "rd_exp_maps");
         this.removed = Decks.CARDS.getRemovedExpeditionLocations();
         this.active = Decks.CARDS.getExpeditionLocation();
@@ -120,7 +129,13 @@ public final class ExpeditionFx {
         col.addView(body(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         col.addView(holder, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0));
-        scroll.setPadding(dp(16), dp(6), dp(16), dp(12));
+        if (rail) {
+            scroll.setPadding(0, 0, 0, dp(12));
+        } else if (tablet) {
+            scroll.setPadding(dp(24), dp(8), dp(24), dp(12));
+        } else {
+            scroll.setPadding(dp(16), dp(6), dp(16), dp(12));
+        }
 
         Ui.detach(scroll);
         if (langRow != null) {
@@ -133,9 +148,35 @@ public final class ExpeditionFx {
         outer.setOrientation(LinearLayout.VERTICAL);
         outer.addView(header(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
-        outer.addView(scroll, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        outer.addView(footer(langRow), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (rail) {
+            // Side column: the gold slot, the help, and at its foot the actions and the footer.
+            LinearLayout side = new LinearLayout(a);
+            side.setOrientation(LinearLayout.VERTICAL);
+            side.addView(slot(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+            side.addView(help(), gap(22));
+            side.addView(new View(a), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            LinearLayout bar = footer(langRow);
+            bar.setPadding(0, 0, 0, 0);
+            side.addView(bar, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            LinearLayout split = new LinearLayout(a);
+            split.setOrientation(LinearLayout.HORIZONTAL);
+            split.setPadding(dp(28), dp(8), dp(28), dp(24));
+            split.addView(side, Ui.lp(dp(SIDE_DP), ViewGroup.LayoutParams.MATCH_PARENT));
+            LinearLayout.LayoutParams slp = Ui.lp(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            slp.leftMargin = dp(32);
+            split.addView(scroll, slp);
+            outer.addView(split, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        } else {
+            outer.addView(scroll, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            LinearLayout.LayoutParams flp = Ui.lp(
+                    tablet ? dp(520) : ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            flp.gravity = Gravity.CENTER_HORIZONTAL;
+            outer.addView(footer(langRow), flp);
+        }
 
         FrameLayout root = new FrameLayout(a);
         root.setBackgroundColor(Ui.BG);
@@ -199,7 +240,8 @@ public final class ExpeditionFx {
         });
         bar.addView(back, Ui.lp(dp(36), dp(36)));
 
-        TextView title = Ui.text(a, Ui.str(a, "title_activity_remove_expedition"), 21f, Ui.TEXT);
+        TextView title = Ui.text(a, Ui.str(a, "title_activity_remove_expedition"),
+                tablet ? 28f : 21f, Ui.TEXT);
         title.setTypeface(Ui.caslon(a));
         title.setLetterSpacing(0.02f);
         LinearLayout.LayoutParams tlp = Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -238,33 +280,60 @@ public final class ExpeditionFx {
 
     // ---- body ---------------------------------------------------------------------------------
 
+    /** Slot, deck order and help; on its side only the deck order, the rest goes in the side. */
     private LinearLayout body() {
         LinearLayout body = new LinearLayout(a);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setClipChildren(false);
-        body.addView(slot(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        body.addView(sectionRule(), gap(14));
+        if (!rail) {
+            body.addView(slot(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        body.addView(sectionRule(), gap(rail ? 6 : 14));
 
         list = new LinearLayout(a);
-        list.setOrientation(LinearLayout.VERTICAL);
+        list.setOrientation(rail ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        list.setBaselineAligned(false);
         body.addView(list, gap(14));
 
-        TextView help = Ui.text(a, Ui.str(a, "rd_exp_help"), 12f, HELP);
-        help.setLineSpacing(0, 1.45f);
-        body.addView(help, gap(14));
+        if (!rail) {
+            body.addView(help(), gap(14));
+        }
         return body;
     }
 
-    /** One row per radio button. Called after onCreate, which is where the group is filled. */
+    private TextView help() {
+        TextView help = Ui.text(a, Ui.str(a, "rd_exp_help"), tablet ? 14f : 12f, HELP);
+        help.setLineSpacing(0, 1.45f);
+        return help;
+    }
+
+    /**
+     * One row per radio button. Called after onCreate, which is where the group is filled. On its
+     * side a tablet runs the deck order down two columns, the numerals keeping the order plain.
+     */
     private void fillRows() {
-        for (int i = 0; i < group.getChildCount(); i++) {
+        int n = group.getChildCount(), half = (n + 1) / 2;
+        LinearLayout first = list, second = list;
+        if (rail) {
+            first = new LinearLayout(a);
+            first.setOrientation(LinearLayout.VERTICAL);
+            second = new LinearLayout(a);
+            second.setOrientation(LinearLayout.VERTICAL);
+            list.addView(first, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            LinearLayout.LayoutParams lp = Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            lp.leftMargin = dp(12);
+            list.addView(second, lp);
+        }
+        for (int i = 0; i < n; i++) {
             RadioButton radio = (RadioButton) group.getChildAt(i);
             View row = row(i, radio.getText().toString());
             rows.add(row);
-            LinearLayout.LayoutParams lp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
-            lp.topMargin = i == 0 ? 0 : dp(4);
-            list.addView(row, lp);
+            boolean top = i == 0 || (rail && i == half);
+            LinearLayout.LayoutParams lp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(tablet ? 56 : 52));
+            lp.topMargin = top ? 0 : dp(tablet ? 8 : 4);
+            (rail && i >= half ? second : first).addView(row, lp);
         }
     }
 
@@ -278,28 +347,51 @@ public final class ExpeditionFx {
     private View slot() {
         LinearLayout s = Ui.row(a);
         s.setPadding(dp(12), dp(12), dp(12), dp(12));
-        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+        GradientDrawable bg = new GradientDrawable(rail
+                ? GradientDrawable.Orientation.TOP_BOTTOM : GradientDrawable.Orientation.LEFT_RIGHT,
                 new int[]{GOLD_TINT, 0x99161826, 0x99161826});
-        bg.setCornerRadius(dp(8));
+        bg.setCornerRadius(dp(rail ? 12 : 8));
         bg.setStroke(dp(1), GOLD);
         s.setBackground(bg);
 
         slotThumb = new ImageView(a);
         View thumb = thumb(slotThumb, active, false);
-        s.addView(thumb, Ui.lp(dp(44), dp(44)));
+        TextView kicker = Ui.kicker(a, Ui.str(a, "rd_exp_active"), GOLD);
+        slotName = Ui.text(a, active, rail ? 38f : tablet ? 26f : 22f, Ui.TEXT);
+        slotName.setTypeface(Ui.caslon(a));
+        slot = s;
+
+        if (rail) {
+            // The side column's centrepiece: the token large, the name under it.
+            s.setOrientation(LinearLayout.VERTICAL);
+            s.setGravity(Gravity.CENTER_HORIZONTAL);
+            s.setPadding(dp(24), dp(28), dp(24), dp(26));
+            s.addView(thumb, Ui.lp(dp(112), dp(112)));
+            kicker.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams klp = Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            klp.topMargin = dp(18);
+            s.addView(kicker, klp);
+            slotName.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams nlp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            nlp.topMargin = dp(4);
+            s.addView(slotName, nlp);
+            return s;
+        }
+
+        int size = dp(tablet ? 52 : 44);
+        s.addView(thumb, Ui.lp(size, size));
 
         LinearLayout names = new LinearLayout(a);
         names.setOrientation(LinearLayout.VERTICAL);
-        names.addView(Ui.kicker(a, Ui.str(a, "rd_exp_active"), GOLD),
+        names.addView(kicker,
                 Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        slotName = Ui.text(a, active, 22f, Ui.TEXT);
-        slotName.setTypeface(Ui.caslon(a));
         names.addView(slotName, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams nlp = Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         nlp.leftMargin = dp(12);
         s.addView(names, nlp);
-        slot = s;
         return s;
     }
 
@@ -335,19 +427,19 @@ public final class ExpeditionFx {
         row.setBackground(rowBackground(false));
         row.setAlpha(gone ? 0.5f : 1f);
 
-        TextView numeral = Ui.text(a, String.valueOf(index + 1), 15f, Ui.MUTED);
+        TextView numeral = Ui.text(a, String.valueOf(index + 1), tablet ? 17f : 15f, Ui.MUTED);
         numeral.setTypeface(Ui.caslon(a));
         numeral.setGravity(Gravity.CENTER);
-        row.addView(numeral, Ui.lp(dp(16), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(numeral, Ui.lp(dp(tablet ? 22 : 16), ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        LinearLayout.LayoutParams tlp = Ui.lp(dp(32), dp(32));
+        LinearLayout.LayoutParams tlp = tablet ? Ui.lp(dp(36), dp(36)) : Ui.lp(dp(32), dp(32));
         tlp.leftMargin = dp(12);
         row.addView(thumb(new ImageView(a), name, gone), tlp);
 
         // A location already out of the deck is struck through by the paint itself; the line the
         // Remove action draws over 300 ms is the view beside it, sized to the name at that point.
         FrameLayout nameBox = new FrameLayout(a);
-        TextView label = Ui.text(a, name, 17f, Ui.TEXT);
+        TextView label = Ui.text(a, name, tablet ? 20f : 17f, Ui.TEXT);
         label.setTypeface(Ui.caslon(a));
         label.setSingleLine(true);              // the row is 52 dp; a long name ellipsizes
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -468,7 +560,9 @@ public final class ExpeditionFx {
         int[] at = new int[2], to = new int[2];
         row.getLocationInWindow(at);
         slot.getLocationInWindow(to);
-        row.animate().translationY(to[1] - at[1]).scaleX(.98f).scaleY(.98f).alpha(.2f)
+        // On its side the slot is outside the list's scroll, which would clip a rising row: the
+        // row only fades there, and the slot's pulse carries the move.
+        row.animate().translationY(rail ? 0 : to[1] - at[1]).scaleX(.98f).scaleY(.98f).alpha(.2f)
                 .setDuration(380).setInterpolator(ENTER).withEndAction(new Runnable() {
                     @Override
                     public void run() {
@@ -527,24 +621,27 @@ public final class ExpeditionFx {
                 toggleRemove();
             }
         });
+        int height = dp(tablet ? 50 : 44);
         LinearLayout actions = Ui.row(a);
-        actions.addView(setNextBtn, Ui.lp(0, dp(44), 2f));
-        LinearLayout.LayoutParams rlp = Ui.lp(0, dp(44), 1f);
-        rlp.leftMargin = dp(8);
+        actions.addView(setNextBtn, Ui.lp(0, height, 2f));
+        LinearLayout.LayoutParams rlp = Ui.lp(0, height, 1f);
+        rlp.leftMargin = dp(tablet ? 10 : 8);
         actions.addView(removeBtn, rlp);
         bar.addView(actions, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
         if (langRow != null) {
-            LinearLayout.LayoutParams flp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(34));
-            flp.topMargin = dp(8);
+            LinearLayout.LayoutParams flp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(tablet ? 40 : 34));
+            flp.topMargin = dp(tablet ? 12 : 8);
             bar.addView(langRow, flp);
         }
         return bar;
     }
 
     private TextView action(CharSequence label, boolean primary, final Runnable run) {
-        TextView b = Ui.text(a, label.toString(), 14f, primary ? Ui.ACCENT : Ui.TEXT);
+        TextView b = Ui.text(a, label.toString(), tablet ? 15f : 14f,
+                primary ? Ui.ACCENT : Ui.TEXT);
         b.setGravity(Gravity.CENTER);
         b.setBackground(Ui.rect(0, primary ? Ui.ACCENT : Ui.BORDER, dp(1), dp(8)));
         Ui.tap(b, dp(8), 120, new Runnable() {

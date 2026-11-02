@@ -6,6 +6,8 @@
 # static fields
 .field private static final BAND_WEIGHT:I = 0x2a
 
+.field private static final COLUMN_DP:I = 0x190
+
 .field private static final DANGER_BORDER:I = -0x1fd7d1
 
 .field private static final DANGER_FILL:I = 0x1fb3121b
@@ -18,63 +20,83 @@
 
 .field private static final ICON_OVERLAP_DP:I = 0x1e
 
+.field private static final SIDE_WEIGHT:I = 0x37
+
 
 # instance fields
 .field private final a:Landroid/app/Activity;
 
 .field private final onConfirm:Ljava/lang/Runnable;
 
+.field private final rail:Z
+
 .field private final reduced:Z
 
 .field private settled:Z
 
+.field private final tablet:Z
+
 
 # direct methods
 .method private constructor <init>(Landroid/app/Activity;Ljava/lang/Runnable;)V
-    .registers 3
+    .registers 4
 
-    .line 67
+    .line 74
     invoke-direct {p0, p1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 68
+    .line 75
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
-    .line 69
+    .line 76
     invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->reducedMotion(Landroid/content/Context;)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->reduced:Z
+
+    .line 77
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tablet(Landroid/content/Context;)Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
+
+    .line 78
+    invoke-static {p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->landscape(Landroid/content/Context;)Z
 
     move-result p1
 
-    iput-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->reduced:Z
+    iput-boolean p1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
 
-    .line 70
+    .line 79
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->onConfirm:Ljava/lang/Runnable;
 
-    .line 71
+    .line 80
     const p1, -0xe9e7da
 
     invoke-virtual {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setBackgroundColor(I)V
 
-    .line 72
+    .line 81
     const/4 p1, 0x1
 
     invoke-virtual {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setClickable(Z)V
 
-    .line 73
+    .line 82
     const/4 p1, 0x0
 
     invoke-virtual {p0, p1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setClipChildren(Z)V
 
-    .line 74
+    .line 83
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->build()V
 
-    .line 75
+    .line 84
     return-void
 .end method
 
 .method static synthetic access$000(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
     .registers 1
 
-    .line 30
+    .line 31
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->close()V
 
     return-void
@@ -83,7 +105,7 @@
 .method static synthetic access$100(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
     .registers 1
 
-    .line 30
+    .line 31
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->confirm()V
 
     return-void
@@ -92,7 +114,7 @@
 .method static synthetic access$200(Lreynier/eldritchcompanion/GUI/fx/EndView;)Ljava/lang/Runnable;
     .registers 1
 
-    .line 30
+    .line 31
     iget-object p0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->onConfirm:Ljava/lang/Runnable;
 
     return-object p0
@@ -101,23 +123,23 @@
 .method static synthetic access$300(Lreynier/eldritchcompanion/GUI/fx/EndView;)Landroid/app/Activity;
     .registers 1
 
-    .line 30
+    .line 31
     iget-object p0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     return-object p0
 .end method
 
 .method private band()Landroid/view/View;
-    .registers 8
+    .registers 9
 
-    .line 116
+    .line 141
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 117
+    .line 142
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;
 
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
@@ -126,7 +148,7 @@
 
     invoke-direct {v1, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;-><init>(Landroid/content/Context;F)V
 
-    .line 118
+    .line 143
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -159,180 +181,131 @@
 
     invoke-virtual {v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 119
+    .line 144
     const v2, 0x3ed70a3d    # 0.42f
 
     invoke-virtual {v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui$CoverImageView;->setAlpha(F)V
 
-    .line 120
+    .line 145
     invoke-static {v1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lighten(Landroid/view/View;)V
 
-    .line 121
+    .line 146
     invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/EndView;->cover()Landroid/widget/FrameLayout$LayoutParams;
 
     move-result-object v2
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 123
+    .line 148
     new-instance v1, Landroid/view/View;
 
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 124
-    const/4 v2, 0x3
+    .line 150
+    iget-boolean v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
 
-    new-array v3, v2, [I
+    const/4 v3, 0x2
 
-    fill-array-data v3, :array_da
+    const/4 v4, 0x1
 
-    new-array v2, v2, [F
+    const v5, 0x1a161826
 
-    fill-array-data v2, :array_e4
+    const/4 v6, 0x0
 
-    invoke-static {v3, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->vGradient([I[F)Landroid/graphics/drawable/Drawable;
+    const/4 v7, 0x3
+
+    if-eqz v2, :cond_64
+
+    .line 151
+    new-array v2, v7, [I
+
+    aput v5, v2, v6
+
+    const v5, 0x40161826
+
+    aput v5, v2, v4
+
+    const v4, -0x66e9e7da
+
+    aput v4, v2, v3
+
+    goto :goto_72
+
+    .line 152
+    :cond_64
+    new-array v2, v7, [I
+
+    aput v5, v2, v6
+
+    const v5, 0x59161826
+
+    aput v5, v2, v4
+
+    const v4, -0xe9e7da
+
+    aput v4, v2, v3
+
+    :goto_72
+    new-array v3, v7, [F
+
+    fill-array-data v3, :array_a8
+
+    .line 150
+    invoke-static {v2, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->vGradient([I[F)Landroid/graphics/drawable/Drawable;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 126
+    .line 153
     invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/EndView;->cover()Landroid/widget/FrameLayout$LayoutParams;
 
     move-result-object v2
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 128
+    .line 154
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
+
+    if-eqz v1, :cond_9e
+
+    .line 155
+    new-instance v1, Landroid/view/View;
+
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 156
+    invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/Ui;->hFade()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 157
+    invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/EndView;->cover()Landroid/widget/FrameLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 160
+    :cond_9e
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/EndView$2;
 
     invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/EndView$2;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 135
-    new-instance v1, Landroid/widget/FrameLayout;
-
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
-
-    invoke-direct {v1, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
-
-    .line 136
-    new-instance v2, Landroid/widget/ImageView;
-
-    iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
-
-    invoke-direct {v2, v3}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
-
-    .line 137
-    iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
-
-    const-string v4, "rd_ic_close"
-
-    invoke-static {v3, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->drawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 138
-    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/high16 v4, 0x41a00000    # 20.0f
-
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v4
-
-    const/16 v6, 0x11
-
-    invoke-direct {v3, v5, v4, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 139
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
-
-    const-string v3, "rd_close"
-
-    invoke-static {v2, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    .line 140
-    const/high16 v2, 0x41000000    # 8.0f
-
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v2
-
-    int-to-float v2, v2
-
-    new-instance v3, Lreynier/eldritchcompanion/GUI/fx/EndView$3;
-
-    invoke-direct {v3, p0}, Lreynier/eldritchcompanion/GUI/fx/EndView$3;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
-
-    const/16 v4, 0x78
-
-    invoke-static {v1, v2, v4, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
-
-    .line 146
-    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/high16 v3, 0x42100000    # 36.0f
-
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v4
-
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v3
-
-    const v5, 0x800035
-
-    invoke-direct {v2, v4, v3, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    .line 148
-    const/high16 v3, 0x41600000    # 14.0f
-
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v3
-
-    iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
-
-    .line 149
-    const/high16 v3, 0x41400000    # 12.0f
-
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v3
-
-    iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
-
-    .line 150
-    invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 151
+    .line 166
     return-object v0
 
-    :array_da
-    .array-data 4
-        0x1a161826
-        0x59161826
-        -0xe9e7da
-    .end array-data
+    nop
 
-    :array_e4
+    :array_a8
     .array-data 4
         0x0
         0x3f19999a    # 0.6f
@@ -341,108 +314,136 @@
 .end method
 
 .method private body()Landroid/view/View;
-    .registers 13
+    .registers 17
 
-    .line 157
-    new-instance v0, Landroid/widget/LinearLayout;
+    .line 187
+    move-object/from16 v0, p0
 
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+    new-instance v6, Landroid/widget/LinearLayout;
 
-    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    iget-object v1, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
-    .line 158
-    const/4 v1, 0x1
+    invoke-direct {v6, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 188
+    const/4 v7, 0x1
 
-    .line 159
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 160
-    const v1, -0xe9e7da
+    .line 189
+    invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+    .line 191
+    iget-boolean v1, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
 
-    .line 162
+    const v8, -0xe9e7da
+
+    const/4 v9, 0x0
+
+    if-eqz v1, :cond_1a
+
     const/4 v1, 0x0
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
+    goto :goto_1d
 
-    .line 163
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
+    :cond_1a
+    const v1, -0xe9e7da
 
-    .line 164
-    const/high16 v2, 0x41c00000    # 24.0f
+    :goto_1d
+    invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    .line 193
+    invoke-virtual {v6, v9}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
 
-    move-result v3
+    .line 194
+    invoke-virtual {v6, v9}, Landroid/widget/LinearLayout;->setClipToPadding(Z)V
 
-    const/high16 v4, 0x41000000    # 8.0f
+    .line 195
+    const/high16 v1, 0x41c00000    # 24.0f
 
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    invoke-direct {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
     move-result v2
 
-    const/high16 v6, 0x41e00000    # 28.0f
+    const/high16 v10, 0x41000000    # 8.0f
 
-    invoke-direct {p0, v6}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v6
-
-    invoke-virtual {v0, v3, v5, v2, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 166
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->launcherIcon()Landroid/view/View;
-
-    move-result-object v2
-
-    const/high16 v3, 0x42880000    # 68.0f
-
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    invoke-direct {v0, v10}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
     move-result v3
 
-    invoke-static {v5, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
-    move-result-object v3
+    move-result v1
 
-    const/16 v5, -0x2a
+    const/high16 v4, 0x41e00000    # 28.0f
 
-    invoke-direct {p0, v3, v5}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v4}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
-    move-result-object v3
+    move-result v4
 
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v2, v3, v1, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 169
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+    .line 197
+    invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->launcherIcon()Landroid/view/View;
+
+    move-result-object v1
+
+    const/high16 v2, 0x42880000    # 68.0f
+
+    invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v3
+
+    invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v2
+
+    invoke-static {v3, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    .line 198
+    iget-boolean v3, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
+
+    if-eqz v3, :cond_57
+
+    const/4 v3, 0x0
+
+    goto :goto_59
+
+    :cond_57
+    const/16 v3, -0x2a
+
+    .line 197
+    :goto_59
+    invoke-direct {v0, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 200
+    iget-object v1, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    iget-object v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "rd_ao_"
+    const-string v4, "rd_ao_"
 
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
-    sget-object v5, Lreynier/eldritchcompanion/Config;->ANCIENT_ONE:Ljava/lang/String;
+    sget-object v4, Lreynier/eldritchcompanion/Config;->ANCIENT_ONE:Ljava/lang/String;
 
-    invoke-static {v5}, Lreynier/eldritchcompanion/GUI/fx/Fx;->slug(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4}, Lreynier/eldritchcompanion/GUI/fx/Fx;->slug(Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v4
 
-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
@@ -452,310 +453,467 @@
 
     invoke-static {v2, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v2
 
-    const v5, -0x4a5404
+    const v3, -0x4a5404
 
-    invoke-static {v2, v3, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->kicker(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+    invoke-static {v1, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->kicker(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 202
+    const/16 v11, 0x11
+
+    invoke-virtual {v1, v11}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 203
+    invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->wrap()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    .line 171
-    const/16 v3, 0x11
+    const/16 v3, 0xe
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 172
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->wrap()Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    const/16 v6, 0xe
-
-    invoke-direct {p0, v5, v6}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 174
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
-
-    const-string v5, "rd_end_title"
-
-    invoke-static {v2, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v5
-
-    const/high16 v7, 0x42000000    # 32.0f
-
-    const v8, -0x161613
-
-    invoke-static {v2, v5, v7, v8}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+    invoke-direct {v0, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    .line 175
-    iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->caslon(Landroid/content/Context;)Landroid/graphics/Typeface;
+    .line 205
+    iget-object v1, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    iget-object v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    const-string v4, "rd_end_title"
+
+    invoke-static {v2, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    iget-boolean v4, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
+
+    const/high16 v12, 0x42300000    # 44.0f
+
+    if-eqz v4, :cond_ad
+
+    const/high16 v4, 0x42300000    # 44.0f
+
+    goto :goto_af
+
+    :cond_ad
+    const/high16 v4, 0x42000000    # 32.0f
+
+    :goto_af
+    const v5, -0x161613
+
+    invoke-static {v1, v2, v4, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 206
+    iget-object v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    invoke-static {v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->caslon(Landroid/content/Context;)Landroid/graphics/Typeface;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+
+    .line 207
+    invoke-virtual {v1, v11}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 208
+    invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->wrap()Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    const/4 v4, 0x6
+
+    invoke-direct {v0, v2, v4}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 210
+    new-instance v1, Landroid/view/View;
+
+    iget-object v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+
+    .line 211
+    new-instance v2, Landroid/graphics/drawable/GradientDrawable;
+
+    sget-object v4, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
+
+    const v5, -0x6e7b27
+
+    const v13, 0x9184d9
+
+    filled-new-array {v13, v5, v13}, [I
 
     move-result-object v5
 
-    invoke-virtual {v2, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
+    invoke-direct {v2, v4, v5}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 176
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 177
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->wrap()Landroid/widget/LinearLayout$LayoutParams;
+    .line 213
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
 
-    move-result-object v5
+    if-eqz v2, :cond_f0
 
-    const/4 v7, 0x6
+    const/high16 v2, 0x43200000    # 160.0f
 
-    invoke-direct {p0, v5, v7}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+    goto :goto_f2
 
-    move-result-object v5
+    :cond_f0
+    const/high16 v2, 0x430c0000    # 140.0f
 
-    invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :goto_f2
+    invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
-    .line 179
-    new-instance v2, Landroid/view/View;
+    move-result v2
 
-    iget-object v5, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+    const/high16 v4, 0x3f800000    # 1.0f
 
-    invoke-direct {v2, v5}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    .line 180
-    new-instance v5, Landroid/graphics/drawable/GradientDrawable;
-
-    sget-object v7, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
-
-    const/4 v8, 0x3
-
-    new-array v8, v8, [I
-
-    fill-array-data v8, :array_18e
-
-    invoke-direct {v5, v7, v8}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
-
-    invoke-virtual {v2, v5}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 182
-    const/high16 v5, 0x430c0000    # 140.0f
-
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    invoke-direct {v0, v4}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
     move-result v5
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    invoke-static {v2, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {p0, v7}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    move-result-object v2
 
-    move-result v8
+    const/16 v5, 0xc
 
-    invoke-static {v5, v8}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v2, v5}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v5
+    move-result-object v2
 
-    const/16 v8, 0xc
+    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-direct {p0, v5, v8}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+    .line 215
+    iget-object v1, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
-    move-result-object v5
-
-    invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 184
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+    iget-object v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     const-string v5, "rd_end_body"
 
     invoke-static {v2, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v5
-
-    const/high16 v8, 0x41500000    # 13.0f
-
-    const v9, -0x4d4936
-
-    invoke-static {v2, v5, v8, v9}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
-
     move-result-object v2
 
-    .line 185
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
+    iget-boolean v5, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
 
-    .line 186
-    const/4 v3, 0x0
+    const/high16 v13, 0x41700000    # 15.0f
+
+    if-eqz v5, :cond_11c
+
+    const/high16 v5, 0x41700000    # 15.0f
+
+    goto :goto_11e
+
+    :cond_11c
+    const/high16 v5, 0x41500000    # 13.0f
+
+    :goto_11e
+    const v14, -0x4d4936
+
+    invoke-static {v1, v2, v5, v14}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 216
+    invoke-virtual {v1, v11}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 217
+    const/4 v2, 0x0
 
     const/high16 v5, 0x3fc00000    # 1.5f
 
-    invoke-virtual {v2, v3, v5}, Landroid/widget/TextView;->setLineSpacing(FF)V
+    invoke-virtual {v1, v2, v5}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 187
-    const/high16 v3, 0x438c0000    # 280.0f
+    .line 218
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
 
-    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    if-eqz v2, :cond_135
 
-    move-result v3
+    const/high16 v2, 0x43a50000    # 330.0f
 
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setMaxWidth(I)V
+    goto :goto_137
 
-    .line 188
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->wrap()Landroid/widget/LinearLayout$LayoutParams;
+    :cond_135
+    const/high16 v2, 0x438c0000    # 280.0f
 
-    move-result-object v3
+    :goto_137
+    invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
-    invoke-direct {p0, v3, v6}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+    move-result v2
 
-    move-result-object v3
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setMaxWidth(I)V
 
-    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 190
-    new-instance v2, Landroid/view/View;
-
-    iget-object v3, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
-
-    invoke-direct {v2, v3}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    const/4 v3, -0x1
-
-    invoke-static {v3, v1, v7}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v5
-
-    invoke-virtual {v0, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 192
-    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
-
-    const-string v5, "rd_end_confirm"
-
-    invoke-static {v2, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
-
-    const/high16 v8, 0x41700000    # 15.0f
-
-    const v9, -0x8586
-
-    const v10, -0x1fd7d1
-
-    const v11, 0x1fb3121b
-
-    move-object v6, p0
-
-    invoke-direct/range {v6 .. v11}, Lreynier/eldritchcompanion/GUI/fx/EndView;->button(Ljava/lang/String;FIII)Landroid/widget/TextView;
+    .line 219
+    invoke-direct {v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->wrap()Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    .line 194
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    invoke-direct {v0, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result v5
+    move-result-object v2
 
-    int-to-float v5, v5
+    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    new-instance v6, Lreynier/eldritchcompanion/GUI/fx/EndView$4;
+    .line 222
+    new-instance v1, Landroid/view/View;
 
-    invoke-direct {v6, p0}, Lreynier/eldritchcompanion/GUI/fx/EndView$4;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
+    iget-object v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
-    const/16 v7, 0xaa
+    invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    invoke-static {v2, v5, v7, v6}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
 
-    .line 200
-    const/high16 v5, 0x42380000    # 46.0f
+    const/4 v14, -0x1
 
-    invoke-direct {p0, v5}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    if-eqz v2, :cond_160
 
-    move-result v5
+    const/high16 v2, 0x42200000    # 40.0f
 
-    invoke-static {v3, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
-    move-result-object v5
+    move-result v2
 
-    invoke-direct {p0, v5, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {v14, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
-    move-result-object v1
+    move-result-object v2
 
-    invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    goto :goto_164
 
-    .line 202
-    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+    .line 223
+    :cond_160
+    invoke-static {v14, v9, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
 
-    const-string v2, "rd_end_cancel"
+    move-result-object v2
+
+    .line 222
+    :goto_164
+    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 225
+    iget-object v1, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    const-string v2, "rd_end_confirm"
 
     invoke-static {v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v1
 
-    const/high16 v7, 0x41600000    # 14.0f
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
 
-    const v8, -0x161613
+    const/high16 v15, 0x41800000    # 16.0f
 
-    const v9, -0xc0bdb3
+    if-eqz v2, :cond_178
 
-    const/4 v10, 0x0
+    const/high16 v2, 0x41800000    # 16.0f
 
-    move-object v5, p0
+    goto :goto_17a
 
-    invoke-direct/range {v5 .. v10}, Lreynier/eldritchcompanion/GUI/fx/EndView;->button(Ljava/lang/String;FIII)Landroid/widget/TextView;
+    :cond_178
+    const/high16 v2, 0x41700000    # 15.0f
+
+    :goto_17a
+    const v4, -0x1fd7d1
+
+    const v5, 0x1fb3121b
+
+    const v3, -0x8586
+
+    invoke-direct/range {v0 .. v5}, Lreynier/eldritchcompanion/GUI/fx/EndView;->button(Ljava/lang/String;FIII)Landroid/widget/TextView;
 
     move-result-object v1
 
-    .line 203
-    invoke-direct {p0, v4}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    .line 227
+    invoke-direct {v0, v10}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
     move-result v2
 
     int-to-float v2, v2
 
-    new-instance v4, Lreynier/eldritchcompanion/GUI/fx/EndView$5;
+    new-instance v3, Lreynier/eldritchcompanion/GUI/fx/EndView$4;
 
-    invoke-direct {v4, p0}, Lreynier/eldritchcompanion/GUI/fx/EndView$5;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
+    invoke-direct {v3, v0}, Lreynier/eldritchcompanion/GUI/fx/EndView$4;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
 
-    const/16 v5, 0x78
+    const/16 v4, 0xaa
 
-    invoke-static {v1, v2, v5, v4}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
+    invoke-static {v1, v2, v4, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
 
-    .line 209
-    const/high16 v2, 0x42300000    # 44.0f
+    .line 233
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
 
-    invoke-direct {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+    if-eqz v2, :cond_19d
+
+    const/high16 v2, 0x42480000    # 50.0f
+
+    goto :goto_19f
+
+    :cond_19d
+    const/high16 v2, 0x42380000    # 46.0f
+
+    :goto_19f
+    invoke-direct {v0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
 
     move-result v2
 
-    invoke-static {v3, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {v14, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-direct {v0, v2, v9}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v2
+
+    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 235
+    iget-object v1, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    const-string v2, "rd_end_cancel"
+
+    invoke-static {v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
+
+    if-eqz v2, :cond_1bd
+
+    const/high16 v2, 0x41800000    # 16.0f
+
+    goto :goto_1c1
+
+    :cond_1bd
+    const/high16 v15, 0x41600000    # 14.0f
+
+    const/high16 v2, 0x41600000    # 14.0f
+
+    :goto_1c1
+    const v4, -0xc0bdb3
+
+    const/4 v5, 0x0
+
+    const v3, -0x161613
+
+    invoke-direct/range {v0 .. v5}, Lreynier/eldritchcompanion/GUI/fx/EndView;->button(Ljava/lang/String;FIII)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 237
+    invoke-direct {v0, v10}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    new-instance v3, Lreynier/eldritchcompanion/GUI/fx/EndView$5;
+
+    invoke-direct {v3, v0}, Lreynier/eldritchcompanion/GUI/fx/EndView$5;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
+
+    const/16 v4, 0x78
+
+    invoke-static {v1, v2, v4, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
+
+    .line 243
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
+
+    if-eqz v2, :cond_1e1
+
+    const/high16 v12, 0x42400000    # 48.0f
+
+    :cond_1e1
+    invoke-direct {v0, v12}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v2
+
+    invoke-static {v14, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
     const/16 v3, 0x8
 
-    invoke-direct {p0, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-direct {v0, v2, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v2
 
-    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v6, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 210
-    return-object v0
+    .line 244
+    iget-boolean v1, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
 
-    :array_18e
-    .array-data 4
-        0x9184d9
-        -0x6e7b27
-        0x9184d9
-    .end array-data
+    if-nez v1, :cond_1f7
+
+    .line 245
+    return-object v6
+
+    .line 248
+    :cond_1f7
+    new-instance v1, Landroid/widget/FrameLayout;
+
+    iget-object v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    .line 249
+    iget-boolean v2, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
+
+    if-eqz v2, :cond_203
+
+    const/4 v8, 0x0
+
+    :cond_203
+    invoke-virtual {v1, v8}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
+
+    .line 250
+    invoke-virtual {v1, v9}, Landroid/widget/FrameLayout;->setClipChildren(Z)V
+
+    .line 251
+    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/high16 v3, 0x43c80000    # 400.0f
+
+    invoke-direct {v0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v3
+
+    .line 252
+    iget-boolean v4, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
+
+    if-eqz v4, :cond_216
+
+    const/4 v14, -0x2
+
+    .line 253
+    :cond_216
+    iget-boolean v4, v0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
+
+    if-eqz v4, :cond_21c
+
+    const/16 v7, 0x11
+
+    :cond_21c
+    invoke-direct {v2, v3, v14, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    .line 251
+    invoke-virtual {v1, v6, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 254
+    return-object v1
 .end method
 
 .method private build()V
-    .registers 7
+    .registers 8
 
-    .line 87
+    .line 96
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/SkyView;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
@@ -768,96 +926,196 @@
 
     invoke-virtual {p0, v0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 89
+    .line 98
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 90
-    const/4 v1, 0x1
+    .line 99
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
+
+    const/4 v2, 0x1
+
+    xor-int/2addr v1, v2
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 91
-    const/high16 v2, 0x42c80000    # 100.0f
+    .line 100
+    const/high16 v1, 0x42c80000    # 100.0f
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setWeightSum(F)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setWeightSum(F)V
 
-    .line 92
-    const/4 v2, 0x0
+    .line 101
+    const/4 v1, 0x0
 
-    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClipChildren(Z)V
 
-    .line 93
+    .line 102
     invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/EndView;->cover()Landroid/widget/FrameLayout$LayoutParams;
 
     move-result-object v3
 
     invoke-virtual {p0, v0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 95
+    .line 104
     invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->band()Landroid/view/View;
 
     move-result-object v3
 
-    const/4 v4, -0x1
+    .line 105
+    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->body()Landroid/view/View;
 
-    const/high16 v5, 0x42280000    # 42.0f
+    move-result-object v4
 
-    invoke-static {v4, v2, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
+    .line 106
+    iget-boolean v5, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->rail:Z
+
+    const/4 v6, -0x1
+
+    if-eqz v5, :cond_4c
+
+    .line 108
+    const/high16 v5, 0x425c0000    # 55.0f
+
+    invoke-static {v1, v6, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v5
 
     invoke-virtual {v0, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 96
-    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->body()Landroid/view/View;
+    .line 109
+    const/high16 v3, 0x42340000    # 45.0f
 
-    move-result-object v3
+    invoke-static {v1, v6, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v5, 0x42680000    # 58.0f
+    move-result-object v1
 
-    invoke-static {v4, v2, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-virtual {v0, v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move-result-object v2
+    goto :goto_5e
 
-    invoke-virtual {v0, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 112
+    :cond_4c
+    const/high16 v5, 0x42280000    # 42.0f
 
-    .line 99
-    invoke-virtual {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setFocusableInTouchMode(Z)V
+    invoke-static {v6, v1, v5}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
 
-    .line 100
+    move-result-object v5
+
+    invoke-virtual {v0, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 113
+    const/high16 v3, 0x42680000    # 58.0f
+
+    invoke-static {v6, v1, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(IIF)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 117
+    :goto_5e
+    new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
+
+    const/high16 v3, 0x42300000    # 44.0f
+
+    const/high16 v4, 0x42100000    # 36.0f
+
+    if-eqz v1, :cond_6b
+
+    const/high16 v1, 0x42300000    # 44.0f
+
+    goto :goto_6d
+
+    :cond_6b
+    const/high16 v1, 0x42100000    # 36.0f
+
+    :goto_6d
+    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v1
+
+    .line 118
+    iget-boolean v5, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->tablet:Z
+
+    if-eqz v5, :cond_76
+
+    goto :goto_78
+
+    :cond_76
+    const/high16 v3, 0x42100000    # 36.0f
+
+    :goto_78
+    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v3
+
+    const v4, 0x800035
+
+    invoke-direct {v0, v1, v3, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    .line 119
+    const/high16 v1, 0x41600000    # 14.0f
+
+    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    .line 120
+    const/high16 v1, 0x41400000    # 12.0f
+
+    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+
+    .line 121
+    invoke-direct {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->closeButton()Landroid/view/View;
+
+    move-result-object v1
+
+    invoke-virtual {p0, v1, v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 124
+    invoke-virtual {p0, v2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setFocusableInTouchMode(Z)V
+
+    .line 125
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->requestFocus()Z
 
-    .line 101
+    .line 126
     new-instance v0, Lreynier/eldritchcompanion/GUI/fx/EndView$1;
 
     invoke-direct {v0, p0}, Lreynier/eldritchcompanion/GUI/fx/EndView$1;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
 
     invoke-virtual {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setOnKeyListener(Landroid/view/View$OnKeyListener;)V
 
-    .line 111
+    .line 136
     return-void
 .end method
 
 .method private button(Ljava/lang/String;FIII)Landroid/widget/TextView;
     .registers 7
 
-    .line 240
+    .line 284
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-static {v0, p1, p2, p3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->text(Landroid/content/Context;Ljava/lang/String;FI)Landroid/widget/TextView;
 
     move-result-object p1
 
-    .line 241
+    .line 285
     const/16 p2, 0x11
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 242
+    .line 286
     const/high16 p2, 0x3f800000    # 1.0f
 
     invoke-direct {p0, p2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
@@ -876,28 +1134,28 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 243
+    .line 287
     return-object p1
 .end method
 
 .method private close()V
     .registers 4
 
-    .line 271
+    .line 315
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->settled:Z
 
     if-eqz v0, :cond_5
 
-    .line 272
+    .line 316
     return-void
 
-    .line 274
+    .line 318
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->settled:Z
 
-    .line 275
+    .line 319
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -928,41 +1186,120 @@
 
     invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/EndView$7;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
 
-    .line 276
+    .line 320
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
-    .line 281
+    .line 325
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 282
+    .line 326
     return-void
+.end method
+
+.method private closeButton()Landroid/view/View;
+    .registers 7
+
+    .line 170
+    new-instance v0, Landroid/widget/FrameLayout;
+
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+
+    .line 171
+    new-instance v1, Landroid/widget/ImageView;
+
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    .line 172
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    const-string v3, "rd_ic_close"
+
+    invoke-static {v2, v3}, Lreynier/eldritchcompanion/GUI/fx/Ui;->drawable(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 173
+    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/high16 v3, 0x41a00000    # 20.0f
+
+    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v4
+
+    invoke-direct {p0, v3}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v3
+
+    const/16 v5, 0x11
+
+    invoke-direct {v2, v4, v3, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 174
+    iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
+
+    const-string v2, "rd_close"
+
+    invoke-static {v1, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->str(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 175
+    const/high16 v1, 0x41000000    # 8.0f
+
+    invoke-direct {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    new-instance v2, Lreynier/eldritchcompanion/GUI/fx/EndView$3;
+
+    invoke-direct {v2, p0}, Lreynier/eldritchcompanion/GUI/fx/EndView$3;-><init>(Lreynier/eldritchcompanion/GUI/fx/EndView;)V
+
+    const/16 v3, 0x78
+
+    invoke-static {v0, v1, v3, v2}, Lreynier/eldritchcompanion/GUI/fx/Ui;->tap(Landroid/view/View;FILjava/lang/Runnable;)V
+
+    .line 181
+    return-object v0
 .end method
 
 .method private confirm()V
     .registers 3
 
-    .line 290
+    .line 334
     iget-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->settled:Z
 
     if-eqz v0, :cond_5
 
-    .line 291
+    .line 335
     return-void
 
-    .line 293
+    .line 337
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->settled:Z
 
-    .line 294
+    .line 338
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setOnKeyListener(Landroid/view/View$OnKeyListener;)V
 
-    .line 295
+    .line 339
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     const v1, 0x1020002
@@ -979,14 +1316,14 @@
 
     invoke-static {v0, v1}, Lreynier/eldritchcompanion/GUI/fx/IrisView;->close(Landroid/view/ViewGroup;Ljava/lang/Runnable;)V
 
-    .line 303
+    .line 347
     return-void
 .end method
 
 .method private static cover()Landroid/widget/FrameLayout$LayoutParams;
     .registers 2
 
-    .line 82
+    .line 91
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -999,7 +1336,7 @@
 .method private dp(F)I
     .registers 3
 
-    .line 78
+    .line 87
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-static {v0, p1}, Lreynier/eldritchcompanion/GUI/fx/Ui;->dp(Landroid/content/Context;F)I
@@ -1012,19 +1349,19 @@
 .method private enter()V
     .registers 6
 
-    .line 260
+    .line 304
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setAlpha(F)V
 
-    .line 261
+    .line 305
     iget-boolean v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->reduced:Z
 
     const/high16 v2, 0x3f800000    # 1.0f
 
     if-eqz v1, :cond_1c
 
-    .line 262
+    .line 306
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
@@ -1041,10 +1378,10 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 263
+    .line 307
     return-void
 
-    .line 265
+    .line 309
     :cond_1c
     const/high16 v1, 0x40c00000    # 6.0f
 
@@ -1056,7 +1393,7 @@
 
     invoke-virtual {p0, v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->setTranslationY(F)V
 
-    .line 266
+    .line 310
     invoke-virtual {p0}, Lreynier/eldritchcompanion/GUI/fx/EndView;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object v1
@@ -1083,21 +1420,21 @@
 
     invoke-direct {v1, v4, v3, v4, v2}, Landroid/view/animation/PathInterpolator;-><init>(FFFF)V
 
-    .line 267
+    .line 311
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 268
+    .line 312
     return-void
 .end method
 
 .method private gap(Landroid/widget/LinearLayout$LayoutParams;I)Landroid/widget/LinearLayout$LayoutParams;
     .registers 3
 
-    .line 251
+    .line 295
     int-to-float p2, p2
 
     invoke-direct {p0, p2}, Lreynier/eldritchcompanion/GUI/fx/EndView;->dp(F)I
@@ -1106,80 +1443,80 @@
 
     iput p2, p1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 252
+    .line 296
     const/4 p2, 0x1
 
     iput p2, p1, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 253
+    .line 297
     return-object p1
 .end method
 
 .method private static halo()Landroid/graphics/drawable/Drawable;
     .registers 2
 
-    .line 226
+    .line 270
     new-instance v0, Landroid/graphics/drawable/PaintDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/PaintDrawable;-><init>()V
 
-    .line 227
+    .line 271
     new-instance v1, Landroid/graphics/drawable/shapes/OvalShape;
 
     invoke-direct {v1}, Landroid/graphics/drawable/shapes/OvalShape;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/PaintDrawable;->setShape(Landroid/graphics/drawable/shapes/Shape;)V
 
-    .line 228
+    .line 272
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/EndView$6;
 
     invoke-direct {v1}, Lreynier/eldritchcompanion/GUI/fx/EndView$6;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/PaintDrawable;->setShaderFactory(Landroid/graphics/drawable/ShapeDrawable$ShaderFactory;)V
 
-    .line 236
+    .line 280
     return-object v0
 .end method
 
 .method private launcherIcon()Landroid/view/View;
     .registers 7
 
-    .line 215
+    .line 259
     new-instance v0, Landroid/widget/FrameLayout;
 
     iget-object v1, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 216
+    .line 260
     new-instance v1, Landroid/view/View;
 
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 217
+    .line 261
     invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/EndView;->halo()Landroid/graphics/drawable/Drawable;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 218
+    .line 262
     invoke-static {}, Lreynier/eldritchcompanion/GUI/fx/EndView;->cover()Landroid/widget/FrameLayout$LayoutParams;
 
     move-result-object v2
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 219
+    .line 263
     new-instance v1, Landroid/widget/ImageView;
 
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-direct {v1, v2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 220
+    .line 264
     iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/EndView;->a:Landroid/app/Activity;
 
     invoke-virtual {v2}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -1200,7 +1537,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 221
+    .line 265
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     const/high16 v3, 0x42300000    # 44.0f
@@ -1219,14 +1556,14 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 222
+    .line 266
     return-object v0
 .end method
 
 .method public static show(Landroid/app/Activity;Ljava/lang/Runnable;)V
     .registers 4
 
-    .line 59
+    .line 66
     const v0, 0x1020002
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
@@ -1235,12 +1572,12 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 60
+    .line 67
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/EndView;
 
     invoke-direct {v1, p0, p1}, Lreynier/eldritchcompanion/GUI/fx/EndView;-><init>(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
-    .line 61
+    .line 68
     new-instance p0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 p1, -0x1
@@ -1249,17 +1586,17 @@
 
     invoke-virtual {v0, v1, p0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 63
+    .line 70
     invoke-direct {v1}, Lreynier/eldritchcompanion/GUI/fx/EndView;->enter()V
 
-    .line 64
+    .line 71
     return-void
 .end method
 
 .method private wrap()Landroid/widget/LinearLayout$LayoutParams;
     .registers 2
 
-    .line 247
+    .line 291
     const/4 v0, -0x2
 
     invoke-static {v0, v0}, Lreynier/eldritchcompanion/GUI/fx/Ui;->lp(II)Landroid/widget/LinearLayout$LayoutParams;

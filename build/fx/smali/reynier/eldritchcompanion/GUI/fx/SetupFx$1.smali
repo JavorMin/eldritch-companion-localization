@@ -24,8 +24,16 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)V
     .registers 2
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
-    .line 243
+    .line 297
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +46,7 @@
 .method public onPreDraw()Z
     .registers 2
 
-    .line 247
+    .line 301
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$1;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$000(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Z

@@ -21,7 +21,8 @@ import reynier.eldritchcompanion.Config;
 
 /**
  * The End game confirmation: a full-screen overlay on Main over the night sky, with the Ancient
- * One's art in a top band, the launcher icon, the warning and the two actions.
+ * One's art in a top band, the launcher icon, the warning and the two actions. On a tablet on its
+ * side the band runs down the left and the question is centred on the sky beside it.
  *
  * <p>It only asks the question - {@code onConfirm} is Main's own end-game action - and closes the
  * iris before running it, so the black is already covering the screen when Main finishes and
@@ -43,8 +44,14 @@ public final class EndView extends FrameLayout {
     private static final int HALO_DP = 68;
     private static final int ICON_OVERLAP_DP = 30;
 
+    /** On its side a tablet gives the art this share of the width, beside the question. */
+    private static final int SIDE_WEIGHT = 55;
+    /** On a tablet the question and its buttons keep a column this wide. */
+    private static final int COLUMN_DP = 400;
+
     private final Activity a;
     private final boolean reduced;
+    private final boolean tablet, rail;
     private final Runnable onConfirm;
 
     /**
@@ -67,6 +74,8 @@ public final class EndView extends FrameLayout {
         super(a);
         this.a = a;
         this.reduced = Ui.reducedMotion(a);
+        this.tablet = Ui.tablet(a);
+        this.rail = Ui.landscape(a);
         this.onConfirm = onConfirm;
         setBackgroundColor(Ui.BG);
         setClickable(true);         // the deck table underneath must not take taps
@@ -87,13 +96,29 @@ public final class EndView extends FrameLayout {
         addView(new SkyView(a), cover());
 
         LinearLayout outer = new LinearLayout(a);
-        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setOrientation(rail ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         outer.setWeightSum(100f);
         outer.setClipChildren(false);       // the launcher icon overlaps the band by 30 dp
         addView(outer, cover());
 
-        outer.addView(band(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, BAND_WEIGHT));
-        outer.addView(body(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 100 - BAND_WEIGHT));
+        View band = band();
+        View body = body();
+        if (rail) {
+            // The band on its side: the art down the left, the question centred on the right.
+            outer.addView(band, Ui.lp(0, ViewGroup.LayoutParams.MATCH_PARENT, SIDE_WEIGHT));
+            outer.addView(body, Ui.lp(0, ViewGroup.LayoutParams.MATCH_PARENT,
+                    100 - SIDE_WEIGHT));
+        } else {
+            outer.addView(band, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, BAND_WEIGHT));
+            outer.addView(body, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0,
+                    100 - BAND_WEIGHT));
+        }
+        // The X closes the overlay from the screen's corner, wherever the band sits.
+        FrameLayout.LayoutParams xlp = new FrameLayout.LayoutParams(dp(tablet ? 44 : 36),
+                dp(tablet ? 44 : 36), Gravity.TOP | Gravity.END);
+        xlp.topMargin = dp(14);
+        xlp.rightMargin = dp(12);
+        addView(closeButton(), xlp);
 
         // Back is the same "changed my mind" as the X; without this it would finish Main.
         setFocusableInTouchMode(true);
@@ -121,9 +146,16 @@ public final class EndView extends FrameLayout {
         band.addView(art, cover());
 
         View grad = new View(a);
-        grad.setBackground(Ui.vGradient(
-                new int[]{0x1a161826, 0x59161826, 0xff161826}, new float[]{0f, 0.6f, 1f}));
+        // On its side the art runs the full height, so it only darkens towards the foot.
+        grad.setBackground(Ui.vGradient(rail
+                ? new int[]{0x1a161826, 0x40161826, 0x99161826}
+                : new int[]{0x1a161826, 0x59161826, 0xff161826}, new float[]{0f, 0.6f, 1f}));
         band.addView(grad, cover());
+        if (rail) {
+            View fade = new View(a);
+            fade.setBackground(Ui.hFade());
+            band.addView(fade, cover());
+        }
 
         band.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -131,7 +163,10 @@ public final class EndView extends FrameLayout {
                 close();
             }
         });
+        return band;
+    }
 
+    private View closeButton() {
         FrameLayout x = new FrameLayout(a);
         ImageView icon = new ImageView(a);
         icon.setImageDrawable(Ui.drawable(a, "rd_ic_close"));
@@ -143,12 +178,7 @@ public final class EndView extends FrameLayout {
                 close();
             }
         });
-        FrameLayout.LayoutParams xlp = new FrameLayout.LayoutParams(dp(36), dp(36),
-                Gravity.TOP | Gravity.END);
-        xlp.topMargin = dp(14);
-        xlp.rightMargin = dp(12);
-        band.addView(x, xlp);
-        return band;
+        return x;
     }
 
     // ---- content ------------------------------------------------------------------------------
@@ -157,21 +187,22 @@ public final class EndView extends FrameLayout {
         LinearLayout col = new LinearLayout(a);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.CENTER_HORIZONTAL);
-        col.setBackgroundColor(Ui.BG);
+        // On its side the question sits on the night sky, beside the art rather than under it.
+        col.setBackgroundColor(rail ? 0 : Ui.BG);
         // Both, or the icon is still cut at the padding box on its way up over the band.
         col.setClipChildren(false);
         col.setClipToPadding(false);
         col.setPadding(dp(24), dp(8), dp(24), dp(28));
 
         col.addView(launcherIcon(), gap(Ui.lp(dp(HALO_DP), dp(HALO_DP)),
-                -(ICON_OVERLAP_DP + (HALO_DP - ICON_DP) / 2)));
+                rail ? 0 : -(ICON_OVERLAP_DP + (HALO_DP - ICON_DP) / 2)));
 
         TextView kicker = Ui.kicker(a, Ui.str(a, "rd_ao_" + Fx.slug(Config.ANCIENT_ONE)),
                 Ui.ACCENT_LIGHT);
         kicker.setGravity(Gravity.CENTER);
         col.addView(kicker, gap(wrap(), 14));
 
-        TextView title = Ui.text(a, Ui.str(a, "rd_end_title"), 32f, Ui.TEXT);
+        TextView title = Ui.text(a, Ui.str(a, "rd_end_title"), tablet ? 44f : 32f, Ui.TEXT);
         title.setTypeface(Ui.caslon(a));
         title.setGravity(Gravity.CENTER);
         col.addView(title, gap(wrap(), 6));
@@ -179,35 +210,48 @@ public final class EndView extends FrameLayout {
         View rule = new View(a);
         rule.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
                 new int[]{0x009184d9, Ui.ACCENT, 0x009184d9}));
-        col.addView(rule, gap(Ui.lp(dp(140), dp(1)), 12));
+        col.addView(rule, gap(Ui.lp(dp(tablet ? 160 : 140), dp(1)), 12));
 
-        TextView body = Ui.text(a, Ui.str(a, "rd_end_body"), 13f, Ui.TEXT2);
+        TextView body = Ui.text(a, Ui.str(a, "rd_end_body"), tablet ? 15f : 13f, Ui.TEXT2);
         body.setGravity(Gravity.CENTER);
         body.setLineSpacing(0f, 1.5f);
-        body.setMaxWidth(dp(280));
+        body.setMaxWidth(dp(tablet ? 330 : 280));
         col.addView(body, gap(wrap(), 14));
 
-        col.addView(new View(a), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        // The buttons sit at the foot of the screen, or right under the question on its side.
+        col.addView(new View(a), rail ? Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(40))
+                : Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        TextView end = button(Ui.str(a, "rd_end_confirm"), 15f, DANGER_TEXT, DANGER_BORDER,
-                DANGER_FILL);
+        TextView end = button(Ui.str(a, "rd_end_confirm"), tablet ? 16f : 15f, DANGER_TEXT,
+                DANGER_BORDER, DANGER_FILL);
         Ui.tap(end, dp(8), 170, new Runnable() {
             @Override
             public void run() {
                 confirm();
             }
         });
-        col.addView(end, gap(Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(46)), 0));
+        col.addView(end, gap(Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(tablet ? 50 : 46)), 0));
 
-        TextView keep = button(Ui.str(a, "rd_end_cancel"), 14f, Ui.TEXT, Ui.BORDER, 0);
+        TextView keep = button(Ui.str(a, "rd_end_cancel"), tablet ? 16f : 14f, Ui.TEXT,
+                Ui.BORDER, 0);
         Ui.tap(keep, dp(8), 120, new Runnable() {
             @Override
             public void run() {
                 close();
             }
         });
-        col.addView(keep, gap(Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)), 8));
-        return col;
+        col.addView(keep, gap(Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(tablet ? 48 : 44)), 8));
+        if (!tablet) {
+            return col;
+        }
+        // A tablet keeps the question and its buttons to a column, not the whole width.
+        FrameLayout pane = new FrameLayout(a);
+        pane.setBackgroundColor(rail ? 0 : Ui.BG);
+        pane.setClipChildren(false);
+        pane.addView(col, new FrameLayout.LayoutParams(dp(COLUMN_DP),
+                rail ? ViewGroup.LayoutParams.WRAP_CONTENT : ViewGroup.LayoutParams.MATCH_PARENT,
+                rail ? Gravity.CENTER : Gravity.CENTER_HORIZONTAL));
+        return pane;
     }
 
     /** The launcher icon with the design's 12 dp accent halo, drawn behind it. */

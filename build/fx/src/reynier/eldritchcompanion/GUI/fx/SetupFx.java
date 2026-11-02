@@ -19,6 +19,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.FrameLayout;
+import android.widget.GridLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -37,6 +38,8 @@ import reynier.eldritchcompanion.GUI.Setup;
 
 /**
  * Setup: night sky, Ancient One hero and portrait picker, expansion rows, Start / Continue.
+ * A tablet shows the portraits as a grid and the expansions in two columns; on its side the hero
+ * becomes a side panel carrying Start, Continue and the language footer.
  *
  * <p>Hooked from GUI.Setup.onCreate after setContentView. The activity's own widgets stay in the
  * tree and keep driving the game: the portrait row mirrors the (hidden) Ancient One Spinner and
@@ -86,12 +89,20 @@ public final class SetupFx {
     private static final int HERO_DP = 150;
     private static final int CELL_DP = 92;
     private static final int PORTRAIT_DP = 64;
+    // Tablets: a taller hero in portrait, the hero as a side panel on its side, a portrait grid.
+    private static final int TABLET_HERO_DP = 220;
+    private static final int RAIL_DP = 420;
+    private static final int TABLET_PORTRAIT_DP = 76;
+    /** On a tablet the expansions run in two columns; this one heads the second. */
+    private static final String SECOND_COLUMN = "underThePyramidsBox";
 
     /** The instance the resume hook talks to; a weak reference, as Main's. */
     private static java.lang.ref.WeakReference<SetupFx> current;
 
     private final Activity a;
     private final boolean reduced;
+    /** Tablet; tablet on its side (hero as a side panel carrying Start and the footer). */
+    private final boolean tablet, rail;
     private final Map<String, CheckBox> boxes = new HashMap<String, CheckBox>();
     private final Map<String, CharSequence> labels = new HashMap<String, CharSequence>();
     private final Map<String, View> rows = new HashMap<String, View>();
@@ -101,7 +112,9 @@ public final class SetupFx {
     /** A programmatic sync is in flight: the switch and the boxes must not answer each other. */
     private boolean syncing;
     private SkyView sky;
-    private LinearLayout aoRow;
+    /** The portraits: one scrolling row on a phone, a grid on a tablet. */
+    private ViewGroup aoRow;
+    private LinearLayout heroCap;
     private TextView subline;
     private Ui.CoverImageView heroFront, heroBack;
     private String heroKey;
@@ -109,6 +122,7 @@ public final class SetupFx {
     private int lastSelection = -1;
 
     public static void attach(Activity a) {
+        Ui.orient(a);
         SetupFx fx = new SetupFx(a);
         current = new java.lang.ref.WeakReference<SetupFx>(fx);
         fx.build();
@@ -146,6 +160,8 @@ public final class SetupFx {
     private SetupFx(Activity a) {
         this.a = a;
         this.reduced = Ui.reducedMotion(a);
+        this.tablet = Ui.tablet(a);
+        this.rail = Ui.landscape(a);
     }
 
     private int dp(float v) {
@@ -183,20 +199,29 @@ public final class SetupFx {
 
         col.removeAllViews();
         col.setPadding(0, dp(4), 0, dp(12));
-        scroll.setPadding(0, 0, 0, 0);
+        if (rail) {
+            scroll.setPadding(dp(20), dp(30), dp(28), dp(16));
+        } else if (tablet) {
+            scroll.setPadding(dp(16), dp(8), dp(16), 0);
+        } else {
+            scroll.setPadding(0, 0, 0, 0);
+        }
 
         col.addView(pad(Ui.kicker(a, Ui.str(a, "rd_hdr_ancient_one"),
                 Ui.ACCENT_LIGHT)), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         col.addView(picker(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
-        subline = Ui.text(a, "", 11f, Ui.MUTED);
-        col.addView(pad(subline), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
+        // On its side the pick is summed up under the title in the side panel instead.
+        subline = Ui.text(a, "", rail ? 15f : 11f, rail ? Ui.TEXT2 : Ui.MUTED);
+        if (!rail) {
+            col.addView(pad(subline), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
 
         LinearLayout.LayoutParams klp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        klp.topMargin = dp(18);
+        klp.topMargin = dp(tablet ? 26 : 18);
         klp.bottomMargin = dp(4);
         col.addView(expansionsHeader(), klp);
         expansionRows(col);
@@ -222,20 +247,49 @@ public final class SetupFx {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         LinearLayout outer = new LinearLayout(a);
-        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setOrientation(rail ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         content.addView(outer, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        outer.addView(hero(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(HERO_DP)));
-        outer.addView(scroll, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        outer.addView(actions(start, cont), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        if (footer != null) {
-            LinearLayout.LayoutParams flp =
-                    Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(34));
-            flp.leftMargin = dp(16);
-            flp.rightMargin = dp(16);
-            flp.bottomMargin = dp(14);
-            outer.addView(footer, flp);
+        if (rail) {
+            // The hero on its side: title, the pick, Start and the footer down the left; the
+            // choices fill the right.
+            outer.addView(hero(), Ui.lp(dp(RAIL_DP), ViewGroup.LayoutParams.MATCH_PARENT));
+            outer.addView(scroll, Ui.lp(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+            LinearLayout.LayoutParams slp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            slp.topMargin = dp(10);
+            heroCap.addView(subline, slp);
+            LinearLayout bar = actions(start, cont);
+            bar.setPadding(0, 0, 0, 0);
+            LinearLayout.LayoutParams alp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            alp.topMargin = dp(30);
+            heroCap.addView(bar, alp);
+            if (footer != null) {
+                LinearLayout.LayoutParams flp =
+                        Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(40));
+                flp.topMargin = dp(12);
+                heroCap.addView(footer, flp);
+            }
+        } else {
+            outer.addView(hero(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(tablet ? TABLET_HERO_DP : HERO_DP)));
+            outer.addView(scroll, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            LinearLayout.LayoutParams alp = Ui.lp(
+                    tablet ? dp(480) : ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            alp.gravity = Gravity.CENTER_HORIZONTAL;
+            outer.addView(actions(start, cont), alp);
+            if (footer != null) {
+                LinearLayout.LayoutParams flp = Ui.lp(
+                        tablet ? dp(360) : ViewGroup.LayoutParams.MATCH_PARENT,
+                        dp(tablet ? 40 : 34));
+                flp.gravity = Gravity.CENTER_HORIZONTAL;
+                flp.leftMargin = dp(16);
+                flp.rightMargin = dp(16);
+                flp.bottomMargin = dp(14);
+                outer.addView(footer, flp);
+            }
         }
 
         syncPicker();
@@ -275,9 +329,17 @@ public final class SetupFx {
         hero.addView(heroFront, cover());
 
         View grad = new View(a);
-        grad.setBackground(Ui.vGradient(
-                new int[]{0x26161826, 0x8c161826, 0xd9161826}, new float[]{0f, 0.7f, 1f}));
+        grad.setBackground(rail
+                ? Ui.vGradient(new int[]{0x1f161826, 0x8c161826, 0xf7161826},
+                        new float[]{0f, 0.48f, 0.78f})
+                : Ui.vGradient(new int[]{0x26161826, 0x8c161826, 0xd9161826},
+                        new float[]{0f, 0.7f, 1f}));
         hero.addView(grad, cover());
+        if (rail) {
+            View fade = new View(a);
+            fade.setBackground(Ui.hFade());
+            hero.addView(fade, cover());
+        }
 
         LinearLayout cap = new LinearLayout(a);
         cap.setOrientation(LinearLayout.VERTICAL);
@@ -296,7 +358,8 @@ public final class SetupFx {
         cap.addView(kick, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        TextView title = Ui.text(a, Ui.str(a, "rd_new_game"), 30f, Ui.TEXT);
+        TextView title = Ui.text(a, Ui.str(a, "rd_new_game"),
+                rail ? 46f : tablet ? 38f : 30f, Ui.TEXT);
         title.setTypeface(Ui.caslon(a));
         LinearLayout.LayoutParams tlp = Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -304,11 +367,13 @@ public final class SetupFx {
         cap.addView(title, tlp);
 
         FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM | Gravity.START);
-        clp.leftMargin = dp(16);
-        clp.bottomMargin = dp(8);
+                rail ? ViewGroup.LayoutParams.MATCH_PARENT : ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.START);
+        clp.leftMargin = dp(rail ? 32 : tablet ? 24 : 16);
+        clp.rightMargin = rail ? dp(32) : 0;
+        clp.bottomMargin = dp(rail ? 28 : tablet ? 14 : 8);
         hero.addView(cap, clp);
+        heroCap = cap;
         return hero;
     }
 
@@ -351,7 +416,15 @@ public final class SetupFx {
 
     // ---- Ancient One picker -------------------------------------------------------------------
 
-    private HorizontalScrollView picker() {
+    /** A scrolling strip on a phone; on a tablet every Ancient One in play at once, in a grid. */
+    private View picker() {
+        if (tablet) {
+            GridLayout grid = new GridLayout(a);
+            grid.setColumnCount(rail ? 6 : 7);
+            grid.setPadding(dp(12), dp(8), dp(12), dp(4));
+            aoRow = grid;
+            return grid;
+        }
         HorizontalScrollView sv = new HorizontalScrollView(a);
         sv.setHorizontalScrollBarEnabled(false);
         sv.setClipToPadding(false);
@@ -360,6 +433,19 @@ public final class SetupFx {
         sv.addView(aoRow, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         return sv;
+    }
+
+    /** Equal grid columns, each cell as tall as its row so the selection tint lines up. */
+    private ViewGroup.LayoutParams cellParams() {
+        if (!tablet) {
+            return Ui.lp(dp(CELL_DP), ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
+                GridLayout.spec(GridLayout.UNDEFINED, GridLayout.FILL),
+                GridLayout.spec(GridLayout.UNDEFINED, GridLayout.FILL, 1f));
+        lp.width = 0;
+        lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+        return lp;
     }
 
     /**
@@ -391,8 +477,7 @@ public final class SetupFx {
         if (!sameEntries) {
             aoRow.removeAllViews();
             for (int i = 0; i < n; i++) {
-                aoRow.addView(cell(entries.get(i), i), Ui.lp(dp(CELL_DP),
-                        ViewGroup.LayoutParams.WRAP_CONTENT));
+                aoRow.addView(cell(entries.get(i), i), cellParams());
             }
         }
         for (int i = 0; i < aoRow.getChildCount(); i++) {
@@ -402,9 +487,11 @@ public final class SetupFx {
             String key = entries.get(sel);
             // Entry 0 is the Random cell the activity inserts, localized; the rest are AO keys.
             setHero(sel == 0 ? "Azathoth" : key);
-            subline.setText(sel == 0
-                    ? Ui.str(a, "rd_ao_random_sub")
-                    : expansionOf(key));
+            CharSequence where = sel == 0 ? Ui.str(a, "rd_ao_random_sub") : expansionOf(key);
+            // The side panel names the pick too: the grid it was made in is across the screen.
+            subline.setText(rail
+                    ? (sel == 0 ? key : Ui.str(a, "rd_ao_" + Fx.slug(key))) + "  ·  " + where
+                    : where);
         }
         return !sameEntries;
     }
@@ -426,9 +513,9 @@ public final class SetupFx {
         cell.setPadding(dp(4), dp(8), dp(4), dp(8));
 
         FrameLayout art = new FrameLayout(a);
-        int size = dp(PORTRAIT_DP);
+        int size = dp(tablet ? TABLET_PORTRAIT_DP : PORTRAIT_DP);
         if (index == 0) {
-            TextView q = Ui.text(a, "?", 22f, Ui.TEXT2);
+            TextView q = Ui.text(a, "?", tablet ? 26f : 22f, Ui.TEXT2);
             q.setTypeface(Ui.caslon(a));
             q.setGravity(Gravity.CENTER);
             GradientDrawable dash = Ui.oval(0, Ui.MUTED, 0);
@@ -448,13 +535,22 @@ public final class SetupFx {
 
         // Entry 0 is the activity's own Random label, already localized.
         TextView label = Ui.text(a, index == 0 ? entry
-                : Ui.str(a, "rd_ao_" + Fx.slug(entry)), 11f, Ui.TEXT2);
+                : Ui.str(a, "rd_ao_" + Fx.slug(entry)), tablet ? 12.5f : 11f, Ui.TEXT2);
         label.setGravity(Gravity.CENTER);
         label.setTag("label");
         LinearLayout.LayoutParams llp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        llp.topMargin = dp(8);
+        llp.topMargin = dp(tablet ? 10 : 8);
         cell.addView(label, llp);
+        if (tablet && index > 0) {
+            // With every portrait on screen, each one says which expansion brought it.
+            TextView sub = Ui.text(a, String.valueOf(expansionOf(entry)), 10.5f, Ui.MUTED);
+            sub.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams sl = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            sl.topMargin = dp(3);
+            cell.addView(sub, sl);
+        }
 
         cell.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -575,10 +671,33 @@ public final class SetupFx {
         return d;
     }
 
+    /** Add-on rows are this tall; collapse() animates them to it and back. */
+    private int childRowDp() {
+        return tablet ? 40 : 36;
+    }
+
     private void expansionRows(LinearLayout col) {
+        // A tablet splits the list in two, each expansion's add-ons kept beneath it.
+        LinearLayout target = col, second = col;
+        if (tablet) {
+            LinearLayout pair = Ui.row(a);
+            pair.setGravity(Gravity.TOP);
+            pair.setBaselineAligned(false);
+            target = new LinearLayout(a);
+            target.setOrientation(LinearLayout.VERTICAL);
+            second = new LinearLayout(a);
+            second.setOrientation(LinearLayout.VERTICAL);
+            pair.addView(target, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            pair.addView(second, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            col.addView(pair, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         for (String[] e : EXPANSIONS) {
             final CheckBox cb = boxes.get(e[0]);
             boolean child = e[2] != null;
+            if (SECOND_COLUMN.equals(e[0])) {
+                target = second;
+            }
 
             cb.setText("");
             cb.setBackground(null);
@@ -613,8 +732,8 @@ public final class SetupFx {
                 row.addView(glyph, glp);
             }
 
-            TextView label = Ui.text(a, String.valueOf(labels.get(e[0])), child ? 14f : 15f,
-                    child ? Ui.TEXT2 : Ui.TEXT);
+            TextView label = Ui.text(a, String.valueOf(labels.get(e[0])),
+                    child ? 14f : tablet ? 16f : 15f, child ? Ui.TEXT2 : Ui.TEXT);
             LinearLayout.LayoutParams tlp = Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             tlp.leftMargin = dp(10);
             row.addView(label, tlp);
@@ -628,7 +747,8 @@ public final class SetupFx {
                     }
                 }
             });
-            col.addView(row, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(child ? 36 : 42)));
+            target.addView(row, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(child ? childRowDp() : tablet ? 46 : 42)));
             rows.put(e[0], row);
         }
 
@@ -668,7 +788,7 @@ public final class SetupFx {
     }
 
     private void collapse(final View row, final boolean show) {
-        final int full = dp(36);
+        final int full = dp(childRowDp());
         final ViewGroup.LayoutParams lp = row.getLayoutParams();
         if (reduced) {
             lp.height = full;
@@ -726,8 +846,9 @@ public final class SetupFx {
 
         LinearLayout bar = Ui.row(a);
         bar.setPadding(dp(16), dp(8), dp(16), dp(14));
-        bar.addView(start, Ui.lp(0, dp(44), 2f));
-        LinearLayout.LayoutParams clp = Ui.lp(0, dp(44), 1f);
+        int height = dp(tablet ? 52 : 44);
+        bar.addView(start, Ui.lp(0, height, 2f));
+        LinearLayout.LayoutParams clp = Ui.lp(0, height, 1f);
         clp.leftMargin = dp(8);
         bar.addView(cont, clp);
 
@@ -774,7 +895,7 @@ public final class SetupFx {
     private void button(Button b, boolean primary) {
         b.setBackground(Ui.rect(0, primary ? Ui.ACCENT : Ui.BORDER, dp(1), dp(8)));
         b.setTextColor(primary ? Ui.ACCENT : Ui.TEXT);
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, tablet ? 16f : 14f);
         b.setAllCaps(false);
         b.setPadding(0, 0, 0, 0);
         b.setMinWidth(0);

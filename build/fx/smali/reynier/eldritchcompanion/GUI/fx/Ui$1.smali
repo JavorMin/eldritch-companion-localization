@@ -24,7 +24,7 @@
 .method constructor <init>([I[F)V
     .registers 3
 
-    .line 132
+    .line 163
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$1;->val$colors:[I
 
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$1;->val$stops:[F
@@ -39,8 +39,8 @@
 .method public resize(II)Landroid/graphics/Shader;
     .registers 11
 
-    .line 135
-    new-instance p1, Landroid/graphics/LinearGradient;
+    .line 166
+    new-instance v0, Landroid/graphics/LinearGradient;
 
     int-to-float v4, p2
 
@@ -56,9 +56,7 @@
 
     const/4 v3, 0x0
 
-    move-object v0, p1
-
     invoke-direct/range {v0 .. v7}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    return-object p1
+    return-object v0
 .end method

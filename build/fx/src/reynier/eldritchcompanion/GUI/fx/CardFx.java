@@ -44,7 +44,8 @@ import reynier.eldritchcompanion.GUI.DeckGallery;
 
 /**
  * The card screen: a parchment page under a dark deck header, over the language footer and the
- * Elder Sign terms toggle.
+ * Elder Sign terms toggle. On a tablet the page is a sheet on the dark table with its prose held
+ * to a readable measure, and on its side a region card's three stations stand side by side.
  *
  * <p>Hooked from GUI.DeckGallery.onCreate, which GUI.DiscardGallery inherits - the discard pile is
  * this screen with a Remove action and no footer art. The gallery's ViewPager and its CardView
@@ -134,8 +135,15 @@ public final class CardFx {
         return DECKS[0];
     }
 
+    // Tablets: the page is a sheet on the dark table, its prose held to a readable measure.
+    private static final int SHEET_RADIUS_DP = 14;
+    private static final int SHEET_MARGIN_DP = 28;
+    private static final int MEASURE_DP = 600;
+
     private final Activity a;
     private final boolean reduced;
+    /** Tablet; tablet on its side (a region card's three stations side by side). */
+    private final boolean tablet, rail;
     private final String key;
     private final D d;
     private final boolean discardPile;
@@ -155,12 +163,15 @@ public final class CardFx {
 
     public static void attach(Activity a) {
         Log.i(Fx.TAG, "CardFx.attach " + a.getClass().getSimpleName());
+        Ui.orient(a);
         new CardFx(a).build();
     }
 
     private CardFx(Activity a) {
         this.a = a;
         this.reduced = Ui.reducedMotion(a);
+        this.tablet = Ui.tablet(a);
+        this.rail = Ui.landscape(a);
         String extra = a.getIntent().getStringExtra("DECK");
         this.key = extra == null ? DECKS[0].key : extra;
         this.d = deck(this.key);
@@ -211,7 +222,19 @@ public final class CardFx {
 
         host = new FrameLayout(a);
         host.addView(pager, cover());
-        outer.addView(host, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        LinearLayout.LayoutParams hlp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        if (tablet) {
+            // The parchment as the one light object on the table: a sheet with a shadow.
+            hlp.topMargin = dp(20);
+            hlp.leftMargin = dp(SHEET_MARGIN_DP);
+            hlp.rightMargin = dp(SHEET_MARGIN_DP);
+            if (langRow == null) {
+                hlp.bottomMargin = dp(SHEET_MARGIN_DP);
+            }
+            Ui.round(host, dp(SHEET_RADIUS_DP));
+            host.setElevation(dp(14));
+        }
+        outer.addView(host, hlp);
 
         if (langRow != null) {
             outer.addView(footer(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
@@ -280,7 +303,12 @@ public final class CardFx {
     private LinearLayout header() {
         LinearLayout bar = Ui.row(a);
         bar.setBackgroundColor(Ui.BG);
-        bar.setPadding(dp(8), dp(14), dp(12), dp(8));
+        if (tablet) {
+            bar.setPadding(dp(12), dp(14), dp(18), dp(10));
+        } else {
+            bar.setPadding(dp(8), dp(14), dp(12), dp(8));
+        }
+        int touch = dp(tablet ? 44 : 36);
 
         View backBtn = iconButton("rd_ic_arrow_left", 24, dp(36), new Runnable() {
             @Override
@@ -290,24 +318,24 @@ public final class CardFx {
         });
         // The header replaces the ActionBar's Up button, which came with its own description.
         backBtn.setContentDescription(Ui.str(a, "rd_back"));
-        bar.addView(backBtn, Ui.lp(dp(36), dp(36)));
+        bar.addView(backBtn, Ui.lp(touch, touch));
 
         thumb = new Ui.CoverImageView(a, 0f);
         thumb.setImageDrawable(art(d.art));
         Ui.round(thumb, dp(2));
-        LinearLayout.LayoutParams tlp = Ui.lp(dp(22), dp(32));
+        LinearLayout.LayoutParams tlp = tablet ? Ui.lp(dp(24), dp(34)) : Ui.lp(dp(22), dp(32));
         tlp.leftMargin = dp(8);
         bar.addView(thumb, tlp);
 
         LinearLayout names = new LinearLayout(a);
         names.setOrientation(LinearLayout.VERTICAL);
-        title = Ui.text(a, deckTitle(), 15f, Ui.TEXT);
+        title = Ui.text(a, deckTitle(), tablet ? 17f : 15f, Ui.TEXT);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         names.addView(title, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
-        meta = Ui.text(a, "", 11f, Ui.MUTED);
+        meta = Ui.text(a, "", tablet ? 12.5f : 11f, Ui.MUTED);
         LinearLayout.LayoutParams mlp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         mlp.topMargin = dp(2);
@@ -316,6 +344,7 @@ public final class CardFx {
         nlp.leftMargin = dp(8);
         bar.addView(names, nlp);
 
+        int ghostHeight = dp(tablet ? 44 : 32);
         if (discardPile) {
             discardBtn = ghost("rd_remove", new Runnable() {
                 @Override
@@ -323,7 +352,7 @@ public final class CardFx {
                     menu("menu_discard_pile", "action_remove_card");
                 }
             });
-            bar.addView(discardBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)));
+            bar.addView(discardBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ghostHeight));
         } else {
             shuffleBtn = ghost("rd_shuffle", new Runnable() {
                 @Override
@@ -331,14 +360,14 @@ public final class CardFx {
                     shuffle();
                 }
             });
-            bar.addView(shuffleBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)));
+            bar.addView(shuffleBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ghostHeight));
             discardBtn = ghost("rd_discard", new Runnable() {
                 @Override
                 public void run() {
                     discardCard();
                 }
             });
-            bar.addView(discardBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)));
+            bar.addView(discardBtn, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ghostHeight));
         }
 
         bookBtn = iconButton("rd_ic_book", 18, dp(32), new Runnable() {
@@ -350,7 +379,7 @@ public final class CardFx {
         bookIcon = (ImageView) ((ViewGroup) bookBtn).getChildAt(0);
         bookBtn.setContentDescription(Ui.str(a, "rd_glossary"));
         showBook(true);                      // corrected by the first page()
-        bar.addView(bookBtn, Ui.lp(dp(36), dp(32)));
+        bar.addView(bookBtn, tablet ? Ui.lp(touch, touch) : Ui.lp(dp(36), dp(32)));
         return bar;
     }
 
@@ -372,9 +401,9 @@ public final class CardFx {
     }
 
     private TextView ghost(String stringName, Runnable action) {
-        TextView t = Ui.text(a, Ui.str(a, stringName), 12f, Ui.TEXT);
+        TextView t = Ui.text(a, Ui.str(a, stringName), tablet ? 15f : 12f, Ui.TEXT);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(dp(8), 0, dp(8), 0);
+        t.setPadding(dp(tablet ? 12 : 8), 0, dp(tablet ? 12 : 8), 0);
         Ui.tap(t, dp(8), 120, action);
         return t;
     }
@@ -427,10 +456,17 @@ public final class CardFx {
     private LinearLayout footer() {
         LinearLayout row = Ui.row(a);
         row.setBackgroundColor(Ui.BG);
-        row.setPadding(dp(16), dp(8), dp(16), dp(14));
-        row.addView(langRow, Ui.lp(0, dp(36), 1f));
+        if (tablet) {
+            // A centred control under the sheet, not a bar across the whole table.
+            row.setGravity(Gravity.CENTER);
+            row.setPadding(dp(16), dp(16), dp(16), dp(18));
+            row.addView(langRow, Ui.lp(dp(330), dp(40)));
+        } else {
+            row.setPadding(dp(16), dp(8), dp(16), dp(14));
+            row.addView(langRow, Ui.lp(0, dp(36), 1f));
+        }
         if (toggle != null) {
-            LinearLayout.LayoutParams lp = Ui.lp(dp(52), dp(36));
+            LinearLayout.LayoutParams lp = tablet ? Ui.lp(dp(56), dp(40)) : Ui.lp(dp(52), dp(36));
             lp.leftMargin = dp(8);
             row.addView(toggle, lp);
             Ui.tap(toggle, dp(8), 0, new Runnable() {
@@ -565,7 +601,7 @@ public final class CardFx {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         if (!discardPile && d.footHeight > 0) {
             RelativeLayout.LayoutParams flp = new RelativeLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(d.footHeight));
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(d.footHeight * (tablet ? 1.6f : 1f)));
             flp.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
             p.addView(footArt(), 1, flp);
         }
@@ -573,7 +609,11 @@ public final class CardFx {
         RelativeLayout.LayoutParams slp = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         scroll.setLayoutParams(slp);
-        scroll.setPadding(dp(22), dp(22), dp(22), dp(120));
+        if (tablet) {
+            scroll.setPadding(dp(34), dp(30), dp(34), dp(120));
+        } else {
+            scroll.setPadding(dp(22), dp(22), dp(22), dp(120));
+        }
         scroll.setClipToPadding(false);
 
         Ui.detach(idBox);
@@ -582,6 +622,13 @@ public final class CardFx {
         // A single-card deck prints the card's own name and the loader's PASS / FAIL markers where
         // a region deck prints three stations - which is the same test the fragment itself makes.
         boolean single = PASS.contentEquals(names[1].getText());
+        // On its side a tablet sets a region card's three stations side by side across the sheet;
+        // otherwise a tablet centres the prose in a column of readable measure.
+        boolean columns = rail && !single;
+        if (tablet && !columns) {
+            col.setLayoutParams(new FrameLayout.LayoutParams(measure(),
+                    ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL));
+        }
 
         col.addView(glossaryPanel(), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -591,14 +638,29 @@ public final class CardFx {
                     ViewGroup.LayoutParams.WRAP_CONTENT));
             for (int i = 0; i < 3; i++) {
                 if (i > 0) {
-                    col.addView(kicker(names[i]), gap(18));
+                    col.addView(kicker(names[i]), gap(tablet ? 26 : 18));
                 }
                 body(bodies[i], true);
-                col.addView(bodies[i], gap(i == 0 ? 12 : 4));
+                col.addView(bodies[i], gap(i == 0 ? (tablet ? 22 : 12) : (tablet ? 8 : 4)));
             }
+        } else if (columns) {
+            LinearLayout three = new LinearLayout(a);
+            three.setOrientation(LinearLayout.HORIZONTAL);
+            three.setBaselineAligned(false);
+            for (int i = 0; i < 3; i++) {
+                if (i > 0) {
+                    View rule = new View(a);
+                    rule.setBackgroundColor(0x478a7a5a);         // RULE at 28%
+                    three.addView(rule, Ui.lp(dp(1), ViewGroup.LayoutParams.MATCH_PARENT));
+                }
+                LinearLayout station = station(names[i], bodies[i], i, true);
+                station.setPadding(i == 0 ? 0 : dp(28), 0, i == 2 ? 0 : dp(28), 0);
+                three.addView(station, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            col.addView(three, gap(4));
         } else {
             for (int i = 0; i < 3; i++) {
-                col.addView(station(names[i], bodies[i], i), gap(i == 0 ? 4 : 18));
+                col.addView(station(names[i], bodies[i], i, false), gap(i == 0 ? 4 : 18));
             }
         }
 
@@ -612,6 +674,13 @@ public final class CardFx {
 
     private TextView text(View page, String id) {
         return (TextView) page.findViewById(Ui.resId(a, "id", id));
+    }
+
+    /** The prose column on a tablet: MEASURE_DP, or the sheet inside its padding if narrower. */
+    private int measure() {
+        int sheet = a.getResources().getConfiguration().screenWidthDp
+                - 2 * SHEET_MARGIN_DP - 2 * 34;
+        return dp(Math.min(MEASURE_DP, sheet));
     }
 
     private LinearLayout.LayoutParams gap(int top) {
@@ -632,11 +701,11 @@ public final class CardFx {
         head.addView(kick, Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f);
+        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, tablet ? 40f : 28f);
         name.setTextColor(INK);
         name.setTypeface(Ui.caslon(a));
         name.setGravity(Gravity.CENTER);
-        head.addView(name, gap(6));
+        head.addView(name, gap(tablet ? 8 : 6));
 
         GradientDrawable line = new GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0x008a7a5a, RULE, 0x008a7a5a});
@@ -650,7 +719,7 @@ public final class CardFx {
 
     /** PASS / FAIL, as the design's small tracked label rather than a station name. */
     private TextView kicker(TextView name) {
-        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
+        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, tablet ? 11f : 10f);
         name.setTextColor(INK_MUTED);
         name.setLetterSpacing(0.1f);
         name.setTypeface(Typeface.DEFAULT);
@@ -658,8 +727,11 @@ public final class CardFx {
         return name;
     }
 
-    /** A region card's section: round map token, station name in the display face, body. */
-    private LinearLayout station(TextView name, TextView bodyText, int slot) {
+    /**
+     * A region card's section: round map token, station name in the display face, body. As one of
+     * three columns the body runs under the token and name rather than beside the token.
+     */
+    private LinearLayout station(TextView name, TextView bodyText, int slot, boolean column) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
 
@@ -677,20 +749,31 @@ public final class CardFx {
             ring.setBackground(Ui.oval(0, RULE, dp(1)));
             holder.addView(ring, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            LinearLayout.LayoutParams ilp = Ui.lp(dp(56), dp(56));
-            ilp.rightMargin = dp(12);
+            LinearLayout.LayoutParams ilp = tablet ? Ui.lp(dp(60), dp(60)) : Ui.lp(dp(56), dp(56));
+            ilp.rightMargin = dp(tablet ? 16 : 12);
             row.addView(holder, ilp);
+        }
+
+        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, tablet ? 28f : 24f);
+        name.setTextColor(INK);
+        name.setTypeface(Ui.caslon(a));
+        name.setGravity(Gravity.START);
+        body(bodyText, false);
+        if (column) {
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.addView(name, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            LinearLayout station = new LinearLayout(a);
+            station.setOrientation(LinearLayout.VERTICAL);
+            station.addView(row, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+            station.addView(bodyText, gap(14));
+            return station;
         }
 
         LinearLayout textCol = new LinearLayout(a);
         textCol.setOrientation(LinearLayout.VERTICAL);
-        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f);
-        name.setTextColor(INK);
-        name.setTypeface(Ui.caslon(a));
-        name.setGravity(Gravity.START);
         textCol.addView(name, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
-        body(bodyText, false);
         LinearLayout.LayoutParams blp = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         blp.topMargin = dp(4);
@@ -704,7 +787,7 @@ public final class CardFx {
      * encountered at, and that marking is the discard pile's whole point.
      */
     private void body(TextView t, boolean centre) {
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, tablet ? (centre ? 16.5f : 15.5f) : 13.5f);
         t.setTextColor(INK);
         t.setLineSpacing(0f, 1.5f);
         t.setPadding(0, 0, 0, 0);

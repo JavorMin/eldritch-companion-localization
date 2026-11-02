@@ -28,18 +28,31 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx;Landroid/view/View;Landroid/view/ViewGroup;)V
     .registers 4
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010,
+            0x1010
+        }
+        names = {
+            null,
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 751
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
-
+    .line 872
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->val$v:Landroid/view/View;
 
     iput-object p3, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->val$content:Landroid/view/ViewGroup;
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -51,12 +64,12 @@
 .method public run()V
     .registers 5
 
-    .line 754
+    .line 875
     const/4 v0, 0x1
 
     sput-boolean v0, Lreynier/eldritchcompanion/GUI/fx/Ui;->irisPending:Z
 
-    .line 755
+    .line 876
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$1100(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
@@ -69,7 +82,7 @@
 
     invoke-virtual {v0, v1}, Lreynier/eldritchcompanion/GUI/Setup;->startGame(Landroid/view/View;)V
 
-    .line 756
+    .line 877
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->this$0:Lreynier/eldritchcompanion/GUI/fx/SetupFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx;->access$1100(Lreynier/eldritchcompanion/GUI/fx/SetupFx;)Landroid/app/Activity;
@@ -80,17 +93,19 @@
 
     invoke-virtual {v0, v1, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
 
-    .line 759
+    .line 880
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->val$content:Landroid/view/ViewGroup;
 
     new-instance v1, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;
 
-    invoke-direct {v1, p0}, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;-><init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;)V
+    iget-object v2, p0, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;->val$content:Landroid/view/ViewGroup;
+
+    invoke-direct {v1, p0, v2}, Lreynier/eldritchcompanion/GUI/fx/SetupFx$11$1;-><init>(Lreynier/eldritchcompanion/GUI/fx/SetupFx$11;Landroid/view/ViewGroup;)V
 
     const-wide/16 v2, 0x258
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/view/ViewGroup;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 770
+    .line 891
     return-void
 .end method

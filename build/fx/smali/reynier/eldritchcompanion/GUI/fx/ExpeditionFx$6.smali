@@ -24,8 +24,16 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)V
     .registers 2
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010
+        }
+        names = {
+            null
+        }
+    .end annotation
 
-    .line 518
+    .line 612
     iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +46,11 @@
 .method public run()V
     .registers 2
 
-    .line 521
+    .line 615
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$6;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-static {v0}, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;->access$800(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;)V
 
-    .line 522
+    .line 616
     return-void
 .end method

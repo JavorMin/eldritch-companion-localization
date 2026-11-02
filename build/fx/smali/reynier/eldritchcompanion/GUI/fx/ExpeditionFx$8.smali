@@ -26,16 +26,27 @@
 # direct methods
 .method constructor <init>(Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;Ljava/lang/Runnable;)V
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 550
-    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
-
+    .line 647
     iput-object p2, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$8;->val$run:Ljava/lang/Runnable;
+
+    iput-object p1, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$8;->this$0:Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,11 +58,11 @@
 .method public run()V
     .registers 2
 
-    .line 553
+    .line 650
     iget-object v0, p0, Lreynier/eldritchcompanion/GUI/fx/ExpeditionFx$8;->val$run:Ljava/lang/Runnable;
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    .line 554
+    .line 651
     return-void
 .end method

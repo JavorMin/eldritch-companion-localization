@@ -11,9 +11,10 @@ What it does:
   3. merges build/redesign/strings.json into the tree's strings.xml in the tree's language(s)
   4. inserts one hook call per screen after setContentView (plus one at the end of Main.onResume
      and of Setup.onResume)
-  5. drops res/layout-large (tablets use the phone layout with the values-w820dp margins)
+  5. drops res/layout-large (the fx layer lays tablets out itself)
   6. sets minSdkVersion 21, targetSdkVersion 30, versionCode 14, versionName 9.1
-  7. locks every activity to portrait (screenOrientation, never upside-down)
+  7. leaves orientation to the device, stripping the portrait lock earlier builds wrote:
+     tablets turn and lay their screens out for it, and Ui.orient locks phones at runtime
 
 The tree's language comes from its manifest package suffix: .merged carries all three in
 values/, values-ru/ and values-bg/; .ru and .bg have one language in values/.
@@ -33,10 +34,10 @@ GUI = "smali/reynier/eldritchcompanion/GUI"
 FOOTER = re.compile(
     rb"[ \t]*<!--\s*rd:lang-footer\s*-->.*?<!--\s*/rd:lang-footer\s*-->[ \t]*\r?\n?", re.S)
 
-# Every activity is portrait-only: no landscape layout, and no destroy/recreate on rotation
-# re-running the entrance animations. Skips activities that already carry the attribute.
-ACTIVITY_WITHOUT_ORIENTATION = re.compile(
-    r'<activity (?![^>]*android:screenOrientation)')
+# A manifest lock cannot tell a phone from a tablet, so orientation is left open here and
+# Ui.orient locks phones to portrait when each screen attaches. A tablet's rotation recreates
+# the activity, which the screens are built for: none of them holds game state.
+PORTRAIT_LOCK = re.compile(r' android:screenOrientation="portrait"')
 
 SET_CONTENT_VIEW = re.compile(
     r"^[ \t]*invoke-(?:virtual|super)[^\n]*->setContentView\(I\)V[ \t]*\r?\n", re.M)
@@ -156,10 +157,9 @@ def main(tree):
 
     manifest_path = tree / "AndroidManifest.xml"
     manifest = read(manifest_path)
-    locked = ACTIVITY_WITHOUT_ORIENTATION.sub(
-        '<activity android:screenOrientation="portrait" ', manifest)
-    if locked != manifest:
-        write(manifest_path, locked)
+    unlocked = PORTRAIT_LOCK.sub("", manifest)
+    if unlocked != manifest:
+        write(manifest_path, unlocked)
     m = re.search(r'package="reynier\.eldritchcompanion\.(\w+)"', manifest)
     if not m:
         sys.exit(f"{tree}: no reynier.eldritchcompanion.<suffix> package in AndroidManifest.xml")

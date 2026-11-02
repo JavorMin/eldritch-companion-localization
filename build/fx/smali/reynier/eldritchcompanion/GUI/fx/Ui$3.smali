@@ -22,7 +22,7 @@
 .method constructor <init>(F)V
     .registers 2
 
-    .line 222
+    .line 253
     iput p1, p0, Lreynier/eldritchcompanion/GUI/fx/Ui$3;->val$radiusPx:F
 
     invoke-direct {p0}, Landroid/view/ViewOutlineProvider;-><init>()V
@@ -35,7 +35,7 @@
 .method public getOutline(Landroid/view/View;Landroid/graphics/Outline;)V
     .registers 9
 
-    .line 225
+    .line 256
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
     move-result v3
@@ -54,6 +54,6 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Outline;->setRoundRect(IIIIF)V
 
-    .line 226
+    .line 257
     return-void
 .end method

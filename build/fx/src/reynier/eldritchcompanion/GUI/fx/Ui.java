@@ -64,6 +64,37 @@ public final class Ui {
         return caslon;
     }
 
+    // ---- tablets ------------------------------------------------------------------------------
+
+    /** 600 dp on the short side: the platform's own sw600dp tablet line. */
+    public static boolean tablet(Context c) {
+        return c.getResources().getConfiguration().smallestScreenWidthDp >= 600;
+    }
+
+    /** A tablet on its side: the screens split into a side panel and a content pane. */
+    public static boolean landscape(Context c) {
+        android.content.res.Configuration cfg = c.getResources().getConfiguration();
+        return tablet(c) && cfg.screenWidthDp > cfg.screenHeightDp;
+    }
+
+    /**
+     * Phones stay portrait; tablets turn with the device. The manifest leaves orientation open
+     * (build/redesign_apply.py), so each screen locks a phone here. A rotation recreates the
+     * activity and the screen is built again for the new shape - none of them holds game state.
+     */
+    public static void orient(Activity a) {
+        if (!tablet(a)) {
+            a.setRequestedOrientation(
+                    android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        }
+    }
+
+    /** The side panel's art fading into the content pane on its right. */
+    public static Drawable hFade() {
+        return new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{0x00161826, 0x00161826, 0xe6161826});
+    }
+
     /** True when the user has turned animations off in system settings. */
     public static boolean reducedMotion(Context c) {
         return Settings.Global.getFloat(c.getContentResolver(),
