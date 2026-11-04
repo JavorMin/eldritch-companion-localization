@@ -33,7 +33,21 @@ This repository holds the pipeline that turns that one English APK into **four a
 | Eldritch BG | `reynier.eldritchcompanion.bg` | 🟢 green | fully Bulgarian cards and UI |
 | Eldritch Merged | `reynier.eldritchcompanion.merged` | 🟣 purple | one app, three languages, switchable mid-game |
 
-Version **9.1**, minimum **Android 5.0** (API 21), target API 30. Side-load only.
+Version **9.1**, minimum **Android 5.0** (API 21), target API 30.
+
+## Install with F-Droid
+
+The RU, BG and Merged apps are in this project's own F-Droid repository:
+
+1. Install the F-Droid app from [f-droid.org](https://f-droid.org).
+2. On the phone, open this link and tap **Add repository**:
+
+   https://javormin.github.io/eldritch-companion-localization/repo?fingerprint=DCDD8EDF21E2EBA174B3192B19E2A84EAAD51E8E308C25B70D789C2D7CEEF328
+
+3. Search for **Eldritch**, pick an app, tap **Install**. Updates then arrive through F-Droid.
+
+If the link does not open F-Droid, paste it in F-Droid under *Settings → Repositories → +*.
+The repository's files live on the `gh-pages` branch.
 
 The target matters: Android 15 and later refuse to install anything targeting below API 24, so
 9.0 and earlier fail with `INSTALL_FAILED_DEPRECATED_SDK_VERSION` on Android 15/16.
@@ -204,4 +218,4 @@ they are secrets, and losing one means that app can never be updated in place ag
 
 ## Credits and legal
 
-*Eldritch Companion* is by its original author; *Eldritch Horror* and its card text are © Fantasy Flight Games. The Ancient One portraits, encounter-back art, location thumbnails and expansion symbols used in the redesigned screens come from [eldritchhorror.fandom.com](https://eldritchhorror.fandom.com); they are fan-wiki scans of Fantasy Flight artwork. This is a fan localization for personal use, distributed by side-loading only. No affiliation with either party.
+*Eldritch Companion* is by its original author; *Eldritch Horror* and its card text are © Fantasy Flight Games. The Ancient One portraits, encounter-back art, location thumbnails and expansion symbols used in the redesigned screens come from [eldritchhorror.fandom.com](https://eldritchhorror.fandom.com); they are fan-wiki scans of Fantasy Flight artwork. This is a fan localization, distributed by side-loading and through this project's own F-Droid repository. No affiliation with either party.
