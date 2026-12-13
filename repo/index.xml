@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?><fdroid><repo icon="icon.png" name="Eldritch Companion" pubkey="308204e8308202d0a003020102020900db7748de13bfe727300d06092a864886f70d01010b050030213110300e060355040b1307462d44726f6964310d300b060355040313044250504f3020170d3236313130343131313735335a180f32303534303332323131313735335a30213110300e060355040b1307462d44726f6964310d300b060355040313044250504f30820222300d06092a864886f70d01010105000382020f003082020a0282020100d3e8b9c474a8245bdb1dfc90283a536463794394a115c508346b6ed8b7fbdecda36bd75693cab78f8d534a459009cea0c78f9bea21bda3181ee2f56b1dcbe1d97d72304c9a7118536098dc4e10ace79af9c86c1a064cfcebb8c0c0f83cc624a4d81a80b0a7af939722688ffb5d7a4bccd9bfd60f57eb22529e4466dbc591d539f46998fc136f33f0aa88b62e1f63fd6a13e3748b4000bfc442bbfb15f5fba531afec812b15286954ba74116ad5e2818076daf40f0f29a3deae241c66bb54cb4b57cea0425a0a7c40cf5b2a5953e2a68673dba72b82b48640353088798cd32e532c5a5dfb4946c2d34f2fc8de2d33d2a90bbedf203d1170a4d7bbcab5dbca091150d8c6f08c2b85ac19a9b773a8b09829a8f2a0d7ad3f86a3871cbdf2de12a9d807662e05ac1f78c88fc057d7fc80b890df6bb0508b617a818375d5d96de06f4fe82d133ef85c59fa7e8c6ec78977795e3226ec02000f40742117a7009849eeb08cc395574a65fb06b72b999afc8e6d99477fabe867f2571bffeea3b58649262b88178c417f84cd4cad655be6a21af447cda1fdcf66fba5aa6abbb28fb0f144e75bd06911d0da2f6570b02ef14a713ed9e5333710d7639ee00bd918abbde394c45d81fda0c6e48c2c67e70e9ff92e76354d1a96ed9f72e14c4a08de0beb9c8881541c37acc4907c3e9bef97f8962079f1d35d1151e422f6c9993748a59809cb390203010001a321301f301d0603551d0e041604148295de6ba071d3eeb4ef0d6ba54ff367b9f9f5a7300d06092a864886f70d01010b05000382020100d35390c85be115b63d11e9dc72566804beecd3c8dc5aebdb540a84b902769bed40b8a95a2a661c9cb74307f1b7a42cf5acb5dc3ce1864dd2366264ff3220639948d24a1e49b2da67f6b2c4f7fbb4cbd5b5de23e74e0e9e95182bdf23408f9489ee38889ba30c2779b5bf4c85891ab1fbce903bea107bdf9b1d9a504acbe7b5093586477b97240a89bb1df3e29add2b0bfe897b08ff275ddfe75efc010e64931f866524ef3fa30f8af6b8d42e9c1e3d2bf172a280fbfd7c037a13ed704ab141f8948f340b93cea7359de9aa0beede9df2e8e1318e3beb45dc75a40d9fd85023c48b8df3e23797b15b36fbd80dd1bbeab68eaccc01868479b686ee7d050fb601ff91d92b69931d836373a63875bc0e274d90489bb613de55d898fde2206e2838c6db161e615f9a154f75af483cec276e33384d496fa0afd043249d49b3f232ca27f535c387db09c6224adea0c4e24dce98f96c93f8ef5d093f0b435c652432dbf54694da08e3d183b7a79abe02edd9b72fd39d9e42a8254eb0ff50dd22aa085bed0fe6c560830fb785299743e40714895c3613443e6ef9989a1f05e02b4d2f28d40fe310fced3c2645b913461bc7734d41ffbffaf17c9081e692505782e97ab71e3c948f8542a937a82846aceadd20bd84e01ed613a1df185212b35217dc04cc0a530db13449e38c540d6972a5a651f0b165d36e7cf36016464b59ac72906f8108" timestamp="1797165570" url="https://javormin.github.io/eldritch-companion-localization/repo" version="20002"><description>Eldritch Companion app in EN, RU and BG.</description></repo><application id="io.github.javormin.eldritchcompanion.bg"><id>io.github.javormin.eldritchcompanion.bg</id><added>2026-12-13</added><lastupdated>2026-12-13</lastupdated><name>Eldritch Companion BG</name><summary>Encounter and Mythos card decks for Eldritch Horror in Bulgarian</summary><icon>io.github.javormin.eldritchcompanion.bg.14.png</icon><desc>Leave the card decks in the box. Eldritch BG deals the encounter, location and expedition cards of the Eldritch Horror board game on your phone or tablet, in Bulgarian.
+
+FULLY IN BULGARIAN
+• All cards and the full interface are in Bulgarian.
+• Glossary panel: a tap explains every bracket token on the current card.
+• Want English, Russian and Bulgarian in one app? Install Eldritch Companion EN RU BG from this repository.
+
+ALL THE DECKS
+• Americas, Europe, Asia/Australia, General, Gate, Expedition, Research, Mystic Ruins, Dream-Quest, Disaster, Devastation, and the expansion decks.
+• Antarctica, Egypt, Dreamlands and more: tick your expansions on Setup, or tap &quot;All&quot;.
+• Expedition Deck screen: set the next expedition, remove a location's cards, or return them.
+• Discard pile screen: review and remove the cards of this game.
+
+MADE FOR THE TABLE
+• Dark night-sky design that is easy on the eyes in a dim room.
+• Large card screen on parchment, with the three stations of each region card.
+• Tablet layouts for portrait and landscape.
+• Your game is saved on the device. Continue where you stopped.
+
+PRIVATE
+• No ads. No account. No internet permission. The app collects no data.
+
+This is an unofficial fan app. It is not made, approved or supported by Fantasy Flight Games. Eldritch Horror is a trademark of Fantasy Flight Games. You need the physical board game to play.</desc><license>Unknown</license><categories>Games</categories><category>Games</category><web>https://github.com/JavorMin/eldritch-companion-localization</web><source>https://github.com/JavorMin/eldritch-companion-localization</source><tracker>https://github.com/JavorMin/eldritch-companion-localization/issues</tracker><author>JavorMin</author><marketversion>9.1</marketversion><marketvercode>14</marketvercode><antifeatures>NonFreeAssets,UpstreamNonFree</antifeatures><package><version>9.1</version><versioncode>14</versioncode><apkname>io.github.javormin.eldritchcompanion.bg_14.apk</apkname><hash type="sha256">d72e975ac61542ea6c5592df4c7bd9b90f7c51b8cba6e685179493250d673d6a</hash><size>9394259</size><sdkver>21</sdkver><targetSdkVersion>30</targetSdkVersion><added>2026-12-13</added><sig>b3db8fd15be8d29241a15c425b4450c9</sig></package></application><application id="io.github.javormin.eldritchcompanion.merged"><id>io.github.javormin.eldritchcompanion.merged</id><added>2026-12-13</added><lastupdated>2026-12-13</lastupdated><name>Eldritch Companion EN RU BG</name><summary>Encounter card decks for Eldritch Horror in English, Russian and Bulgarian</summary><icon>io.github.javormin.eldritchcompanion.merged.14.png</icon><desc>Leave the card decks in the box. Eldritch Companion deals the encounter, location and expedition cards of the Eldritch Horror board game on your phone or tablet.
+
+THREE LANGUAGES, SWITCHED MID-GAME
+• English, Russian and Bulgarian in one app.
+• Tap EN / RU / BG at any time. The current card and every deck change language in place. Discard piles and draw order stay the same.
+• Terms toggle: show game terms (LORE, WILL, card types, conditions) in your language or in English, to match the edition on your table.
+• Glossary panel: a tap explains every bracket token on the current card.
+
+ALL THE DECKS
+• Americas, Europe, Asia/Australia, General, Gate, Expedition, Research, Mystic Ruins, Dream-Quest, Disaster, Devastation, and the expansion decks.
+• Antarctica, Egypt, Dreamlands and more: tick your expansions on Setup, or tap &quot;All&quot;.
+• Expedition Deck screen: set the next expedition, remove a location's cards, or return them.
+• Discard pile screen: review and remove the cards of this game.
+
+MADE FOR THE TABLE
+• Dark night-sky design that is easy on the eyes in a dim room.
+• Large card screen on parchment, with the three stations of each region card.
+• Tablet layouts for portrait and landscape.
+• Your game is saved on the device. Continue where you stopped.
+
+PRIVATE
+• No ads. No account. No internet permission. The app collects no data.
+
+This is an unofficial fan app. It is not made, approved or supported by Fantasy Flight Games. Eldritch Horror is a trademark of Fantasy Flight Games. You need the physical board game to play.
+</desc><license>Unknown</license><categories>Games</categories><category>Games</category><web>https://github.com/JavorMin/eldritch-companion-localization</web><source>https://github.com/JavorMin/eldritch-companion-localization</source><tracker>https://github.com/JavorMin/eldritch-companion-localization/issues</tracker><author>JavorMin</author><marketversion>9.1</marketversion><marketvercode>14</marketvercode><antifeatures>NonFreeAssets,UpstreamNonFree</antifeatures><package><version>9.1</version><versioncode>14</versioncode><apkname>io.github.javormin.eldritchcompanion.merged_14.apk</apkname><hash type="sha256">346d754af6105f5dd428db792bc99eab57d133894307cb461defc533a6734edf</hash><size>11049382</size><sdkver>21</sdkver><targetSdkVersion>30</targetSdkVersion><added>2026-12-13</added><sig>b3db8fd15be8d29241a15c425b4450c9</sig></package></application><application id="io.github.javormin.eldritchcompanion.ru"><id>io.github.javormin.eldritchcompanion.ru</id><added>2026-12-13</added><lastupdated>2026-12-13</lastupdated><name>Eldritch Companion RU</name><summary>Encounter and Mythos card decks for Eldritch Horror in Russian</summary><icon>io.github.javormin.eldritchcompanion.ru.14.png</icon><desc>Leave the card decks in the box. Eldritch RU deals the encounter, location and expedition cards of the Eldritch Horror board game on your phone or tablet, in Russian.
+
+FULLY IN RUSSIAN
+• All cards and the full interface are in Russian.
+• Glossary panel: a tap explains every bracket token on the current card.
+• Want English, Russian and Bulgarian in one app? Install Eldritch Companion EN RU BG from this repository.
+
+ALL THE DECKS
+• Americas, Europe, Asia/Australia, General, Gate, Expedition, Research, Mystic Ruins, Dream-Quest, Disaster, Devastation, and the expansion decks.
+• Antarctica, Egypt, Dreamlands and more: tick your expansions on Setup, or tap &quot;All&quot;.
+• Expedition Deck screen: set the next expedition, remove a location's cards, or return them.
+• Discard pile screen: review and remove the cards of this game.
+
+MADE FOR THE TABLE
+• Dark night-sky design that is easy on the eyes in a dim room.
+• Large card screen on parchment, with the three stations of each region card.
+• Tablet layouts for portrait and landscape.
+• Your game is saved on the device. Continue where you stopped.
+
+PRIVATE
+• No ads. No account. No internet permission. The app collects no data.
+
+This is an unofficial fan app. It is not made, approved or supported by Fantasy Flight Games. Eldritch Horror is a trademark of Fantasy Flight Games. You need the physical board game to play.</desc><license>Unknown</license><categories>Games</categories><category>Games</category><web>https://github.com/JavorMin/eldritch-companion-localization</web><source>https://github.com/JavorMin/eldritch-companion-localization</source><tracker>https://github.com/JavorMin/eldritch-companion-localization/issues</tracker><author>JavorMin</author><marketversion>9.1</marketversion><marketvercode>14</marketvercode><antifeatures>NonFreeAssets,UpstreamNonFree</antifeatures><package><version>9.1</version><versioncode>14</versioncode><apkname>io.github.javormin.eldritchcompanion.ru_14.apk</apkname><hash type="sha256">2306c9387e9a562e3a01195501c630ebc000bc6f9fc92738ecf8f9e6fc6b993e</hash><size>9410643</size><sdkver>21</sdkver><targetSdkVersion>30</targetSdkVersion><added>2026-12-13</added><sig>b3db8fd15be8d29241a15c425b4450c9</sig></package></application></fdroid>
