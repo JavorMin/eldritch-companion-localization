@@ -227,8 +227,12 @@ is a secret, and losing it means the apps can never be updated in place again.
 - **One signing key for all three apps.** It is deliberately not in the repository. To build your own copy, make a key with `keytool -genkeypair -keystore build\eldritch.keystore -alias eldritch -keyalg RSA -keysize 4096 -validity 10000` and put its password in `$env:ELDRITCH_KEYSTORE_PASS`.
 - **Cyrillic in smali is written as `\uXXXX` escapes.** Safest for baksmali round-tripping.
 
+## The original author of the legacy app
+
+The original *Eldritch Companion*, the English-only app up to version 8.0, was written by **Reynier Otero**. He no longer maintains it and gave his approval for this project to carry it on under a new package name. His last release is kept here unchanged as [`eldritchCompanion.apk`](eldritchCompanion.apk): every build starts from it. Thank you, Reynier.
+
 ## Credits and legal
 
-*Eldritch Companion* is by its original author, who agreed to this project taking the app over; *Eldritch Horror* and its card text are © Fantasy Flight Games. The Ancient One portraits, encounter-back art, location thumbnails and expansion symbols used in the redesigned screens come from [eldritchhorror.fandom.com](https://eldritchhorror.fandom.com); they are fan-wiki scans of Fantasy Flight artwork. This is a fan localization, distributed by side-loading and through this project's own F-Droid repository. It is unofficial: not made, approved or supported by Fantasy Flight Games.
+*Eldritch Horror* and its card text are © Fantasy Flight Games. The Ancient One portraits, encounter-back art, location thumbnails and expansion symbols used in the redesigned screens come from [eldritchhorror.fandom.com](https://eldritchhorror.fandom.com); they are fan-wiki scans of Fantasy Flight artwork. This is a fan localization, distributed by side-loading and through this project's own F-Droid repository. It is unofficial: not made, approved or supported by Fantasy Flight Games.
 
 The [MIT licence](LICENSE) covers this project's own code only. It does not cover the original app, the card text and its translations, or the artwork. The display face is SE-Caslon Antique (freeware, modified by C.G. Jennings).
