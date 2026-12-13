@@ -109,7 +109,7 @@ setup += [
     ('const-string v22, "Choose At Least One Expansion"',
      f'const-string v22, "{uesc("Выберите хотя бы одно дополнение")}"', 1),
 ]
-edit(f"{WORK}/smali/reynier/eldritchcompanion/GUI/Setup.smali", setup)
+edit(f"{WORK}/smali/io/github/javormin/eldritchcompanion/GUI/Setup.smali", setup)
 
 # ---- G. EldritchCompanion.smali : compare literals (transformed) + runtime labels + toasts ----
 ec = [
@@ -127,5 +127,5 @@ ec = [
     ('const-string v1, "Expedition Deck is Empty."',
      f'const-string v1, "{uesc("Колода экспедиций пуста.")}"', 1),
 ]
-edit(f"{WORK}/smali/reynier/eldritchcompanion/GUI/EldritchCompanion.smali", ec)
+edit(f"{WORK}/smali/io/github/javormin/eldritchcompanion/GUI/EldritchCompanion.smali", ec)
 print("UI + smali edits complete.")

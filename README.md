@@ -29,11 +29,21 @@ This repository holds the pipeline that turns that one English APK into **four a
 | App | Package | Icon | What you get |
 |---|---|---|---|
 | English | `reynier.eldritchcompanion` | 🔵 blue | the original 8.0, untouched |
-| Eldritch RU | `reynier.eldritchcompanion.ru` | 🔴 red | fully Russian cards and UI |
-| Eldritch BG | `reynier.eldritchcompanion.bg` | 🟢 green | fully Bulgarian cards and UI |
-| Eldritch Merged | `reynier.eldritchcompanion.merged` | 🟣 purple | one app, three languages, switchable mid-game |
+| Eldritch RU | `io.github.javormin.eldritchcompanion.ru` | 🔴 red | fully Russian cards and UI |
+| Eldritch BG | `io.github.javormin.eldritchcompanion.bg` | 🟢 green | fully Bulgarian cards and UI |
+| Eldritch Merged | `io.github.javormin.eldritchcompanion.merged` | 🟣 purple | one app, three languages, switchable mid-game |
 
 Version **9.1**, minimum **Android 5.0** (API 21), target API 30.
+
+## Download
+
+On an Android phone or tablet, open one of these and allow the browser to install apps when Android asks:
+
+- [**Eldritch Companion**](https://github.com/JavorMin/eldritch-companion-localization/raw/master/eldritchCompanion.merged.apk): English, Russian and Bulgarian, switchable mid-game. Pick this one if you are not sure.
+- [Eldritch RU](https://github.com/JavorMin/eldritch-companion-localization/raw/master/eldritchCompanion.ru.apk): Russian only
+- [Eldritch BG](https://github.com/JavorMin/eldritch-companion-localization/raw/master/eldritchCompanion.bg.apk): Bulgarian only
+
+No ads, no account, no permissions. You need the physical board game to play.
 
 ## Install with F-Droid
 
@@ -195,6 +205,7 @@ build/
   redesign/res/            the staged wiki art the redesigned screens draw
   redesign/art_stage.py    crops and tints the wiki scans into it
   redesign/source/         the design kit and wiki scans art_stage.py crops (not in the repo)
+  rename_package.py        moves a decompiled tree to this project's package name
   customize_expedition.py  Expedition Deck screen applied to any decompiled tree
   merged.patch             everything the merged app changes vs. the English decompile
   build_merged.ps1         reproducible merged build
@@ -207,15 +218,17 @@ CONTEXT.md                 the vocabulary these apps are written in
 
 Everything else in the tree is regenerable and gitignored: the `work*/` decompiles, the
 unsigned and aligned APKs under `build/`, `build/fx/out/`. Delete any of them and the next
-build makes them again. The three keystores are the exception - they are gitignored because
-they are secrets, and losing one means that app can never be updated in place again.
+build makes them again. `build/eldritch.keystore` is the exception - it is gitignored because it
+is a secret, and losing it means the apps can never be updated in place again.
 
 ## Constraints worth knowing
 
 - **Ancient One names stay English internally.** The app derives an XML deck tag from the selected Ancient One's name, and Android's `org.w3c.dom` rejects non-ASCII element names, so a translated tag crashes on *Start*. The picker shows localized display names over the English keys.
-- **Each app has its own signing key.** The three keystores are deliberately not in the repository. Losing one means that app can no longer be updated in place.
+- **One signing key for all three apps.** It is deliberately not in the repository. To build your own copy, make a key with `keytool -genkeypair -keystore build\eldritch.keystore -alias eldritch -keyalg RSA -keysize 4096 -validity 10000` and put its password in `$env:ELDRITCH_KEYSTORE_PASS`.
 - **Cyrillic in smali is written as `\uXXXX` escapes.** Safest for baksmali round-tripping.
 
 ## Credits and legal
 
-*Eldritch Companion* is by its original author; *Eldritch Horror* and its card text are © Fantasy Flight Games. The Ancient One portraits, encounter-back art, location thumbnails and expansion symbols used in the redesigned screens come from [eldritchhorror.fandom.com](https://eldritchhorror.fandom.com); they are fan-wiki scans of Fantasy Flight artwork. This is a fan localization, distributed by side-loading and through this project's own F-Droid repository. No affiliation with either party.
+*Eldritch Companion* is by its original author, who agreed to this project taking the app over; *Eldritch Horror* and its card text are © Fantasy Flight Games. The Ancient One portraits, encounter-back art, location thumbnails and expansion symbols used in the redesigned screens come from [eldritchhorror.fandom.com](https://eldritchhorror.fandom.com); they are fan-wiki scans of Fantasy Flight artwork. This is a fan localization, distributed by side-loading and through this project's own F-Droid repository. It is unofficial: not made, approved or supported by Fantasy Flight Games.
+
+The [MIT licence](LICENSE) covers this project's own code only. It does not cover the original app, the card text and its translations, or the artwork. The display face is SE-Caslon Antique (freeware, modified by C.G. Jennings).

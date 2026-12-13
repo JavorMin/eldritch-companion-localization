@@ -28,7 +28,7 @@ from pathlib import Path
 FX_SMALI = Path("build/fx/smali")
 REDESIGN_RES = Path("build/redesign/res")
 REDESIGN_STRINGS = Path("build/redesign/strings.json")
-GUI = "smali/reynier/eldritchcompanion/GUI"
+GUI = "smali/io/github/javormin/eldritchcompanion/GUI"
 
 # The lang footer block in a redesign layout, stripped for the single-language apps.
 FOOTER = re.compile(
@@ -47,7 +47,7 @@ SET_CONTENT_VIEW = re.compile(
 # smali (earlier scripts rewrote two files), so the hook takes each file's own ending.
 def call(cls, method, eol="\n"):
     return ("    invoke-static/range {p0 .. p0}, "
-            f"Lreynier/eldritchcompanion/GUI/fx/{cls};->{method}(Landroid/app/Activity;)V" + eol)
+            f"Lio/github/javormin/eldritchcompanion/GUI/fx/{cls};->{method}(Landroid/app/Activity;)V" + eol)
 
 
 def eol_of(text):
@@ -160,9 +160,9 @@ def main(tree):
     unlocked = PORTRAIT_LOCK.sub("", manifest)
     if unlocked != manifest:
         write(manifest_path, unlocked)
-    m = re.search(r'package="reynier\.eldritchcompanion\.(\w+)"', manifest)
+    m = re.search(r'package="io\.github\.javormin\.eldritchcompanion\.(\w+)"', manifest)
     if not m:
-        sys.exit(f"{tree}: no reynier.eldritchcompanion.<suffix> package in AndroidManifest.xml")
+        sys.exit(f"{tree}: no io.github.javormin.eldritchcompanion.<suffix> package in AndroidManifest.xml")
     suffix = m.group(1)
     merged = suffix == "merged"
     if not merged and suffix not in ("ru", "bg"):
@@ -173,7 +173,7 @@ def main(tree):
     fx_dst = tree / GUI / "fx"
     if fx_dst.exists():
         shutil.rmtree(fx_dst)
-    shutil.copytree(FX_SMALI / "reynier/eldritchcompanion/GUI/fx", fx_dst)
+    shutil.copytree(FX_SMALI / "io/github/javormin/eldritchcompanion/GUI/fx", fx_dst)
 
     copy_res(tree, merged)
     merge_strings(tree, langs)

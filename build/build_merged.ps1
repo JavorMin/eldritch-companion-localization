@@ -4,9 +4,9 @@
 # Source of truth for the merged app is build/merged.patch (regenerate with
 # build/snapshot_merged.py after editing work_merged/). work_merged/ is disposable output.
 #
-# Package: reynier.eldritchcompanion.merged
+# Package: io.github.javormin.eldritchcompanion.merged
 # Icon:    #BF00FF electric purple (carried in the patch)
-# Keystore: build/eldritch_merged.keystore (alias eldritchmerged, pass android)
+# Keystore: build/eldritch.keystore (alias eldritch), password in $env:ELDRITCH_KEYSTORE_PASS
 
 param(
     [string]$BtVer = "33.0.1"
@@ -15,9 +15,18 @@ param(
 $ErrorActionPreference = "Stop"
 $BTools = "$env:LOCALAPPDATA\Android\Sdk\build-tools\$BtVer"
 
+if (-not (Test-Path build\eldritch.keystore)) { throw "missing build\eldritch.keystore - the signing key is not in the repo" }
+if (-not $env:ELDRITCH_KEYSTORE_PASS) { throw "set ELDRITCH_KEYSTORE_PASS to the keystore password" }
+
 # 1. Fresh decompile of the English APK (work_orig/ is the pristine reference for snapshots)
 java -jar apktool.jar d eldritchCompanion.apk -o work_merged/ --force
 if (-not (Test-Path work_orig)) { java -jar apktool.jar d eldritchCompanion.apk -o work_orig/ }
+
+#    The English APK keeps its author's package name; ours is applied to the decompile.
+python build\rename_package.py work_merged
+if ($LASTEXITCODE -ne 0) { throw "rename_package failed" }
+python build\rename_package.py work_orig
+if ($LASTEXITCODE -ne 0) { throw "rename_package failed" }
 
 # 2. Apply the merged-app patch (manifest, icons, layouts, strings, smali)
 #    Must run from repo root with --directory: inside work_merged/, git apply resolves paths
@@ -36,26 +45,16 @@ Copy-Item build\redesign\res\drawable-nodpi\* work_merged\res\drawable-nodpi\
 python build\assert_bytecode_localized.py
 if ($LASTEXITCODE -ne 0) { throw "bytecode localization check failed" }
 
-# 5. Create keystore (skip if already exists)
-if (-not (Test-Path build\eldritch_merged.keystore)) {
-    keytool -genkeypair -v `
-        -keystore build\eldritch_merged.keystore `
-        -alias eldritchmerged `
-        -keyalg RSA -keysize 2048 -validity 10000 `
-        -storepass android -keypass android `
-        -dname "CN=Eldritch Merged, OU=Unknown, O=Unknown, L=Unknown, ST=Unknown, C=Unknown"
-}
-
-# 6. Build, align, sign
+# 5. Build, align, sign
 java -jar apktool.jar b work_merged/ -o build\merged.unsigned.apk
 & "$BTools\zipalign.exe" -f 4 build\merged.unsigned.apk build\merged.aligned.apk
 & "$BTools\apksigner.bat" sign `
-    --ks build\eldritch_merged.keystore `
-    --ks-key-alias eldritchmerged `
-    --ks-pass pass:android --key-pass pass:android `
+    --ks build\eldritch.keystore `
+    --ks-key-alias eldritch `
+    --ks-pass env:ELDRITCH_KEYSTORE_PASS `
     --out eldritchCompanion.merged.apk `
     build\merged.aligned.apk
 
-# 7. Verify
+# 6. Verify
 & "$BTools\apksigner.bat" verify --verbose eldritchCompanion.merged.apk
 Write-Host "Done -> eldritchCompanion.merged.apk"

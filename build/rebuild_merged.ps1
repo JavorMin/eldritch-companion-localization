@@ -9,7 +9,7 @@ if ($LASTEXITCODE -ne 0) { throw "redesign_apply failed" }
 
 java -jar apktool.jar b work_merged/ -o build\merged.unsigned.apk
 & "$BTools\zipalign.exe" -f 4 build\merged.unsigned.apk build\merged.aligned.apk
-& "$BTools\apksigner.bat" sign --ks build\eldritch_merged.keystore --ks-key-alias eldritchmerged `
-    --ks-pass pass:android --key-pass pass:android `
+& "$BTools\apksigner.bat" sign --ks build\eldritch.keystore --ks-key-alias eldritch `
+    --ks-pass env:ELDRITCH_KEYSTORE_PASS `
     --out eldritchCompanion.merged.apk build\merged.aligned.apk
 adb install -r eldritchCompanion.merged.apk

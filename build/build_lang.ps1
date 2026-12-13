@@ -15,18 +15,18 @@ param(
 $ErrorActionPreference = "Stop"
 $BTools = "$env:LOCALAPPDATA\Android\Sdk\build-tools\$BtVer"
 
-$cfg = @{
-    ru = @{ tree = "work";    keystore = "build\debug.keystore";        alias = "androiddebugkey" }
-    bg = @{ tree = "work_bg"; keystore = "build\eldritch_bg.keystore";  alias = "eldritchbg" }
-}[$Lang]
-
 $apk  = "eldritchCompanion.$Lang.apk"
-$tree = $cfg.tree
+$tree = @{ ru = "work"; bg = "work_bg" }[$Lang]
 
-if (-not (Test-Path $cfg.keystore)) { throw "missing $($cfg.keystore) - the signing keys are not in the repo" }
+if (-not (Test-Path build\eldritch.keystore)) { throw "missing build\eldritch.keystore - the signing key is not in the repo" }
+if (-not $env:ELDRITCH_KEYSTORE_PASS) { throw "set ELDRITCH_KEYSTORE_PASS to the keystore password" }
 
 # 1. Fresh decompile of the shipped app
 java -jar apktool.jar d $apk -o "$tree/" --force
+
+# 1b. Package name. A no-op once the shipped APK has been rebuilt under the new one.
+python build\rename_package.py $tree
+if ($LASTEXITCODE -ne 0) { throw "rename_package failed" }
 
 # 2. Expedition Deck screen. Already present in the shipped APK, so this is a no-op apart from
 #    its repair pass for the null-unsafe Card.encountered comparison shipped in 8.0.
@@ -45,9 +45,9 @@ Copy-Item "build\cards\cards.$Lang.on.xml" "$tree\assets\cards.xml" -Force
 java -jar apktool.jar b "$tree/" -o "build\$Lang.unsigned.apk"
 & "$BTools\zipalign.exe" -f 4 "build\$Lang.unsigned.apk" "build\$Lang.aligned.apk"
 & "$BTools\apksigner.bat" sign `
-    --ks $cfg.keystore `
-    --ks-key-alias $cfg.alias `
-    --ks-pass pass:android --key-pass pass:android `
+    --ks build\eldritch.keystore `
+    --ks-key-alias eldritch `
+    --ks-pass env:ELDRITCH_KEYSTORE_PASS `
     --out $apk `
     "build\$Lang.aligned.apk"
 

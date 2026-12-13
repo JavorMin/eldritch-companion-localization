@@ -17,13 +17,13 @@ def edit(path, pairs):
     open(path, "w", encoding="utf-8", newline="").write(t)
     print("  OK", os.path.basename(path), f"({len(pairs)} edits)")
 
-edit(f"{WORK}/smali/reynier/eldritchcompanion/GUI/Setup.smali", [
+edit(f"{WORK}/smali/io/github/javormin/eldritchcompanion/GUI/Setup.smali", [
     ('const-string v5, "Random"', f'const-string v5, "{uesc("Случайно")}"', 1),
     ('const-string v21, "Random"', f'const-string v21, "{uesc("Случайно")}"', 1),
     ('const-string v22, "Choose At Least One Expansion"',
      f'const-string v22, "{uesc("Выберите хотя бы одно дополнение")}"', 1),
 ])
-edit(f"{WORK}/smali/reynier/eldritchcompanion/GUI/EldritchCompanion.smali", [
+edit(f"{WORK}/smali/io/github/javormin/eldritchcompanion/GUI/EldritchCompanion.smali", [
     ('const-string v2, "EXPEDITION ["', f'const-string v2, "{uesc("ЭКСПЕДИЦИЯ [")}"', 1),
     ('const-string v2, "Mystic Ruins ["', f'const-string v2, "{uesc("Мистические руины [")}"', 1),
     ('const-string v2, "Dream-Quest ["', f'const-string v2, "{uesc("Сон-Странствие [")}"', 1),

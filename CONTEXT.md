@@ -6,7 +6,7 @@ turned out to be ambiguous.
 
 ## The apps
 
-- **Merged app** — the three-language build (`reynier.eldritchcompanion.merged`), EN/RU/BG
+- **Merged app** — the three-language build (`io.github.javormin.eldritchcompanion.merged`), EN/RU/BG
   switchable mid-game. Built from the English APK plus `build/merged.patch`, which is its single
   source of truth. _Avoid_: multilang app.
 - **Single-language app** — the RU (`…​.ru`) or BG (`…​.bg`) build. Rebuilt by decompiling its own

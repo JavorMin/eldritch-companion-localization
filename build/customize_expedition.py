@@ -25,7 +25,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
     .locals 4
     .param p1, "region"    # Ljava/lang/String;
 
-    iget-object v2, p0, Lreynier/eldritchcompanion/Decks;->decks:Ljava/util/Map;
+    iget-object v2, p0, Lio/github/javormin/eldritchcompanion/Decks;->decks:Ljava/util/Map;
 
     const-string v3, "EXPEDITION"
 
@@ -48,9 +48,9 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     move-result-object v2
 
-    check-cast v2, Lreynier/eldritchcompanion/Card;
+    check-cast v2, Lio/github/javormin/eldritchcompanion/Card;
 
-    iget-object v3, v2, Lreynier/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
+    iget-object v3, v2, Lio/github/javormin/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
 
     invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -79,7 +79,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
     .locals 6
     .param p1, "region"    # Ljava/lang/String;
 
-    iget-object v3, p0, Lreynier/eldritchcompanion/Decks;->decks:Ljava/util/Map;
+    iget-object v3, p0, Lio/github/javormin/eldritchcompanion/Decks;->decks:Ljava/util/Map;
 
     const-string v4, "DISCARD"
 
@@ -89,7 +89,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     check-cast v1, Ljava/util/List;
 
-    iget-object v3, p0, Lreynier/eldritchcompanion/Decks;->decks:Ljava/util/Map;
+    iget-object v3, p0, Lio/github/javormin/eldritchcompanion/Decks;->decks:Ljava/util/Map;
 
     const-string v4, "EXPEDITION"
 
@@ -112,9 +112,9 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     move-result-object v4
 
-    check-cast v4, Lreynier/eldritchcompanion/Card;
+    check-cast v4, Lio/github/javormin/eldritchcompanion/Card;
 
-    iget-object v3, v4, Lreynier/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
+    iget-object v3, v4, Lio/github/javormin/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
 
     invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -122,7 +122,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     if-eqz v3, :cond_0
 
-    iget-object v3, v4, Lreynier/eldritchcompanion/Card;->encountered:Ljava/lang/String;
+    iget-object v3, v4, Lio/github/javormin/eldritchcompanion/Card;->encountered:Ljava/lang/String;
 
     const-string v5, "removed"
 
@@ -134,7 +134,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     const-string v3, "NONE"
 
-    iput-object v3, v4, Lreynier/eldritchcompanion/Card;->encountered:Ljava/lang/String;
+    iput-object v3, v4, Lio/github/javormin/eldritchcompanion/Card;->encountered:Ljava/lang/String;
 
     invoke-interface {v1, v0}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
@@ -160,7 +160,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     invoke-direct {v1}, Ljava/util/TreeSet;-><init>()V
 
-    iget-object v2, p0, Lreynier/eldritchcompanion/Decks;->decks:Ljava/util/Map;
+    iget-object v2, p0, Lio/github/javormin/eldritchcompanion/Decks;->decks:Ljava/util/Map;
 
     const-string v3, "DISCARD"
 
@@ -185,9 +185,9 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     move-result-object v0
 
-    check-cast v0, Lreynier/eldritchcompanion/Card;
+    check-cast v0, Lio/github/javormin/eldritchcompanion/Card;
 
-    iget-object v3, v0, Lreynier/eldritchcompanion/Card;->encountered:Ljava/lang/String;
+    iget-object v3, v0, Lio/github/javormin/eldritchcompanion/Card;->encountered:Ljava/lang/String;
 
     const-string v4, "removed"
 
@@ -197,7 +197,7 @@ DECKS_METHODS = '''.method public setExpeditionLocation(Ljava/lang/String;)V
 
     if-eqz v3, :goto_0
 
-    iget-object v3, v0, Lreynier/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
+    iget-object v3, v0, Lio/github/javormin/eldritchcompanion/Card;->topHeader:Ljava/lang/String;
 
     invoke-interface {v1, v3}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
@@ -217,7 +217,7 @@ HANDLER = '''
 
     const v2, 0x7f040020
 
-    invoke-virtual {{p0, v2}}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->findViewById(I)Landroid/view/View;
+    invoke-virtual {{p0, v2}}, Lio/github/javormin/eldritchcompanion/GUI/RemoveExpedition;->findViewById(I)Landroid/view/View;
 
     move-result-object v1
 
@@ -227,13 +227,13 @@ HANDLER = '''
 
     move-result v2
 
-    invoke-virtual {{p0, v2}}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->findViewById(I)Landroid/view/View;
+    invoke-virtual {{p0, v2}}, Lio/github/javormin/eldritchcompanion/GUI/RemoveExpedition;->findViewById(I)Landroid/view/View;
 
     move-result-object v0
 
     check-cast v0, Landroid/widget/RadioButton;
 
-    sget-object v3, Lreynier/eldritchcompanion/Decks;->CARDS:Lreynier/eldritchcompanion/Decks;
+    sget-object v3, Lio/github/javormin/eldritchcompanion/Decks;->CARDS:Lio/github/javormin/eldritchcompanion/Decks;
 
     invoke-virtual {{v0}}, Landroid/widget/RadioButton;->getText()Ljava/lang/CharSequence;
 
@@ -241,9 +241,9 @@ HANDLER = '''
 
     check-cast v2, Ljava/lang/String;
 
-    invoke-virtual {{v3, v2}}, Lreynier/eldritchcompanion/Decks;->{decks_method}(Ljava/lang/String;)V
+    invoke-virtual {{v3, v2}}, Lio/github/javormin/eldritchcompanion/Decks;->{decks_method}(Ljava/lang/String;)V
 
-    invoke-virtual {{p0}}, Lreynier/eldritchcompanion/GUI/RemoveExpedition;->finish()V
+    invoke-virtual {{p0}}, Lio/github/javormin/eldritchcompanion/GUI/RemoveExpedition;->finish()V
 
     return-void
 .end method
@@ -254,9 +254,9 @@ LOCATIONS_OLD = '''    :cond_0
     return-object v1
 .end method'''
 LOCATIONS_NEW = '''    :cond_0
-    sget-object v2, Lreynier/eldritchcompanion/Decks;->CARDS:Lreynier/eldritchcompanion/Decks;
+    sget-object v2, Lio/github/javormin/eldritchcompanion/Decks;->CARDS:Lio/github/javormin/eldritchcompanion/Decks;
 
-    invoke-virtual {v2}, Lreynier/eldritchcompanion/Decks;->getRemovedExpeditionLocations()Ljava/util/Set;
+    invoke-virtual {v2}, Lio/github/javormin/eldritchcompanion/Decks;->getRemovedExpeditionLocations()Ljava/util/Set;
 
     move-result-object v2
 
@@ -290,7 +290,7 @@ def edit(path, marker, fn):
 # two comparisons above are constant-first. This repairs the same code in a tree decompiled from
 # an APK shipped before the fix; on freshly generated smali it is a no-op, so it stays idempotent.
 NULL_UNSAFE_ENCOUNTERED = re.compile(
-    r"iget-object (v\d+), v\d+, Lreynier/eldritchcompanion/Card;->encountered:Ljava/lang/String;"
+    r"iget-object (v\d+), v\d+, Lio/github/javormin/eldritchcompanion/Card;->encountered:Ljava/lang/String;"
     r"\s*const-string (v\d+), \"removed\"\s*invoke-virtual \{\1, \2\}, Ljava/lang/String;->equals")
 
 
@@ -303,7 +303,7 @@ def fix_null_unsafe_encountered(path):
         open(path, "w", encoding="utf-8", newline="").write(new)
 
 
-smali = tree / "smali/reynier/eldritchcompanion"
+smali = tree / "smali/io/github/javormin/eldritchcompanion"
 edit(smali / "Decks.smali", "setExpeditionLocation",
      lambda t: t.replace(".method public shuffleDeck(", DECKS_METHODS + ".method public shuffleDeck(", 1))
 edit(smali / "GUI/RemoveExpedition.smali", "setNextExpedition",
